@@ -530,10 +530,7 @@ void logbookkonni_pi::dialogDimmer(PI_ColorScheme cs, wxWindow* ctrl,
                                    wxColour col, wxColour col1,
                                    wxColour back_color, wxColour text_color,
                                    wxColour uitext, wxColour udkrd) {
-  wxWindowList kids = ctrl->GetChildren();
-  for (unsigned int i = 0; i < kids.GetCount(); i++) {
-    wxWindowListNode* node = kids.Item(i);
-    wxWindow* win = node->GetData();
+  for (wxWindow* win : ctrl->GetChildren()) {
 
     if (win->IsKindOf(CLASSINFO(wxListBox)))
       if (cs == PI_GLOBAL_COLOR_SCHEME_DAY || cs == PI_GLOBAL_COLOR_SCHEME_RGB)
