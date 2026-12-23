@@ -4636,22 +4636,56 @@ void LogbookDialog::OnGridCellLeftClickGlobal(wxGridEvent& event) {
   event.Skip();
 }
 
+// Apply a scroll event received by one grid to another one. Uses Scroll()
+// since wxScrollHelperBase::HandleOnScroll() is private from wxWidgets 3.3.
+// Scroll() does not generate scroll events, so the grids don't trigger
+// each other recursively.
+static void syncGridScroll(wxGrid* grid, const wxScrollWinEvent& ev) {
+  const int orient = ev.GetOrientation();
+  const wxEventType type = ev.GetEventType();
+  const wxPoint start = grid->GetViewStart();
+  int pos = orient == wxHORIZONTAL ? start.x : start.y;
+
+  if (type == wxEVT_SCROLLWIN_TOP)
+    pos = 0;
+  else if (type == wxEVT_SCROLLWIN_BOTTOM)
+    pos = grid->GetScrollLines(orient);
+  else if (type == wxEVT_SCROLLWIN_LINEUP)
+    pos -= 1;
+  else if (type == wxEVT_SCROLLWIN_LINEDOWN)
+    pos += 1;
+  else if (type == wxEVT_SCROLLWIN_PAGEUP)
+    pos -= grid->GetScrollPageSize(orient);
+  else if (type == wxEVT_SCROLLWIN_PAGEDOWN)
+    pos += grid->GetScrollPageSize(orient);
+  else if (type == wxEVT_SCROLLWIN_THUMBTRACK ||
+           type == wxEVT_SCROLLWIN_THUMBRELEASE)
+    pos = ev.GetPosition();
+
+  // Scroll() enforces the upper limit; -1 means "leave unchanged".
+  pos = wxMax(0, pos);
+  if (orient == wxHORIZONTAL)
+    grid->Scroll(pos, wxDefaultCoord);
+  else
+    grid->Scroll(wxDefaultCoord, pos);
+}
+
 void LogbookDialog::gridGlobalScrolled(wxScrollWinEvent& ev) {
   ev.Skip();
-  m_gridWeather->HandleOnScroll(ev);
-  m_gridMotorSails->HandleOnScroll(ev);
+  syncGridScroll(m_gridWeather, ev);
+  syncGridScroll(m_gridMotorSails, ev);
 }
 
 void LogbookDialog::gridWeatherScrolled(wxScrollWinEvent& ev) {
   ev.Skip();
-  m_gridGlobal->HandleOnScroll(ev);
-  m_gridMotorSails->HandleOnScroll(ev);
+  syncGridScroll(m_gridGlobal, ev);
+  syncGridScroll(m_gridMotorSails, ev);
 }
 
 void LogbookDialog::gridMotorSailsScrolled(wxScrollWinEvent& ev) {
   ev.Skip();
-  m_gridWeather->HandleOnScroll(ev);
-  m_gridGlobal->HandleOnScroll(ev);
+  syncGridScroll(m_gridWeather, ev);
+  syncGridScroll(m_gridGlobal, ev);
 }
 
 void LogbookDialog::m_gridMotorSailsOnKeyDown(wxKeyEvent& ev) {

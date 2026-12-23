@@ -2390,16 +2390,10 @@ void CrewList::saveODT(wxString savePath, wxString layout, bool mode) {
           dialog->m_gridCrew->GetCellValue(row, ONBOARD) == "")
         continue;
       newMiddleODT = middleODT;
-#ifdef __WXOSX__
       wxArrayString watch;
       for (int col = 0; col < colsMax; col++)
         newMiddleODT = replacePlaceholder(newMiddleODT, headerODT, 0, row, col,
                                           mode, watch, 0);
-#else
-      for (int col = 0; col < colsMax; col++)
-        newMiddleODT = replacePlaceholder(newMiddleODT, headerODT, 0, row, col,
-                                          mode, (wxArrayString)0, 0);
-#endif
       odtFile << newMiddleODT;
     }
   }

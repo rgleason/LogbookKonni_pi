@@ -309,14 +309,10 @@ bool NMEA0183L::Parse( void )
 
 //          Traverse the response list to find a mnemonic match
 
-        wxMRLNode *node = response_table.GetFirst();
-
         int comparison  = 0;
 
-        while ( node )
+        for ( RESPONSE *resp : response_table )
         {
-            RESPONSE *resp = node->GetData();
-
             comparison = mnemonic.Cmp( resp->Mnemonic );
 
             if ( comparison == 0 )
@@ -342,8 +338,6 @@ bool NMEA0183L::Parse( void )
 
                 break;
             }
-
-            node = node->GetNext();
         }
 
     }
