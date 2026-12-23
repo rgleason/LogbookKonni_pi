@@ -10,7 +10,9 @@ po/*.pot
 cache
 cmake-build-*
 plugins
-*.bat
+!ci/*.bat
+!buildwin/*.bat
 *.bak
 buildwin/*.7z
 *.user
+!build_x64.bat
