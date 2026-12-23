@@ -34,7 +34,7 @@ option(PLUGIN_USE_SVG "Use SVG graphics" ON)
 # -------  Plugin setup --------
 
 set(PKG_NAME LogbookKonni_pi)
-set(PKG_VERSION  1.5.03.0) 
+set(PKG_VERSION  1.5.10.0) 
 set(PKG_PRERELEASE "")  # Empty, or a tag like 'beta'
 
 set(DISPLAY_NAME Logbook)    # Dialogs, installer artifacts, ...
@@ -79,6 +79,16 @@ SET(SRC
 )
 
 set(PKG_API_LIB api-18)  #  A directory in libs/ e. g., api-17 or api-16
+
+# Minimum version which should be loaded. Ignored if api < 22. 
+# Allows plugins using functions from 1.22+ API to be loaded by 
+# hosts only supporting 1.21; plugins then needs to check if host 
+# supports 1.22+ before using such functions. 
+# If undefined, plugin will only be loaded by host supporting the 
+# included api. 
+## set(MIN_API_VERSION 1.21) 
+
+  
 
 macro(late_init)
   # Perform initialization after the PACKAGE_NAME library, compilers
