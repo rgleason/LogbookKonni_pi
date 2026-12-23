@@ -8,7 +8,7 @@ id: org.opencpn.OpenCPN.Plugin.Logbook
 runtime: org.opencpn.OpenCPN
 runtime-version: stable
 #runtime-version: master   # for nightly builds
-sdk: org.freedesktop.Sdk//22.08
+sdk: org.freedesktop.Sdk//24.08
 build-extension: true
 separate-locales: false
 appstream-compose: false
@@ -56,7 +56,7 @@ modules:
 #  
 #  runtime: org.opencpn.OpenCPN
 #  runtime-version: stable
-# -sdk: org.freedesktop.Sdk//22.08
+# -sdk: org.freedesktop.Sdk//24.08
 # +sdk: org.freedesktop.Sdk//24.08
 #  build-extension: true
 #  separate-locales: false
@@ -86,7 +86,7 @@ modules:
 # +#  runtime: org.opencpn.OpenCPN
 # +# -runtime-version: beta   # FIXME(alec) Revert to stable when updated to 22.08
 # +# +runtime-version: stable
-# +#  sdk: org.freedesktop.Sdk//22.08
+# +#  sdk: org.freedesktop.Sdk//24.08
 # +#  build-extension: true
 # +#  separate-locales: false
 # diff --git a/flatpak/org.opencpn.OpenCPN.Plugin.shipdriver.yaml b/flatpak/org.opencpn.OpenCPN.Plugin.shipdriver.yaml
@@ -108,7 +108,7 @@ modules:
 #  
 #  runtime: org.opencpn.OpenCPN
 #  runtime-version: stable
-# -sdk: org.freedesktop.Sdk//22.08
+# -sdk: org.freedesktop.Sdk//24.08
 # +sdk: org.freedesktop.Sdk//24.08
 #  build-extension: true
 #  separate-locales: false
@@ -138,6 +138,6 @@ modules:
 # +#  runtime: org.opencpn.OpenCPN
 # +# -runtime-version: beta   # FIXME(alec) Revert to stable when updated to 22.08
 # +# +runtime-version: stable
-# +#  sdk: org.freedesktop.Sdk//22.08
+# +#  sdk: org.freedesktop.Sdk//24.08
 # +#  build-extension: true
 # +#  separate-locales: false
