@@ -24,6 +24,7 @@
 // PLEASE DO "NOT" EDIT THIS FILE!
 ///////////////////////////////////////////////////////////////////////////
 
+#include "DpiUtils.h"
 #include "LogbookOptions.h"
 
 #include <memory>
@@ -50,7 +51,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
                                logbookkonni_pi* log_pi, wxWindowID id,
                                const wxString& title, const wxPoint& pos,
                                const wxSize& size, long style)
-    : wxDialog(parent, id, title, pos, size, style) {
+    : wxDialog(parent, id, title, pos, DialogSize(parent, size), style) {
   this->opt = opt;
   this->log_pi = log_pi;
 
@@ -150,8 +151,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer53->Add(m_staticText128, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT | wxLEFT,
                  5);
 
-  m_textCtrlDateSeparator = new wxTextCtrl(
-      m_panel15, wxID_ANY, _("."), wxDefaultPosition, wxSize(20, -1), 0);
+  m_textCtrlDateSeparator =
+      new wxTextCtrl(m_panel15, wxID_ANY, _("."), wxDefaultPosition,
+                     DIP(this, wxSize(20, -1)), 0);
   m_textCtrlDateSeparator->SetMaxLength(1);
   fgSizer53->Add(m_textCtrlDateSeparator, 0, wxALIGN_CENTER_VERTICAL, 0);
 
@@ -201,8 +203,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
 
   fgSizer18->Add(100, 0, 1, wxEXPAND, 5);
 
-  m_radioBtnUTC = new wxRadioButton(m_panel15, wxID_ANY, _("UTC"),
-                                    wxDefaultPosition, wxSize(80, -1), 0);
+  m_radioBtnUTC =
+      new wxRadioButton(m_panel15, wxID_ANY, _("UTC"), wxDefaultPosition,
+                        DIP(this, wxSize(80, -1)), 0);
   fgSizer18->Add(m_radioBtnUTC, 0, wxALL | wxALIGN_CENTER_VERTICAL, 0);
 
   m_radioBtnLocal = new wxRadioButton(m_panel15, wxID_ANY, _("Local = UTC"),
@@ -214,13 +217,13 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   int m_choiceTzIndicatorNChoices =
       sizeof(m_choiceTzIndicatorChoices) / sizeof(wxString);
 #ifdef __WXOSX__
-  m_choiceTzIndicator =
-      new wxChoice(m_panel15, wxID_ANY, wxDefaultPosition, wxSize(50, -1),
-                   m_choiceTzIndicatorNChoices, m_choiceTzIndicatorChoices, 0);
+  m_choiceTzIndicator = new wxChoice(
+      m_panel15, wxID_ANY, wxDefaultPosition, DIP(this, wxSize(50, -1)),
+      m_choiceTzIndicatorNChoices, m_choiceTzIndicatorChoices, 0);
 #else
-  m_choiceTzIndicator =
-      new wxChoice(m_panel15, wxID_ANY, wxDefaultPosition, wxSize(40, -1),
-                   m_choiceTzIndicatorNChoices, m_choiceTzIndicatorChoices, 0);
+  m_choiceTzIndicator = new wxChoice(
+      m_panel15, wxID_ANY, wxDefaultPosition, DIP(this, wxSize(40, -1)),
+      m_choiceTzIndicatorNChoices, m_choiceTzIndicatorChoices, 0);
 #endif
   m_choiceTzIndicator->SetSelection(0);
   fgSizer18->Add(m_choiceTzIndicator, 0, wxALL | wxALIGN_CENTER_VERTICAL, 0);
@@ -231,18 +234,19 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   int m_choiceTzHoursNChoices =
       sizeof(m_choiceTzHoursChoices) / sizeof(wxString);
 #ifdef __WXOSX__
-  m_choiceTzHours =
-      new wxChoice(m_panel15, wxID_ANY, wxDefaultPosition, wxSize(50, -1),
-                   m_choiceTzHoursNChoices, m_choiceTzHoursChoices, 0);
+  m_choiceTzHours = new wxChoice(
+      m_panel15, wxID_ANY, wxDefaultPosition, DIP(this, wxSize(50, -1)),
+      m_choiceTzHoursNChoices, m_choiceTzHoursChoices, 0);
 #else
-  m_choiceTzHours =
-      new wxChoice(m_panel15, wxID_ANY, wxDefaultPosition, wxSize(40, -1),
-                   m_choiceTzHoursNChoices, m_choiceTzHoursChoices, 0);
+  m_choiceTzHours = new wxChoice(
+      m_panel15, wxID_ANY, wxDefaultPosition, DIP(this, wxSize(40, -1)),
+      m_choiceTzHoursNChoices, m_choiceTzHoursChoices, 0);
 #endif
   fgSizer18->Add(m_choiceTzHours, 0, wxALL | wxALIGN_CENTER_VERTICAL, 0);
 
-  m_staticText71 = new wxStaticText(m_panel15, wxID_ANY, _("h"),
-                                    wxDefaultPosition, wxSize(35, -1), 0);
+  m_staticText71 =
+      new wxStaticText(m_panel15, wxID_ANY, _("h"), wxDefaultPosition,
+                       DIP(this, wxSize(35, -1)), 0);
   m_staticText71->Wrap(-1);
   fgSizer18->Add(m_staticText71, 0, wxALL | wxALIGN_CENTER_VERTICAL, 0);
 
@@ -452,11 +456,11 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText56->Wrap(-1);
   fgSizer14->Add(m_staticText56, 0, wxALIGN_CENTER_VERTICAL | wxALL, 5);
 
-  m_timerText =
-      new wxTextCtrl(m_panel15, wxID_ANY,
-                     _("automatic line by timer\nYou can set/unset a timer\n "
-                       "by clicking the bullet\nChange this text in options"),
-                     wxDefaultPosition, wxSize(250, 40), wxTE_MULTILINE);
+  m_timerText = new wxTextCtrl(
+      m_panel15, wxID_ANY,
+      _("automatic line by timer\nYou can set/unset a timer\n "
+        "by clicking the bullet\nChange this text in options"),
+      wxDefaultPosition, DIP(this, wxSize(250, 40)), wxTE_MULTILINE);
   fgSizer14->Add(m_timerText, 0, 0, 5);
 
   fgSizer14->Add(10, 0, 1, wxEXPAND, 5);
@@ -468,7 +472,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
 
   m_textCtrlWayPoint = new wxTextCtrl(
       m_panel15, wxID_ANY, _("automatic line\nWaypoint arrived:"),
-      wxDefaultPosition, wxSize(250, 40), wxTE_MULTILINE);
+      wxDefaultPosition, DIP(this, wxSize(250, 40)), wxTE_MULTILINE);
   fgSizer14->Add(m_textCtrlWayPoint, 0, wxALL | wxEXPAND, 0);
 
   fgSizer14->Add(0, 0, 1, wxEXPAND, 5);
@@ -478,9 +482,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText122->Wrap(-1);
   fgSizer14->Add(m_staticText122, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrlGuradChanged =
-      new wxTextCtrl(m_panel15, wxID_ANY, _("automatic line\nchange of guards"),
-                     wxDefaultPosition, wxSize(250, 40), wxTE_MULTILINE);
+  m_textCtrlGuradChanged = new wxTextCtrl(
+      m_panel15, wxID_ANY, _("automatic line\nchange of guards"),
+      wxDefaultPosition, DIP(this, wxSize(250, 40)), wxTE_MULTILINE);
   //	m_textCtrlGuradChanged->SetMaxLength( 0 );
   fgSizer14->Add(m_textCtrlGuradChanged, 0, wxALL | wxEXPAND, 0);
 
@@ -491,9 +495,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText1231->Wrap(-1);
   fgSizer14->Add(m_staticText1231, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrlEverySMText =
-      new wxTextCtrl(m_panel15, wxID_ANY, _("automatic line\nDistance > "),
-                     wxDefaultPosition, wxSize(250, 40), wxTE_MULTILINE);
+  m_textCtrlEverySMText = new wxTextCtrl(
+      m_panel15, wxID_ANY, _("automatic line\nDistance > "), wxDefaultPosition,
+      DIP(this, wxSize(250, 40)), wxTE_MULTILINE);
   //	m_textCtrlEverySMText->SetMaxLength( 0 );
   fgSizer14->Add(m_textCtrlEverySMText, 0, wxALL | wxEXPAND, 0);
 
@@ -506,7 +510,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
 
   m_textCtrlChancedCourse = new wxTextCtrl(
       m_panel15, wxID_ANY, _("automatic line\nchange of course >"),
-      wxDefaultPosition, wxSize(250, 40), wxTE_MULTILINE);
+      wxDefaultPosition, DIP(this, wxSize(250, 40)), wxTE_MULTILINE);
   //	m_textCtrlChancedCourse->SetMaxLength( 0 );
   fgSizer14->Add(m_textCtrlChancedCourse, 0, wxALL | wxEXPAND, 0);
 
@@ -621,7 +625,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText99->Wrap(-1);
   m_staticText99->SetFont(
       wxFont(wxNORMAL_FONT->GetPointSize(), 70, 90, 92, false, wxEmptyString));
-  m_staticText99->SetMinSize(wxSize(150, -1));
+  m_staticText99->SetMinSize(DIP(this, wxSize(150, -1)));
   fgSizer44->Add(m_staticText99, 0, wxALL, 0);
   fgSizer44->Add(0, 0, 1, wxEXPAND, 5);
   fgSizer44->Add(0, 0, 1, wxEXPAND, 5);
@@ -630,7 +634,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText100 = new wxStaticText(m_panel20, wxID_ANY, _("Tank"),
                                      wxDefaultPosition, wxDefaultSize, 0);
   m_staticText100->Wrap(-1);
-  m_staticText100->SetMinSize(wxSize(120, -1));
+  m_staticText100->SetMinSize(DIP(this, wxSize(120, -1)));
 
   fgSizer44->Add(m_staticText100, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
@@ -645,7 +649,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText102 = new wxStaticText(m_panel20, wxID_ANY, _("Watermaker"),
                                      wxDefaultPosition, wxDefaultSize, 0);
   m_staticText102->Wrap(-1);
-  m_staticText102->SetMinSize(wxSize(120, -1));
+  m_staticText102->SetMinSize(DIP(this, wxSize(120, -1)));
 
   fgSizer44->Add(m_staticText102, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
@@ -673,7 +677,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText96->Wrap(-1);
   m_staticText96->SetFont(
       wxFont(wxNORMAL_FONT->GetPointSize(), 70, 90, 92, false, wxEmptyString));
-  m_staticText96->SetMinSize(wxSize(150, -1));
+  m_staticText96->SetMinSize(DIP(this, wxSize(150, -1)));
   fgSizer43->Add(m_staticText96, 0, wxALL, 0);
   fgSizer43->Add(0, 0, 1, wxEXPAND, 5);
   fgSizer43->Add(0, 0, 1, wxEXPAND, 5);
@@ -682,7 +686,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText97 = new wxStaticText(m_panel20, wxID_ANY, _("Tank"),
                                     wxDefaultPosition, wxDefaultSize, 0);
   m_staticText97->Wrap(-1);
-  m_staticText97->SetMinSize(wxSize(120, -1));
+  m_staticText97->SetMinSize(DIP(this, wxSize(120, -1)));
 
   fgSizer43->Add(m_staticText97, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
@@ -709,7 +713,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText104->Wrap(-1);
   m_staticText104->SetFont(
       wxFont(wxNORMAL_FONT->GetPointSize(), 70, 90, 92, false, wxEmptyString));
-  m_staticText104->SetMinSize(wxSize(150, -1));
+  m_staticText104->SetMinSize(DIP(this, wxSize(150, -1)));
   fgSizer45->Add(m_staticText104, 0, wxALL, 0);
   fgSizer45->Add(0, 0, 1, wxEXPAND, 5);
   fgSizer45->Add(0, 0, 1, wxEXPAND, 5);
@@ -718,7 +722,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText105 = new wxStaticText(m_panel20, wxID_ANY, _("Bank #1"),
                                      wxDefaultPosition, wxDefaultSize, 0);
   m_staticText105->Wrap(-1);
-  m_staticText105->SetMinSize(wxSize(120, -1));
+  m_staticText105->SetMinSize(DIP(this, wxSize(120, -1)));
 
   fgSizer45->Add(m_staticText105, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
@@ -731,7 +735,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText107 = new wxStaticText(m_panel20, wxID_ANY, _("Bank #2"),
                                      wxDefaultPosition, wxDefaultSize, 0);
   m_staticText107->Wrap(-1);
-  m_staticText107->SetMinSize(wxSize(120, -1));
+  m_staticText107->SetMinSize(DIP(this, wxSize(120, -1)));
 
   fgSizer45->Add(m_staticText107, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
@@ -782,11 +786,11 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer91->Add(m_staticText31, 0, wxALIGN_CENTER_VERTICAL, 5);
 #ifdef __WXOSX__
   m_sDeg = new wxTextCtrl(m_panel16, wxID_ANY, "\xA1", wxDefaultPosition,
-                          wxSize(40, -1), 0);
+                          DIP(this, wxSize(40, -1)), 0);
   // don't know if \xA1 is correct, cannot compile for apple
 #else
   m_sDeg = new wxTextCtrl(m_panel16, wxID_ANY, "\xB0", wxDefaultPosition,
-                          wxSize(40, -1), 0);
+                          DIP(this, wxSize(40, -1)), 0);
 #endif
   fgSizer91->Add(m_sDeg, 0, 0, 5);
 
@@ -796,7 +800,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer91->Add(m_staticText35, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
 
   m_sMin = new wxTextCtrl(m_panel16, wxID_ANY, _("'"), wxDefaultPosition,
-                          wxSize(40, -1), 0);
+                          DIP(this, wxSize(40, -1)), 0);
   fgSizer91->Add(m_sMin, 0, 0, 5);
 
   m_staticText36 = new wxStaticText(m_panel16, wxID_ANY, _("Seconds"),
@@ -805,7 +809,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer91->Add(m_staticText36, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
 
   m_sSec = new wxTextCtrl(m_panel16, wxID_ANY, _("\""), wxDefaultPosition,
-                          wxSize(40, -1), 0);
+                          DIP(this, wxSize(40, -1)), 0);
   fgSizer91->Add(m_sSec, 0, 0, 5);
 
   fgSizer91->Add(100, 0, 1, wxEXPAND, 5);
@@ -861,7 +865,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer91->Add(m_staticText41, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
 
   m_smeter = new wxTextCtrl(m_panel16, wxID_ANY, _("m"), wxDefaultPosition,
-                            wxSize(40, -1), 0);
+                            DIP(this, wxSize(40, -1)), 0);
   fgSizer91->Add(m_smeter, 0, 0, 5);
   fgSizer91->Add(0, 0, 1, wxEXPAND, 5);
   fgSizer91->Add(0, 0, 1, wxEXPAND, 5);
@@ -888,7 +892,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer91->Add(m_staticText48, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
 
   m_sFeet = new wxTextCtrl(m_panel16, wxID_ANY, _("ft"), wxDefaultPosition,
-                           wxSize(40, -1), 0);
+                           DIP(this, wxSize(40, -1)), 0);
   fgSizer91->Add(m_sFeet, 0, 0, 5);
   fgSizer91->Add(0, 0, 1, wxEXPAND, 0);
   fgSizer91->Add(0, 0, 1, wxEXPAND, 0);
@@ -915,7 +919,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
                  5);
 
   m_sFathom = new wxTextCtrl(m_panel16, wxID_ANY, _("fm"), wxDefaultPosition,
-                             wxSize(40, -1), 0);
+                             DIP(this, wxSize(40, -1)), 0);
   fgSizer91->Add(m_sFathom, 0, 0, 5);
   fgSizer91->Add(0, 1, 1, wxEXPAND, 0);
   fgSizer91->Add(0, 0, 1, wxEXPAND, 0);
@@ -934,7 +938,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer91->Add(m_staticText43, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 0);
 
   m_sBaro = new wxTextCtrl(m_panel16, wxID_ANY, _("mb"), wxDefaultPosition,
-                           wxSize(40, -1), 0);
+                           DIP(this, wxSize(40, -1)), 0);
   fgSizer91->Add(m_sBaro, 0, 0, 5);
   fgSizer91->Add(0, 0, 1, wxEXPAND, 5);
   fgSizer91->Add(0, 0, 1, wxEXPAND, 5);
@@ -965,8 +969,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText791->Wrap(-1);
   fgSizer91->Add(m_staticText791, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 0);
 
-  m_textCtrlTemperature = new wxTextCtrl(m_panel16, wxID_ANY, _("F"),
-                                         wxDefaultPosition, wxSize(40, -1), 0);
+  m_textCtrlTemperature =
+      new wxTextCtrl(m_panel16, wxID_ANY, _("F"), wxDefaultPosition,
+                     DIP(this, wxSize(40, -1)), 0);
   fgSizer91->Add(m_textCtrlTemperature, 0, wxALL, 0);
   fgSizer91->Add(0, 0, 1, wxEXPAND, 5);
   fgSizer91->Add(0, 0, 1, wxEXPAND, 5);
@@ -987,7 +992,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer91->Add(m_staticText47, 0, wxALIGN_CENTER_VERTICAL, 5);
 
   m_sLiter = new wxTextCtrl(m_panel16, wxID_ANY, _("gal"), wxDefaultPosition,
-                            wxSize(40, -1), 0);
+                            DIP(this, wxSize(40, -1)), 0);
   fgSizer91->Add(m_sLiter, 0, 0, 5);
 
   m_staticText50 = new wxStaticText(m_panel16, wxID_ANY, _("Motor Hours"),
@@ -996,7 +1001,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer91->Add(m_staticText50, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
 
   m_sMotorh = new wxTextCtrl(m_panel16, wxID_ANY, _("h"), wxDefaultPosition,
-                             wxSize(40, -1), 0);
+                             DIP(this, wxSize(40, -1)), 0);
   fgSizer91->Add(m_sMotorh, 0, 0, 5);
 
   m_staticText106 = new wxStaticText(m_panel16, wxID_ANY, _("Ampere"),
@@ -1005,7 +1010,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer91->Add(m_staticText106, 0, wxALL, 5);
 
   m_textCtrlAmpere = new wxTextCtrl(m_panel16, wxID_ANY, "A", wxDefaultPosition,
-                                    wxSize(40, -1), 0);
+                                    DIP(this, wxSize(40, -1)), 0);
   fgSizer91->Add(m_textCtrlAmpere, 0, wxALL, 0);
   fgSizer91->Add(0, 0, 1, wxEXPAND, 5);
 
@@ -1014,8 +1019,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText135->Wrap(-1);
   fgSizer91->Add(m_staticText135, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 0);
 
-  m_textCtrlEngine = new wxTextCtrl(m_panel16, wxID_ANY, _("E"),
-                                    wxDefaultPosition, wxSize(40, -1), 0);
+  m_textCtrlEngine =
+      new wxTextCtrl(m_panel16, wxID_ANY, _("E"), wxDefaultPosition,
+                     DIP(this, wxSize(40, -1)), 0);
   fgSizer91->Add(m_textCtrlEngine, 0, 0, 5);
 
   m_staticText137 = new wxStaticText(m_panel16, wxID_ANY, _("PropShaft"),
@@ -1023,8 +1029,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText137->Wrap(-1);
   fgSizer91->Add(m_staticText137, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, 5);
 
-  m_textCtrlPropShaft = new wxTextCtrl(m_panel16, wxID_ANY, _("S"),
-                                       wxDefaultPosition, wxSize(40, -1), 0);
+  m_textCtrlPropShaft =
+      new wxTextCtrl(m_panel16, wxID_ANY, _("S"), wxDefaultPosition,
+                     DIP(this, wxSize(40, -1)), 0);
   fgSizer91->Add(m_textCtrlPropShaft, 0, 0, 5);
 
   m_staticText136 = new wxStaticText(m_panel16, wxID_ANY, _("Revolutions"),
@@ -1032,8 +1039,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText136->Wrap(-1);
   fgSizer91->Add(m_staticText136, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrRPM = new wxTextCtrl(m_panel16, wxID_ANY, _("RPM"),
-                                wxDefaultPosition, wxSize(50, -1), 0);
+  m_textCtrRPM =
+      new wxTextCtrl(m_panel16, wxID_ANY, _("RPM"), wxDefaultPosition,
+                     DIP(this, wxSize(50, -1)), 0);
   fgSizer91->Add(m_textCtrRPM, 0, 0, 5);
   m_staticText70 = new wxStaticText(m_panel16, wxID_ANY, _("Maintenance"),
                                     wxDefaultPosition, wxDefaultSize, 0);
@@ -1049,7 +1057,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer91->Add(m_staticText712, 0, wxALL | wxALIGN_CENTER_VERTICAL, 0);
 
   m_Days = new wxTextCtrl(m_panel16, wxID_ANY, _("Day(s)"), wxDefaultPosition,
-                          wxSize(60, -1), 0);
+                          DIP(this, wxSize(60, -1)), 0);
   fgSizer91->Add(m_Days, 0, wxALL, 0);
 
   m_staticText72 = new wxStaticText(m_panel16, wxID_ANY, _("Week(s)"),
@@ -1058,7 +1066,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer91->Add(m_staticText72, 0, wxALL, 5);
 
   m_Weeks = new wxTextCtrl(m_panel16, wxID_ANY, _("Week(s)"), wxDefaultPosition,
-                           wxSize(60, -1), 0);
+                           DIP(this, wxSize(60, -1)), 0);
   fgSizer91->Add(m_Weeks, 0, wxALL, 0);
 
   m_staticText73 = new wxStaticText(m_panel16, wxID_ANY, _("Month "),
@@ -1067,7 +1075,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer91->Add(m_staticText73, 0, wxALL, 5);
 
   m_textMonth = new wxTextCtrl(m_panel16, wxID_ANY, _("Month"),
-                               wxDefaultPosition, wxSize(60, -1), 0);
+                               wxDefaultPosition, DIP(this, wxSize(60, -1)), 0);
   fgSizer91->Add(m_textMonth, 0, wxALL, 0);
 
   fgSizer30->Add(fgSizer91, 1, wxEXPAND, 5);
@@ -1100,13 +1108,13 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   wxString m_choiceDirChoices[] = {_("True"), _("Relative")};
   int m_choiceDirNChoices = sizeof(m_choiceDirChoices) / sizeof(wxString);
 #ifdef __WXOSX__
-  m_choiceDir =
-      new wxChoice(m_panel16, wxID_ANY, wxPoint(-1, -1), wxSize(80, -1),
-                   m_choiceDirNChoices, m_choiceDirChoices, 0);
+  m_choiceDir = new wxChoice(m_panel16, wxID_ANY, wxPoint(-1, -1),
+                             DIP(this, wxSize(80, -1)), m_choiceDirNChoices,
+                             m_choiceDirChoices, 0);
 #else
-  m_choiceDir =
-      new wxChoice(m_panel16, wxID_ANY, wxPoint(-1, -1), wxSize(65, -1),
-                   m_choiceDirNChoices, m_choiceDirChoices, 0);
+  m_choiceDir = new wxChoice(m_panel16, wxID_ANY, wxPoint(-1, -1),
+                             DIP(this, wxSize(65, -1)), m_choiceDirNChoices,
+                             m_choiceDirChoices, 0);
 #endif
   m_choiceDir->SetSelection(1);
   fgSizer32->Add(m_choiceDir, 0, wxALIGN_CENTER_VERTICAL, 5);
@@ -1144,8 +1152,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText761->Wrap(-1);
   fgSizer321->Add(m_staticText761, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrlODTEditor = new wxTextCtrl(m_panel17, wxID_ANY, wxEmptyString,
-                                       wxDefaultPosition, wxSize(420, -1), 0);
+  m_textCtrlODTEditor =
+      new wxTextCtrl(m_panel17, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(420, -1)), 0);
   m_textCtrlODTEditor->SetToolTip(
       _("to use MS-Word, append %s like "
         "this:\n\"C:\\yourPathToWinword\\WINWORD.EXE\" %s"));
@@ -1164,8 +1173,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer321->Add(m_staticText77, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
 #ifdef __WXOSX__
-  m_textCtrlDataManager = new wxTextCtrl(m_panel17, wxID_ANY, wxEmptyString,
-                                         wxDefaultPosition, wxSize(420, -1), 0);
+  m_textCtrlDataManager =
+      new wxTextCtrl(m_panel17, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(420, -1)), 0);
 #else
   m_textCtrlDataManager = new wxTextCtrl(m_panel17, wxID_ANY, wxEmptyString,
                                          wxDefaultPosition, wxSize(-1, -1), 0);
@@ -1184,8 +1194,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer321->Add(m_staticText78, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
 #ifdef __WXOSX__
-  m_textCtrlMailClient = new wxTextCtrl(m_panel17, wxID_ANY, wxEmptyString,
-                                        wxDefaultPosition, wxSize(420, -1), 0);
+  m_textCtrlMailClient =
+      new wxTextCtrl(m_panel17, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(420, -1)), 0);
 #else
   m_textCtrlMailClient = new wxTextCtrl(m_panel17, wxID_ANY, wxEmptyString,
                                         wxDefaultPosition, wxSize(-1, -1), 0);
@@ -1205,7 +1216,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
 
   m_textCtrlHTMLEditorPath =
       new wxTextCtrl(m_panel17, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                     wxSize(420, -1), 0);
+                     DIP(this, wxSize(420, -1)), 0);
   fgSizer321->Add(m_textCtrlHTMLEditorPath, 1, wxALL | wxALIGN_CENTER_VERTICAL,
                   5);
 
@@ -1283,8 +1294,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText1281->Wrap(-1);
   fgSizer431->Add(m_staticText1281, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrlKMLLineWidt = new wxTextCtrl(m_panel27, wxID_ANY, _("4"),
-                                         wxDefaultPosition, wxSize(40, -1), 0);
+  m_textCtrlKMLLineWidt =
+      new wxTextCtrl(m_panel27, wxID_ANY, _("4"), wxDefaultPosition,
+                     DIP(this, wxSize(40, -1)), 0);
   fgSizer431->Add(m_textCtrlKMLLineWidt, 0, wxALL, 5);
 
   fgSizer431->Add(0, 0, 1, wxEXPAND, 5);
@@ -1399,8 +1411,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
 
   fgSizer511->Add(m_checkBoxEng1RPM, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrlEngine1 = new wxTextCtrl(m_panel28, wxID_ANY, wxEmptyString,
-                                     wxDefaultPosition, wxSize(40, -1), 0);
+  m_textCtrlEngine1 =
+      new wxTextCtrl(m_panel28, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(40, -1)), 0);
   m_textCtrlEngine1->Enable(false);
 
   fgSizer511->Add(m_textCtrlEngine1, 0, wxALL, 5);
@@ -1417,8 +1430,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
 
   fgSizer511->Add(m_checkBoxEng2RPM, 0, wxALL, 5);
 
-  m_textCtrlEngine2 = new wxTextCtrl(m_panel28, wxID_ANY, wxEmptyString,
-                                     wxDefaultPosition, wxSize(40, -1), 0);
+  m_textCtrlEngine2 =
+      new wxTextCtrl(m_panel28, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(40, -1)), 0);
   m_textCtrlEngine2->Enable(false);
 
   fgSizer511->Add(m_textCtrlEngine2, 0, wxALL, 5);
@@ -1435,8 +1449,9 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
 
   fgSizer511->Add(m_checkBoxGenRPM, 0, wxALL, 5);
 
-  m_textCtrlGenerator = new wxTextCtrl(m_panel28, wxID_ANY, wxEmptyString,
-                                       wxDefaultPosition, wxSize(40, -1), 0);
+  m_textCtrlGenerator =
+      new wxTextCtrl(m_panel28, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(40, -1)), 0);
   m_textCtrlGenerator->Enable(false);
 
   fgSizer511->Add(m_textCtrlGenerator, 0, wxALL, 5);
@@ -1500,11 +1515,11 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_gridSailNames->SetMargins(0, 0);
 
   // Columns
-  m_gridSailNames->SetColSize(0, 80);
-  m_gridSailNames->SetColSize(1, 175);
+  m_gridSailNames->SetColSize(0, DIP(this, 80));
+  m_gridSailNames->SetColSize(1, DIP(this, 175));
   m_gridSailNames->EnableDragColMove(false);
   m_gridSailNames->EnableDragColSize(true);
-  m_gridSailNames->SetColLabelSize(30);
+  m_gridSailNames->SetColLabelSize(DIP(this, 30));
   m_gridSailNames->SetColLabelValue(0, _("Abbreviations"));
   m_gridSailNames->SetColLabelValue(1, _("Name"));
   m_gridSailNames->SetColLabelAlignment(wxALIGN_CENTRE, wxALIGN_CENTRE);
@@ -2079,7 +2094,7 @@ void LogbookOptions::OnButtonToSailsSpace(wxCommandEvent& event) {
       new wxButton(m_panelSailsCheckbox, wxID_ANY, _("none"), wxDefaultPosition,
                    wxDefaultSize, 0);
   m_buttonSailsReset->SetToolTip(_("Reset"));
-  m_buttonSailsReset->SetMinSize(wxSize(50, 25));
+  m_buttonSailsReset->SetMinSize(DIP(this, wxSize(50, 25)));
 
   fgSizerSailsCheckboxes->Add(m_buttonSailsReset, 0, 0, 5);
 

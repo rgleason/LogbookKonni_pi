@@ -61,6 +61,7 @@
 #include <wx/tokenzr.h>
 #include <wx/treectrl.h>
 
+#include "DpiUtils.h"
 #include "Options.h"
 #include "icons.h"
 #include "logbook_pi.h"
@@ -93,7 +94,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
                              wxWindow* parent, wxWindowID id,
                              const wxString& title, const wxPoint& pos,
                              const wxSize& size, long style)
-    : wxDialog(parent, id, title, pos, size, style) {
+    : wxDialog(parent, id, title, pos, DialogSize(parent, size), style) {
   logbook = NULL;
   logbookPlugIn = d;
   timer = t;
@@ -137,8 +138,8 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   bSizer6->Add(m_staticline8, 0, wxEXPAND | wxALL, 5);
 
   m_bpButtonShowHideLayout =
-      new wxBitmapButton(m_panel2, wxID_ANY, forward_xpm, wxDefaultPosition,
-                         wxSize(-1, -1), wxBU_AUTODRAW);
+      new wxBitmapButton(m_panel2, wxID_ANY, forward_xpm,
+                         wxDefaultPosition, wxSize(-1, -1), wxBU_AUTODRAW);
   m_bpButtonShowHideLayout->SetToolTip(_("Show Layout Selection Mode"));
 
   bSizer6->Add(m_bpButtonShowHideLayout, 0, wxALIGN_CENTER_VERTICAL, 0);
@@ -156,8 +157,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
                 5);
 
   wxArrayString logbookChoiceChoices;
-  logbookChoice = new wxChoice(m_panelLayout, wxID_ANY, wxDefaultPosition,
-                               wxSize(180, -1), logbookChoiceChoices, 0);
+  logbookChoice =
+      new wxChoice(m_panelLayout, wxID_ANY, wxDefaultPosition,
+                   DIP(this, wxSize(180, -1)), logbookChoiceChoices, 0);
   logbookChoice->SetSelection(0);
   logbookChoice->SetToolTip(
       _("Select a layout which is displayed\nwith button \"View\""));
@@ -274,8 +276,8 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   bSizer6->Add(m_staticline411, 0, wxEXPAND | wxTOP | wxBOTTOM | wxRIGHT, 5);
 
   m_bpButtonShowHideStatusGlobal =
-      new wxBitmapButton(m_panel2, wxID_ANY, up_xpm, wxDefaultPosition,
-                         wxSize(-1, -1), wxBU_AUTODRAW);
+      new wxBitmapButton(m_panel2, wxID_ANY, up_xpm,
+                         wxDefaultPosition, wxSize(-1, -1), wxBU_AUTODRAW);
   m_bpButtonShowHideStatusGlobal->SetToolTip(_("Show/Hide Statusbar"));
 
   bSizer6->Add(m_bpButtonShowHideStatusGlobal, 0, wxALIGN_CENTER_VERTICAL, 5);
@@ -313,12 +315,13 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
                                       wxDefaultPosition, wxDefaultSize, 0);
   m_staticText1241->Wrap(-1);
   bSizer39->Add(m_staticText1241, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
-  m_bpButtonTimer = new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
-                                       wxDefaultPosition, wxSize(-1, -1), 0);
-#else
   m_bpButtonTimer =
-      new myBitmapButton(Statusbar, wxID_ANY, _("Timer"), *_img_Bullet_red,
+      new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
                          wxDefaultPosition, wxSize(-1, -1), 0);
+#else
+  m_bpButtonTimer = new myBitmapButton(Statusbar, wxID_ANY, _("Timer"),
+                                       *_img_Bullet_red,
+                                       wxDefaultPosition, wxSize(-1, -1), 0);
 #endif
 
   bSizer39->Add(m_bpButtonTimer, 0, wxALIGN_CENTER_VERTICAL, 5);
@@ -331,12 +334,13 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
                                        wxDefaultPosition, wxDefaultSize, 0);
   m_staticText12411->Wrap(-1);
   bSizer39->Add(m_staticText12411, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, 5);
-  m_bpButtonWatch = new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
-                                       wxDefaultPosition, wxSize(-1, -1), 0);
-#else
   m_bpButtonWatch =
-      new myBitmapButton(Statusbar, wxID_ANY, _("Watch"), *_img_Bullet_red,
+      new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
                          wxDefaultPosition, wxSize(-1, -1), 0);
+#else
+  m_bpButtonWatch = new myBitmapButton(Statusbar, wxID_ANY, _("Watch"),
+                                       *_img_Bullet_red,
+                                       wxDefaultPosition, wxSize(-1, -1), 0);
 #endif
 
   bSizer39->Add(m_bpButtonWatch, 0, wxALIGN_CENTER_VERTICAL, 5);
@@ -354,9 +358,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
       new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
                          wxDefaultPosition, wxSize(-1, -1), 0);
 #else
-  m_bpButton8Waypoint =
-      new myBitmapButton(Statusbar, wxID_ANY, _("Waypoint"), *_img_Bullet_red,
-                         wxDefaultPosition, wxSize(-1, -1), 0);
+  m_bpButton8Waypoint = new myBitmapButton(
+      Statusbar, wxID_ANY, _("Waypoint"), *_img_Bullet_red,
+      wxDefaultPosition, wxSize(-1, -1), 0);
 #endif
 
   bSizer39->Add(m_bpButton8Waypoint, 0, wxALIGN_CENTER_VERTICAL, 5);
@@ -370,19 +374,20 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
                                        wxDefaultPosition, wxDefaultSize, 0);
   m_staticText12411->Wrap(-1);
   bSizer39->Add(m_staticText12411, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, 5);
-  m_bpButtonDistance = new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
-                                          wxDefaultPosition, wxSize(-1, -1), 0);
-#else
   m_bpButtonDistance =
-      new myBitmapButton(Statusbar, wxID_ANY, _("Distance"), *_img_Bullet_red,
+      new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
                          wxDefaultPosition, wxSize(-1, -1), 0);
+#else
+  m_bpButtonDistance = new myBitmapButton(Statusbar, wxID_ANY, _("Distance"),
+                                          *_img_Bullet_red,
+                                          wxDefaultPosition, wxSize(-1, -1), 0);
 #endif
 
   bSizer39->Add(m_bpButtonDistance, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
 
   m_textCtrlStatusDistance =
       new wxTextCtrl(Statusbar, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                     wxSize(60, -1), wxTE_PROCESS_ENTER);
+                     DIP(this, wxSize(60, -1)), wxTE_PROCESS_ENTER);
   m_textCtrlStatusDistance->SetToolTip(
       _("Set the desired distance in NM...m...km\n = (Track made good)"));
 
@@ -397,18 +402,19 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
                                       wxDefaultPosition, wxDefaultSize, 0);
   m_staticText1241->Wrap(-1);
   bSizer39->Add(m_staticText1241, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
-  m_bpButtonCourse = new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
-                                        wxDefaultPosition, wxSize(-1, -1), 0);
-#else
   m_bpButtonCourse =
-      new myBitmapButton(Statusbar, wxID_ANY, _("Course"), *_img_Bullet_red,
+      new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
                          wxDefaultPosition, wxSize(-1, -1), 0);
+#else
+  m_bpButtonCourse = new myBitmapButton(Statusbar, wxID_ANY, _("Course"),
+                                        *_img_Bullet_red,
+                                        wxDefaultPosition, wxSize(-1, -1), 0);
 #endif
   bSizer39->Add(m_bpButtonCourse, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
 
   m_textCtrlStatusCourseDeg =
       new wxTextCtrl(Statusbar, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                     wxSize(40, -1), wxTE_PROCESS_ENTER);
+                     DIP(this, wxSize(40, -1)), wxTE_PROCESS_ENTER);
   m_textCtrlStatusCourseDeg->SetToolTip(
       _("Set desired Degrees\nif the course changes by this amount\na "
         "course-changed-event occurs"));
@@ -418,7 +424,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
 
   m_textCtrlStatusCourseMin =
       new wxTextCtrl(Statusbar, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                     wxSize(35, -1), wxTE_PROCESS_ENTER);
+                     DIP(this, wxSize(35, -1)), wxTE_PROCESS_ENTER);
   m_textCtrlStatusCourseMin->SetToolTip(
       _("Set desired delay in minutes\nIt's a good idea to set here a value > "
         "0\nto find the right wind."));
@@ -449,9 +455,10 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer53->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
 
 #ifdef __WXOSX__
-  fgSizer53->SetMinSize(wxSize(-1, 45));  // war ,25
-  m_staticTextStatusText = new wxStaticText(
-      Statusbar, wxID_ANY, "T\nT", wxDefaultPosition, wxSize(350, -1), 0);
+  fgSizer53->SetMinSize(DIP(this, wxSize(-1, 45)));  // war ,25
+  m_staticTextStatusText =
+      new wxStaticText(Statusbar, wxID_ANY, "T\nT", wxDefaultPosition,
+                       DIP(this, wxSize(350, -1)), 0);
 #else
   m_staticTextStatusText = new wxStaticText(
       Statusbar, wxID_ANY, "T\nT", wxDefaultPosition, wxDefaultSize, 0);
@@ -487,23 +494,23 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_gridGlobal->SetMargins(0, 0);
 
   // Columns
-  m_gridGlobal->SetColSize(0, 144);
-  m_gridGlobal->SetColSize(1, 89);
-  m_gridGlobal->SetColSize(2, 63);
-  m_gridGlobal->SetColSize(3, 35);
-  m_gridGlobal->SetColSize(4, 157);
-  m_gridGlobal->SetColSize(5, 58);
-  m_gridGlobal->SetColSize(6, 86);
-  m_gridGlobal->SetColSize(7, 143);
-  m_gridGlobal->SetColSize(8, 54);
-  m_gridGlobal->SetColSize(9, 50);
-  m_gridGlobal->SetColSize(10, 55);
-  m_gridGlobal->SetColSize(11, 57);
-  m_gridGlobal->SetColSize(12, 62);
-  m_gridGlobal->SetColSize(13, 248);
+  m_gridGlobal->SetColSize(0, DIP(this, 144));
+  m_gridGlobal->SetColSize(1, DIP(this, 89));
+  m_gridGlobal->SetColSize(2, DIP(this, 63));
+  m_gridGlobal->SetColSize(3, DIP(this, 35));
+  m_gridGlobal->SetColSize(4, DIP(this, 157));
+  m_gridGlobal->SetColSize(5, DIP(this, 58));
+  m_gridGlobal->SetColSize(6, DIP(this, 86));
+  m_gridGlobal->SetColSize(7, DIP(this, 143));
+  m_gridGlobal->SetColSize(8, DIP(this, 54));
+  m_gridGlobal->SetColSize(9, DIP(this, 50));
+  m_gridGlobal->SetColSize(10, DIP(this, 55));
+  m_gridGlobal->SetColSize(11, DIP(this, 57));
+  m_gridGlobal->SetColSize(12, DIP(this, 62));
+  m_gridGlobal->SetColSize(13, DIP(this, 248));
   m_gridGlobal->EnableDragColMove(false);
   m_gridGlobal->EnableDragColSize(true);
-  m_gridGlobal->SetColLabelSize(40);
+  m_gridGlobal->SetColLabelSize(DIP(this, 40));
   m_gridGlobal->SetColLabelValue(0, _("Route"));
   m_gridGlobal->SetColLabelValue(1, _("Date"));
   m_gridGlobal->SetColLabelValue(2, _("Time"));
@@ -523,7 +530,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   // Rows
   m_gridGlobal->AutoSizeRows();
   m_gridGlobal->EnableDragRowSize(true);
-  m_gridGlobal->SetRowLabelSize(30);
+  m_gridGlobal->SetRowLabelSize(DIP(this, 30));
   m_gridGlobal->SetRowLabelAlignment(wxALIGN_CENTRE, wxALIGN_CENTRE);
 
   // Label Appearance
@@ -603,24 +610,24 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_gridWeather->SetMargins(0, 0);
 
   // Columns
-  m_gridWeather->SetColSize(0, 69);
-  m_gridWeather->SetColSize(1, 78);
-  m_gridWeather->SetColSize(2, 74);
-  m_gridWeather->SetColSize(3, 66);
-  m_gridWeather->SetColSize(4, 81);
-  m_gridWeather->SetColSize(5, 76);
-  m_gridWeather->SetColSize(6, 81);
-  m_gridWeather->SetColSize(7, 76);
-  m_gridWeather->SetColSize(8, 63);
-  m_gridWeather->SetColSize(9, 76);
-  m_gridWeather->SetColSize(10, 92);
-  m_gridWeather->SetColSize(11, 89);
-  m_gridWeather->SetColSize(12, 80);
-  m_gridWeather->SetColSize(13, 80);
-  m_gridWeather->SetColSize(14, 80);
+  m_gridWeather->SetColSize(0, DIP(this, 69));
+  m_gridWeather->SetColSize(1, DIP(this, 78));
+  m_gridWeather->SetColSize(2, DIP(this, 74));
+  m_gridWeather->SetColSize(3, DIP(this, 66));
+  m_gridWeather->SetColSize(4, DIP(this, 81));
+  m_gridWeather->SetColSize(5, DIP(this, 76));
+  m_gridWeather->SetColSize(6, DIP(this, 81));
+  m_gridWeather->SetColSize(7, DIP(this, 76));
+  m_gridWeather->SetColSize(8, DIP(this, 63));
+  m_gridWeather->SetColSize(9, DIP(this, 76));
+  m_gridWeather->SetColSize(10, DIP(this, 92));
+  m_gridWeather->SetColSize(11, DIP(this, 89));
+  m_gridWeather->SetColSize(12, DIP(this, 80));
+  m_gridWeather->SetColSize(13, DIP(this, 80));
+  m_gridWeather->SetColSize(14, DIP(this, 80));
   m_gridWeather->EnableDragColMove(false);
   m_gridWeather->EnableDragColSize(true);
-  m_gridWeather->SetColLabelSize(40);
+  m_gridWeather->SetColLabelSize(DIP(this, 40));
   m_gridWeather->SetColLabelValue(0, _("Barometer"));
   m_gridWeather->SetColLabelValue(1, _("Hygrometer"));
   m_gridWeather->SetColLabelValue(2, _("Air"));
@@ -647,7 +654,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
 
   // Rows
   m_gridWeather->EnableDragRowSize(true);
-  m_gridWeather->SetRowLabelSize(30);
+  m_gridWeather->SetRowLabelSize(DIP(this, 30));
   m_gridWeather->SetRowLabelAlignment(wxALIGN_CENTRE, wxALIGN_CENTRE);
 
   // Label Appearance
@@ -676,33 +683,33 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_gridMotorSails->SetMargins(0, 0);
 
   // Columns
-  m_gridMotorSails->SetColSize(0, 62);
-  m_gridMotorSails->SetColSize(1, 96);
-  m_gridMotorSails->SetColSize(2, 63);
-  m_gridMotorSails->SetColSize(3, 101);
-  m_gridMotorSails->SetColSize(4, 87);
-  m_gridMotorSails->SetColSize(5, 70);
-  m_gridMotorSails->SetColSize(6, 82);
-  m_gridMotorSails->SetColSize(7, 75);
-  m_gridMotorSails->SetColSize(8, 63);
-  m_gridMotorSails->SetColSize(9, 66);
-  m_gridMotorSails->SetColSize(10, 66);
-  m_gridMotorSails->SetColSize(11, 75);
-  m_gridMotorSails->SetColSize(12, 116);
-  m_gridMotorSails->SetColSize(13, 76);
-  m_gridMotorSails->SetColSize(14, 97);
-  m_gridMotorSails->SetColSize(15, 75);
-  m_gridMotorSails->SetColSize(16, 77);
-  m_gridMotorSails->SetColSize(17, 62);
-  m_gridMotorSails->SetColSize(18, 80);
-  m_gridMotorSails->SetColSize(19, 124);
-  m_gridMotorSails->SetColSize(20, 80);
-  m_gridMotorSails->SetColSize(21, 250);
-  m_gridMotorSails->SetColSize(22, 219);
-  m_gridMotorSails->SetColSize(23, 219);
+  m_gridMotorSails->SetColSize(0, DIP(this, 62));
+  m_gridMotorSails->SetColSize(1, DIP(this, 96));
+  m_gridMotorSails->SetColSize(2, DIP(this, 63));
+  m_gridMotorSails->SetColSize(3, DIP(this, 101));
+  m_gridMotorSails->SetColSize(4, DIP(this, 87));
+  m_gridMotorSails->SetColSize(5, DIP(this, 70));
+  m_gridMotorSails->SetColSize(6, DIP(this, 82));
+  m_gridMotorSails->SetColSize(7, DIP(this, 75));
+  m_gridMotorSails->SetColSize(8, DIP(this, 63));
+  m_gridMotorSails->SetColSize(9, DIP(this, 66));
+  m_gridMotorSails->SetColSize(10, DIP(this, 66));
+  m_gridMotorSails->SetColSize(11, DIP(this, 75));
+  m_gridMotorSails->SetColSize(12, DIP(this, 116));
+  m_gridMotorSails->SetColSize(13, DIP(this, 76));
+  m_gridMotorSails->SetColSize(14, DIP(this, 97));
+  m_gridMotorSails->SetColSize(15, DIP(this, 75));
+  m_gridMotorSails->SetColSize(16, DIP(this, 77));
+  m_gridMotorSails->SetColSize(17, DIP(this, 62));
+  m_gridMotorSails->SetColSize(18, DIP(this, 80));
+  m_gridMotorSails->SetColSize(19, DIP(this, 124));
+  m_gridMotorSails->SetColSize(20, DIP(this, 80));
+  m_gridMotorSails->SetColSize(21, DIP(this, 250));
+  m_gridMotorSails->SetColSize(22, DIP(this, 219));
+  m_gridMotorSails->SetColSize(23, DIP(this, 219));
   m_gridMotorSails->EnableDragColMove(false);
   m_gridMotorSails->EnableDragColSize(true);
-  m_gridMotorSails->SetColLabelSize(40);
+  m_gridMotorSails->SetColLabelSize(DIP(this, 40));
   m_gridMotorSails->SetColLabelValue(0, _("Engine #1"));
   m_gridMotorSails->SetColLabelValue(1, _("#1 Total"));
   m_gridMotorSails->SetColLabelValue(2, "#1 ");
@@ -731,7 +738,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
 
   // Rows
   m_gridMotorSails->EnableDragRowSize(true);
-  m_gridMotorSails->SetRowLabelSize(30);
+  m_gridMotorSails->SetRowLabelSize(DIP(this, 30));
   m_gridMotorSails->SetRowLabelAlignment(wxALIGN_CENTRE, wxALIGN_CENTRE);
 
   // Label Appearance
@@ -774,7 +781,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer251->SetFlexibleDirection(wxBOTH);
   fgSizer251->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
 #endif
-  fgSizer251->SetMinSize(wxSize(-1, 400));
+  fgSizer251->SetMinSize(DIP(this, wxSize(-1, 400)));
   wxBoxSizer* bSizer51;
   bSizer51 = new wxBoxSizer(wxVERTICAL);
 
@@ -797,8 +804,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   bSizer61->Add(m_staticText323, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   wxArrayString overviewChoiceChoices;
-  overviewChoice = new wxChoice(m_panel142, wxID_ANY, wxDefaultPosition,
-                                wxSize(180, -1), overviewChoiceChoices, 0);
+  overviewChoice =
+      new wxChoice(m_panel142, wxID_ANY, wxDefaultPosition,
+                   DIP(this, wxSize(180, -1)), overviewChoiceChoices, 0);
   overviewChoice->SetToolTip(
       _("Select a layout which is displayed\nwith button \"View\""));
   overviewChoice->SetSelection(0);
@@ -881,42 +889,42 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_gridOverview->SetMargins(0, 0);
 
   // Columns
-  m_gridOverview->SetColSize(0, 153);
-  m_gridOverview->SetColSize(1, 144);
-  m_gridOverview->SetColSize(2, 60);
-  m_gridOverview->SetColSize(3, 60);
-  m_gridOverview->SetColSize(4, 100);
-  m_gridOverview->SetColSize(5, 73);
-  m_gridOverview->SetColSize(6, 93);
-  m_gridOverview->SetColSize(7, 96);
-  m_gridOverview->SetColSize(8, 70);
-  m_gridOverview->SetColSize(9, 80);
-  m_gridOverview->SetColSize(10, 80);
-  m_gridOverview->SetColSize(11, 80);
-  m_gridOverview->SetColSize(12, 80);
-  m_gridOverview->SetColSize(13, 114);
-  m_gridOverview->SetColSize(14, 108);
-  m_gridOverview->SetColSize(15, 93);
-  m_gridOverview->SetColSize(16, 129);
-  m_gridOverview->SetColSize(17, 80);
-  m_gridOverview->SetColSize(18, 80);
-  m_gridOverview->SetColSize(19, 100);
-  m_gridOverview->SetColSize(20, 80);
-  m_gridOverview->SetColSize(21, 80);
-  m_gridOverview->SetColSize(22, 80);
-  m_gridOverview->SetColSize(23, 80);
-  m_gridOverview->SetColSize(24, 123);
-  m_gridOverview->SetColSize(25, 80);
-  m_gridOverview->SetColSize(26, 80);
-  m_gridOverview->SetColSize(27, 80);
-  m_gridOverview->SetColSize(28, 80);
-  m_gridOverview->SetColSize(29, 80);
-  m_gridOverview->SetColSize(30, 80);
-  m_gridOverview->SetColSize(31, 110);
-  m_gridOverview->SetColSize(32, 80);
+  m_gridOverview->SetColSize(0, DIP(this, 153));
+  m_gridOverview->SetColSize(1, DIP(this, 144));
+  m_gridOverview->SetColSize(2, DIP(this, 60));
+  m_gridOverview->SetColSize(3, DIP(this, 60));
+  m_gridOverview->SetColSize(4, DIP(this, 100));
+  m_gridOverview->SetColSize(5, DIP(this, 73));
+  m_gridOverview->SetColSize(6, DIP(this, 93));
+  m_gridOverview->SetColSize(7, DIP(this, 96));
+  m_gridOverview->SetColSize(8, DIP(this, 70));
+  m_gridOverview->SetColSize(9, DIP(this, 80));
+  m_gridOverview->SetColSize(10, DIP(this, 80));
+  m_gridOverview->SetColSize(11, DIP(this, 80));
+  m_gridOverview->SetColSize(12, DIP(this, 80));
+  m_gridOverview->SetColSize(13, DIP(this, 114));
+  m_gridOverview->SetColSize(14, DIP(this, 108));
+  m_gridOverview->SetColSize(15, DIP(this, 93));
+  m_gridOverview->SetColSize(16, DIP(this, 129));
+  m_gridOverview->SetColSize(17, DIP(this, 80));
+  m_gridOverview->SetColSize(18, DIP(this, 80));
+  m_gridOverview->SetColSize(19, DIP(this, 100));
+  m_gridOverview->SetColSize(20, DIP(this, 80));
+  m_gridOverview->SetColSize(21, DIP(this, 80));
+  m_gridOverview->SetColSize(22, DIP(this, 80));
+  m_gridOverview->SetColSize(23, DIP(this, 80));
+  m_gridOverview->SetColSize(24, DIP(this, 123));
+  m_gridOverview->SetColSize(25, DIP(this, 80));
+  m_gridOverview->SetColSize(26, DIP(this, 80));
+  m_gridOverview->SetColSize(27, DIP(this, 80));
+  m_gridOverview->SetColSize(28, DIP(this, 80));
+  m_gridOverview->SetColSize(29, DIP(this, 80));
+  m_gridOverview->SetColSize(30, DIP(this, 80));
+  m_gridOverview->SetColSize(31, DIP(this, 110));
+  m_gridOverview->SetColSize(32, DIP(this, 80));
   m_gridOverview->EnableDragColMove(false);
   m_gridOverview->EnableDragColSize(true);
-  m_gridOverview->SetColLabelSize(40);
+  m_gridOverview->SetColLabelSize(DIP(this, 40));
   m_gridOverview->SetColLabelValue(0, _("Logbook"));
   m_gridOverview->SetColLabelValue(1, _("Route"));
   m_gridOverview->SetColLabelValue(2, _("Start"));
@@ -954,14 +962,14 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
 
   // Rows
   m_gridOverview->EnableDragRowSize(true);
-  m_gridOverview->SetRowLabelSize(30);
+  m_gridOverview->SetRowLabelSize(DIP(this, 30));
   m_gridOverview->SetRowLabelAlignment(wxALIGN_CENTRE, wxALIGN_CENTRE);
 
   // Label Appearance
 
   // Cell Defaults
   m_gridOverview->SetDefaultCellAlignment(wxALIGN_RIGHT, wxALIGN_TOP);
-  m_gridOverview->SetMinSize(wxSize(-1, 400));
+  m_gridOverview->SetMinSize(DIP(this, wxSize(-1, 400)));
 
   m_menuOverView = new wxMenu();
   wxMenuItem* m_menuItemOverviewRoute;
@@ -1024,7 +1032,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
 
   wxArrayString crewChoiceChoices;
   crewChoice = new wxChoice(m_panel21, wxID_ANY, wxDefaultPosition,
-                            wxSize(180, -1), crewChoiceChoices, 0);
+                            DIP(this, wxSize(180, -1)), crewChoiceChoices, 0);
   crewChoice->SetSelection(0);
   crewChoice->SetToolTip(
       _("Select a layout which is displayed\nwith button \"View\""));
@@ -1108,24 +1116,24 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_gridCrew->SetMargins(0, 0);
 
   // Columns
-  m_gridCrew->SetColSize(0, 60);
-  m_gridCrew->SetColSize(1, 154);
-  m_gridCrew->SetColSize(2, 139);
-  m_gridCrew->SetColSize(3, 140);
-  m_gridCrew->SetColSize(4, 50);
-  m_gridCrew->SetColSize(5, 78);
-  m_gridCrew->SetColSize(6, 127);
-  m_gridCrew->SetColSize(7, 116);
-  m_gridCrew->SetColSize(8, 118);
-  m_gridCrew->SetColSize(9, 147);
-  m_gridCrew->SetColSize(10, 110);
-  m_gridCrew->SetColSize(11, 82);
-  m_gridCrew->SetColSize(12, 155);
-  m_gridCrew->SetColSize(13, 261);
-  m_gridCrew->SetColSize(14, 243);
+  m_gridCrew->SetColSize(0, DIP(this, 60));
+  m_gridCrew->SetColSize(1, DIP(this, 154));
+  m_gridCrew->SetColSize(2, DIP(this, 139));
+  m_gridCrew->SetColSize(3, DIP(this, 140));
+  m_gridCrew->SetColSize(4, DIP(this, 50));
+  m_gridCrew->SetColSize(5, DIP(this, 78));
+  m_gridCrew->SetColSize(6, DIP(this, 127));
+  m_gridCrew->SetColSize(7, DIP(this, 116));
+  m_gridCrew->SetColSize(8, DIP(this, 118));
+  m_gridCrew->SetColSize(9, DIP(this, 147));
+  m_gridCrew->SetColSize(10, DIP(this, 110));
+  m_gridCrew->SetColSize(11, DIP(this, 82));
+  m_gridCrew->SetColSize(12, DIP(this, 155));
+  m_gridCrew->SetColSize(13, DIP(this, 261));
+  m_gridCrew->SetColSize(14, DIP(this, 243));
   m_gridCrew->EnableDragColMove(false);
   m_gridCrew->EnableDragColSize(true);
-  m_gridCrew->SetColLabelSize(40);
+  m_gridCrew->SetColLabelSize(DIP(this, 40));
   m_gridCrew->SetColLabelValue(0, _("Onboard"));
   m_gridCrew->SetColLabelValue(1, _("Name"));
   m_gridCrew->SetColLabelValue(2, _("Birthname"));
@@ -1145,7 +1153,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
 
   // Rows
   m_gridCrew->EnableDragRowSize(true);
-  m_gridCrew->SetRowLabelSize(30);
+  m_gridCrew->SetRowLabelSize(DIP(this, 30));
   m_gridCrew->SetRowLabelAlignment(wxALIGN_CENTRE, wxALIGN_CENTRE);
 
   // Label Appearance
@@ -1217,16 +1225,16 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
 
   m_textCtrlWatchStartDate =
       new wxTextCtrl(m_panel22, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                     wxSize(95, -1), wxTE_CENTRE | wxTE_READONLY);
+                     DIP(this, wxSize(95, -1)), wxTE_CENTRE | wxTE_READONLY);
   m_textCtrlWatchStartDate->SetToolTip(
       _("Set the startdate of the sailing trip"));
 
   sbSizer61->Add(m_textCtrlWatchStartDate, 0, wxALL | wxALIGN_CENTER_VERTICAL,
                  5);
 
-  m_textCtrlWatchStartTime =
-      new wxTextCtrl(m_panel22, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                     wxSize(45, -1), wxTE_CENTRE | wxTE_PROCESS_ENTER);
+  m_textCtrlWatchStartTime = new wxTextCtrl(
+      m_panel22, wxID_ANY, wxEmptyString, wxDefaultPosition,
+      DIP(this, wxSize(45, -1)), wxTE_CENTRE | wxTE_PROCESS_ENTER);
   m_textCtrlWatchStartTime->SetMaxLength(5);
   m_textCtrlWatchStartTime->SetToolTip(
       _("Set the starttime of your sailing trip"));
@@ -1239,8 +1247,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_staticText1161->Wrap(-1);
   sbSizer61->Add(m_staticText1161, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrlWakeTrip = new wxTextCtrl(m_panel22, wxID_ANY, "10",
-                                      wxDefaultPosition, wxSize(30, -1), 0);
+  m_textCtrlWakeTrip =
+      new wxTextCtrl(m_panel22, wxID_ANY, "10", wxDefaultPosition,
+                     DIP(this, wxSize(30, -1)), 0);
   m_textCtrlWakeTrip->SetToolTip(_("Length of your sailing trip"));
 
   sbSizer61->Add(m_textCtrlWakeTrip, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
@@ -1270,7 +1279,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   sbSizer61->Add(m_staticline35, 0, wxEXPAND | wxALL, 5);
 
   m_buttonDayMinus = new wxButton(m_panel22, wxID_ANY, "<", wxDefaultPosition,
-                                  wxSize(30, -1), 0);
+                                  DIP(this, wxSize(30, -1)), 0);
   m_buttonDayMinus->Enable(false);
   m_buttonDayMinus->SetToolTip(_("Day backward"));
 
@@ -1284,7 +1293,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   sbSizer61->Add(m_buttonNow, 0, wxALL, 5);
 
   m_buttonDayPlus = new wxButton(m_panel22, wxID_ANY, ">", wxDefaultPosition,
-                                 wxSize(30, -1), 0);
+                                 DIP(this, wxSize(30, -1)), 0);
   m_buttonDayPlus->Enable(false);
   m_buttonDayPlus->SetToolTip(_("Day forward"));
 
@@ -1295,9 +1304,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_staticTextWakeDay->Wrap(-1);
   sbSizer61->Add(m_staticTextWakeDay, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrlWakeDay =
-      new wxTextCtrl(m_panel22, wxID_ANY, "0", wxDefaultPosition,
-                     wxSize(30, -1), wxTE_CENTRE | wxTE_PROCESS_ENTER);
+  m_textCtrlWakeDay = new wxTextCtrl(
+      m_panel22, wxID_ANY, "0", wxDefaultPosition, DIP(this, wxSize(30, -1)),
+      wxTE_CENTRE | wxTE_PROCESS_ENTER);
   m_textCtrlWakeDay->SetToolTip(
       _("Shows/Sets the day\nDisplays the data in your ODT/Browser-program "
         "from this day to end"));
@@ -1339,22 +1348,22 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_gridCrewWake->SetMargins(0, 0);
 
   // Columns
-  m_gridCrewWake->SetColSize(0, 160);
+  m_gridCrewWake->SetColSize(0, DIP(this, 160));
   m_gridCrewWake->AutoSizeColumns();
   m_gridCrewWake->EnableDragColMove(false);
   m_gridCrewWake->EnableDragColSize(true);
-  m_gridCrewWake->SetColLabelSize(40);
+  m_gridCrewWake->SetColLabelSize(DIP(this, 40));
   m_gridCrewWake->SetColLabelValue(0, _("1. Watch"));
   m_gridCrewWake->SetColLabelAlignment(wxALIGN_CENTRE, wxALIGN_CENTRE);
 
   // Rows
-  m_gridCrewWake->SetRowSize(0, 19);
-  m_gridCrewWake->SetRowSize(1, 19);
-  m_gridCrewWake->SetRowSize(2, 19);
-  m_gridCrewWake->SetRowSize(3, 19);
+  m_gridCrewWake->SetRowSize(0, DIP(this, 19));
+  m_gridCrewWake->SetRowSize(1, DIP(this, 19));
+  m_gridCrewWake->SetRowSize(2, DIP(this, 19));
+  m_gridCrewWake->SetRowSize(3, DIP(this, 19));
   m_gridCrewWake->AutoSizeRows();
   m_gridCrewWake->EnableDragRowSize(true);
-  m_gridCrewWake->SetRowLabelSize(80);
+  m_gridCrewWake->SetRowLabelSize(DIP(this, 80));
   m_gridCrewWake->SetRowLabelValue(0, _("Watchtime"));
   m_gridCrewWake->SetRowLabelValue(1, _("Date"));
   m_gridCrewWake->SetRowLabelValue(2, _("Time"));
@@ -1452,7 +1461,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
 
   m_toggleBtnShowEquipment =
       new wxToggleButton(m_panel3, wxID_ANY, _("Show Equipment"),
-                         wxDefaultPosition, wxSize(120, -1), 0);
+                         wxDefaultPosition, DIP(this, wxSize(120, -1)), 0);
   m_toggleBtnShowEquipment->SetToolTip(_("Show/Hide Equipmentgrid"));
   bSizer10->Add(m_toggleBtnShowEquipment, 0, wxALL | wxALIGN_CENTER_VERTICAL,
                 5);
@@ -1480,7 +1489,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
 
   wxArrayString boatChoiceChoices;
   boatChoice = new wxChoice(m_panel3, wxID_ANY, wxDefaultPosition,
-                            wxSize(180, -1), boatChoiceChoices, 0);
+                            DIP(this, wxSize(180, -1)), boatChoiceChoices, 0);
   boatChoice->SetToolTip(
       _("Select a layout which is displayed\nwith button \"View\""));
   boatChoice->SetSelection(0);
@@ -1530,7 +1539,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_splitter1->Connect(wxEVT_IDLE,
                        wxIdleEventHandler(LogbookDialog::m_splitter1OnIdle),
                        NULL, this);
-  m_splitter1->SetMinimumPaneSize(15);
+  m_splitter1->SetMinimumPaneSize(DIP(this, 15));
 
   m_panel72 = new wxPanel(m_splitter1, wxID_ANY, wxDefaultPosition,
                           wxDefaultSize, wxTAB_TRAVERSAL);
@@ -1555,7 +1564,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer38->Add(bname, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   boatName = new wxTextCtrl(m_panel72, 1, wxEmptyString, wxDefaultPosition,
-                            wxSize(200, -1), 0);
+                            DIP(this, wxSize(200, -1)), 0);
   fgSizer38->Add(boatName, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   m_staticText114 = new wxStaticText(m_panel72, wxID_ANY, _("Homeport"),
@@ -1564,7 +1573,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer38->Add(m_staticText114, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   homeport = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                            wxDefaultPosition, wxSize(150, -1), 0);
+                            wxDefaultPosition, DIP(this, wxSize(150, -1)), 0);
   fgSizer38->Add(homeport, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   m_staticText115 = new wxStaticText(m_panel72, wxID_ANY, _("Callsign"),
@@ -1605,7 +1614,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer38->Add(m_staticText119, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   insurance = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                             wxDefaultPosition, wxSize(200, -1), 0);
+                             wxDefaultPosition, DIP(this, wxSize(200, -1)), 0);
   fgSizer38->Add(insurance, 0, wxALL, 5);
 
   m_staticText118 = new wxStaticText(m_panel72, wxID_ANY, _("Registration"),
@@ -1613,8 +1622,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_staticText118->Wrap(-1);
   fgSizer38->Add(m_staticText118, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  registration = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                                wxDefaultPosition, wxSize(150, -1), 0);
+  registration =
+      new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(150, -1)), 0);
   fgSizer38->Add(registration, 0, wxALL, 5);
 
   m_staticText120 = new wxStaticText(m_panel72, wxID_ANY, _("Policy"),
@@ -1653,7 +1663,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer39->Add(m_staticText90, 0, wxALL, 5);
 
   ownerName = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                             wxDefaultPosition, wxSize(200, -1), 0);
+                             wxDefaultPosition, DIP(this, wxSize(200, -1)), 0);
   fgSizer39->Add(ownerName, 0, wxALL, 5);
 
   m_staticText91 = new wxStaticText(m_panel72, wxID_ANY, _("Firstname"),
@@ -1661,8 +1671,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_staticText91->Wrap(-1);
   fgSizer39->Add(m_staticText91, 0, wxALL, 5);
 
-  ownerFirstname = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                                  wxDefaultPosition, wxSize(150, -1), 0);
+  ownerFirstname =
+      new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(150, -1)), 0);
   fgSizer39->Add(ownerFirstname, 0, wxALL, 5);
 
   m_staticText95 = new wxStaticText(m_panel72, wxID_ANY, _("Telephone"),
@@ -1671,7 +1682,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer39->Add(m_staticText95, 0, wxALL, 5);
 
   ownerPhone = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                              wxDefaultPosition, wxSize(200, -1), 0);
+                              wxDefaultPosition, DIP(this, wxSize(200, -1)), 0);
   fgSizer39->Add(ownerPhone, 0, wxALL, 5);
 
   fgSizer39->Add(0, 0, 1, wxEXPAND, 5);
@@ -1687,8 +1698,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_staticText92->Wrap(-1);
   fgSizer39->Add(m_staticText92, 0, wxALL, 5);
 
-  ownerStreet = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                               wxDefaultPosition, wxSize(200, -1), 0);
+  ownerStreet =
+      new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(200, -1)), 0);
   fgSizer39->Add(ownerStreet, 0, wxALL, 5);
 
   m_staticText93 = new wxStaticText(m_panel72, wxID_ANY, _("Zip"),
@@ -1697,7 +1709,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer39->Add(m_staticText93, 0, wxALL, 5);
 
   owenerZip = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                             wxDefaultPosition, wxSize(150, -1), 0);
+                             wxDefaultPosition, DIP(this, wxSize(150, -1)), 0);
   fgSizer39->Add(owenerZip, 0, wxALL, 5);
 
   m_staticText94 = new wxStaticText(m_panel72, wxID_ANY, _("Town"),
@@ -1706,7 +1718,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer39->Add(m_staticText94, 0, wxALL, 5);
 
   ownerTown = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                             wxDefaultPosition, wxSize(200, -1), 0);
+                             wxDefaultPosition, DIP(this, wxSize(200, -1)), 0);
   fgSizer39->Add(ownerTown, 0, wxALL, 5);
 
   sbSizer6->Add(fgSizer39, 1, wxEXPAND, 5);
@@ -1729,7 +1741,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer33->Add(m_staticText128, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   boatType = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                            wxDefaultPosition, wxSize(150, -1), 0);
+                            wxDefaultPosition, DIP(this, wxSize(150, -1)), 0);
   fgSizer33->Add(boatType, 0, wxALL, 5);
 
   m_staticText125 = new wxStaticText(m_panel72, wxID_ANY, _("Builder"),
@@ -1738,7 +1750,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer33->Add(m_staticText125, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   builder = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                           wxDefaultPosition, wxSize(150, -1), 0);
+                           wxDefaultPosition, DIP(this, wxSize(150, -1)), 0);
   fgSizer33->Add(builder, 0, wxALL, 5);
 
   m_staticText124 = new wxStaticText(m_panel72, wxID_ANY, _("Hull"),
@@ -1774,7 +1786,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer33->Add(m_staticText123, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   designer = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                            wxDefaultPosition, wxSize(150, -1), 0);
+                            wxDefaultPosition, DIP(this, wxSize(150, -1)), 0);
   fgSizer33->Add(designer, 0, wxALL, 5);
 
   m_staticText129 = new wxStaticText(m_panel72, wxID_ANY, _("Construction"),
@@ -1782,8 +1794,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_staticText129->Wrap(-1);
   fgSizer33->Add(m_staticText129, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  construction = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                                wxDefaultPosition, wxSize(150, -1), 0);
+  construction =
+      new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(150, -1)), 0);
   fgSizer33->Add(construction, 0, wxALL, 5);
 
   fgSizer33->Add(0, 0, 1, wxEXPAND, 5);
@@ -1804,7 +1817,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer33->Add(m_staticText106, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   LOA = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                       wxSize(80, -1), 0);
+                       DIP(this, wxSize(80, -1)), 0);
   LOA->SetToolTip(_("Length over all"));
 
   fgSizer33->Add(LOA, 0, wxALL, 5);
@@ -1815,7 +1828,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer33->Add(m_staticText107, 0, wxALL, 5);
 
   LOD = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                       wxSize(80, -1), 0);
+                       DIP(this, wxSize(80, -1)), 0);
   LOD->SetToolTip(_("Length over Deck"));
 
   fgSizer33->Add(LOD, 0, wxALL, 5);
@@ -1826,7 +1839,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer33->Add(m_staticText108, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   LWL = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                       wxSize(80, -1), 0);
+                       DIP(this, wxSize(80, -1)), 0);
   LWL->SetToolTip(_("Length in Waterline"));
 
   fgSizer33->Add(LWL, 0, wxALL, 5);
@@ -1837,7 +1850,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer33->Add(m_staticText109, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   beam = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                        wxSize(80, -1), 0);
+                        DIP(this, wxSize(80, -1)), 0);
   beam->SetToolTip(_("Greatest Width of Hull"));
 
   fgSizer33->Add(beam, 0, wxALL, 5);
@@ -1848,11 +1861,11 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer33->Add(m_staticText110, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   draft = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                         wxSize(80, -1), 0);
+                         DIP(this, wxSize(80, -1)), 0);
   fgSizer33->Add(draft, 0, wxALL, 5);
 
   UserLabel1 = new wxTextCtrl(m_panel72, wxID_ANY, _("UserLabel"),
-                              wxDefaultPosition, wxSize(40, -1), 0);
+                              wxDefaultPosition, DIP(this, wxSize(40, -1)), 0);
   UserLabel1->SetToolTip(_("write your own label"));
 
   fgSizer33->Add(UserLabel1, 0, wxALL, 5);
@@ -1862,7 +1875,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer33->Add(Userfield1, 0, wxALL, 5);
 
   UserLabel2 = new wxTextCtrl(m_panel72, wxID_ANY, _("UserLabel"),
-                              wxDefaultPosition, wxSize(60, -1), 0);
+                              wxDefaultPosition, DIP(this, wxSize(60, -1)), 0);
   UserLabel2->SetToolTip(_("write your own label"));
 
   fgSizer33->Add(UserLabel2, 0, wxALL, 5);
@@ -1872,14 +1885,14 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   fgSizer33->Add(Userfield2, 0, wxALL, 5);
 
   UserLabel3 = new wxTextCtrl(m_panel72, wxID_ANY, _("UserLabel"),
-                              wxDefaultPosition, wxSize(60, -1), 0);
+                              wxDefaultPosition, DIP(this, wxSize(60, -1)), 0);
   UserLabel3->SetToolTip(_("write your own label"));
-  UserLabel3->SetMaxSize(wxSize(30, -1));
+  UserLabel3->SetMaxSize(DIP(this, wxSize(30, -1)));
 
   fgSizer33->Add(UserLabel3, 0, wxALL, 5);
 
   Userfield3 = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                              wxDefaultPosition, wxSize(80, -1), 0);
+                              wxDefaultPosition, DIP(this, wxSize(80, -1)), 0);
   fgSizer33->Add(Userfield3, 0, wxALL, 5);
 
   m_staticText122 = new wxStaticText(m_panel72, wxID_ANY, _("Displacement"),
@@ -1887,8 +1900,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_staticText122->Wrap(-1);
   fgSizer33->Add(m_staticText122, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  displacement = new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString,
-                                wxDefaultPosition, wxSize(80, -1), 0);
+  displacement =
+      new wxTextCtrl(m_panel72, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(80, -1)), 0);
   fgSizer33->Add(displacement, 0, wxALL, 5);
 
   sbSizer8->Add(fgSizer33, 1, wxEXPAND, 5);
@@ -1917,13 +1931,13 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_gridEquipment->SetMargins(0, 0);
 
   // Columns
-  m_gridEquipment->SetColSize(0, 120);
-  m_gridEquipment->SetColSize(1, 296);
-  m_gridEquipment->SetColSize(2, 151);
-  m_gridEquipment->SetColSize(3, 297);
+  m_gridEquipment->SetColSize(0, DIP(this, 120));
+  m_gridEquipment->SetColSize(1, DIP(this, 296));
+  m_gridEquipment->SetColSize(2, DIP(this, 151));
+  m_gridEquipment->SetColSize(3, DIP(this, 297));
   m_gridEquipment->EnableDragColMove(false);
   m_gridEquipment->EnableDragColSize(true);
-  m_gridEquipment->SetColLabelSize(40);
+  m_gridEquipment->SetColLabelSize(DIP(this, 40));
   m_gridEquipment->SetColLabelValue(0, _("Type"));
   m_gridEquipment->SetColLabelValue(1, _("Description"));
   m_gridEquipment->SetColLabelValue(2, _("Serial-Nr."));
@@ -1932,7 +1946,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
 
   // Rows
   m_gridEquipment->EnableDragRowSize(true);
-  m_gridEquipment->SetRowLabelSize(30);
+  m_gridEquipment->SetRowLabelSize(DIP(this, 30));
   m_gridEquipment->SetRowLabelAlignment(wxALIGN_CENTRE, wxALIGN_CENTRE);
 
   // Label Appearance
@@ -1951,7 +1965,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_panel8->Layout();
   sbSizer12->Fit(m_panel8);
 
-  m_splitter1->SplitHorizontally(m_panel72, m_panel8, 315);
+  m_splitter1->SplitHorizontally(m_panel72, m_panel8, DIP(this, 315));
 
   fgSizer1->Add(m_splitter1, 1, wxEXPAND, 5);
 
@@ -2000,9 +2014,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   bSizer1011->Add(m_staticText621, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   wxArrayString m_choiceSelectLayoutServiceChoices;
-  m_choiceSelectLayoutService =
-      new wxChoice(m_panel14, wxID_ANY, wxDefaultPosition, wxSize(180, -1),
-                   m_choiceSelectLayoutServiceChoices, 0);
+  m_choiceSelectLayoutService = new wxChoice(
+      m_panel14, wxID_ANY, wxDefaultPosition, DIP(this, wxSize(180, -1)),
+      m_choiceSelectLayoutServiceChoices, 0);
   m_choiceSelectLayoutService->SetToolTip(
       _("Select a layout which is displayed\nwith button \"View\""));
   m_choiceSelectLayoutService->SetSelection(0);
@@ -2051,9 +2065,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   wxBoxSizer* bSizer12;
   bSizer12 = new wxBoxSizer(wxVERTICAL);
 
-  bSizer12->SetMinSize(wxSize(-1, 400));
-  m_gridMaintanence =
-      new wxGrid(m_panel14, wxID_ANY, wxDefaultPosition, wxSize(1000, 400), 0);
+  bSizer12->SetMinSize(DIP(this, wxSize(-1, 400)));
+  m_gridMaintanence = new wxGrid(m_panel14, wxID_ANY, wxDefaultPosition,
+                                 DIP(this, wxSize(1000, 400)), 0);
 
   // Grid
   m_gridMaintanence->CreateGrid(0, 7);
@@ -2063,15 +2077,15 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_gridMaintanence->SetMargins(0, 0);
 
   // Columns
-  m_gridMaintanence->SetColSize(0, 50);
-  m_gridMaintanence->SetColSize(1, 400);
-  m_gridMaintanence->SetColSize(2, 100);
-  m_gridMaintanence->SetColSize(3, 100);
-  m_gridMaintanence->SetColSize(4, 80);
-  m_gridMaintanence->SetColSize(5, 80);
+  m_gridMaintanence->SetColSize(0, DIP(this, 50));
+  m_gridMaintanence->SetColSize(1, DIP(this, 400));
+  m_gridMaintanence->SetColSize(2, DIP(this, 100));
+  m_gridMaintanence->SetColSize(3, DIP(this, 100));
+  m_gridMaintanence->SetColSize(4, DIP(this, 80));
+  m_gridMaintanence->SetColSize(5, DIP(this, 80));
   m_gridMaintanence->EnableDragColMove(false);
   m_gridMaintanence->EnableDragColSize(true);
-  m_gridMaintanence->SetColLabelSize(40);
+  m_gridMaintanence->SetColLabelSize(DIP(this, 40));
   m_gridMaintanence->SetColLabelValue(0, _("Priority"));
   m_gridMaintanence->SetColLabelValue(1, _("Service TODO"));
   m_gridMaintanence->SetColLabelValue(2, _("If"));
@@ -2084,7 +2098,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   // Rows
   m_gridMaintanence->AutoSizeRows();
   m_gridMaintanence->EnableDragRowSize(true);
-  m_gridMaintanence->SetRowLabelSize(30);
+  m_gridMaintanence->SetRowLabelSize(DIP(this, 30));
   m_gridMaintanence->SetRowLabelAlignment(wxALIGN_CENTRE, wxALIGN_CENTRE);
 
   // Label Appearance
@@ -2151,9 +2165,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   bSizer10113->Add(m_staticText6213, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   wxArrayString m_choiceSelectLayoutRepairsChoices;
-  m_choiceSelectLayoutRepairs =
-      new wxChoice(m_panel141, wxID_ANY, wxDefaultPosition, wxSize(180, -1),
-                   m_choiceSelectLayoutRepairsChoices, 0);
+  m_choiceSelectLayoutRepairs = new wxChoice(
+      m_panel141, wxID_ANY, wxDefaultPosition, DIP(this, wxSize(180, -1)),
+      m_choiceSelectLayoutRepairsChoices, 0);
   m_choiceSelectLayoutRepairs->SetToolTip(
       _("Select a layout which is displayed\nwith button \"View\""));
   m_choiceSelectLayoutRepairs->SetSelection(0);
@@ -2203,9 +2217,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   wxBoxSizer* bSizer122;
   bSizer122 = new wxBoxSizer(wxVERTICAL);
 
-  bSizer122->SetMinSize(wxSize(-1, 400));
-  m_gridMaintanenceRepairs =
-      new wxGrid(m_panel141, wxID_ANY, wxDefaultPosition, wxSize(1000, 400), 0);
+  bSizer122->SetMinSize(DIP(this, wxSize(-1, 400)));
+  m_gridMaintanenceRepairs = new wxGrid(m_panel141, wxID_ANY, wxDefaultPosition,
+                                        DIP(this, wxSize(1000, 400)), 0);
 
   // Grid
   m_gridMaintanenceRepairs->CreateGrid(0, 2);
@@ -2215,11 +2229,11 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_gridMaintanenceRepairs->SetMargins(0, 0);
 
   // Columns
-  m_gridMaintanenceRepairs->SetColSize(0, 50);
-  m_gridMaintanenceRepairs->SetColSize(1, 400);
+  m_gridMaintanenceRepairs->SetColSize(0, DIP(this, 50));
+  m_gridMaintanenceRepairs->SetColSize(1, DIP(this, 400));
   m_gridMaintanenceRepairs->EnableDragColMove(false);
   m_gridMaintanenceRepairs->EnableDragColSize(true);
-  m_gridMaintanenceRepairs->SetColLabelSize(40);
+  m_gridMaintanenceRepairs->SetColLabelSize(DIP(this, 40));
   m_gridMaintanenceRepairs->SetColLabelValue(0, _("Priority"));
   m_gridMaintanenceRepairs->SetColLabelValue(1, _("RepairsTODO"));
   m_gridMaintanenceRepairs->SetColLabelAlignment(wxALIGN_CENTRE,
@@ -2228,7 +2242,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   // Rows
   m_gridMaintanenceRepairs->AutoSizeRows();
   m_gridMaintanenceRepairs->EnableDragRowSize(true);
-  m_gridMaintanenceRepairs->SetRowLabelSize(30);
+  m_gridMaintanenceRepairs->SetRowLabelSize(DIP(this, 30));
   m_gridMaintanenceRepairs->SetRowLabelAlignment(wxALIGN_CENTRE,
                                                  wxALIGN_CENTRE);
 
@@ -2297,9 +2311,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   bSizer10111->Add(m_staticText6211, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   wxArrayString m_choiceSelectLayoutBuyPartsChoices;
-  m_choiceSelectLayoutBuyParts =
-      new wxChoice(m_panel16, wxID_ANY, wxDefaultPosition, wxSize(180, -1),
-                   m_choiceSelectLayoutBuyPartsChoices, 0);
+  m_choiceSelectLayoutBuyParts = new wxChoice(
+      m_panel16, wxID_ANY, wxDefaultPosition, DIP(this, wxSize(180, -1)),
+      m_choiceSelectLayoutBuyPartsChoices, 0);
   m_choiceSelectLayoutBuyParts->SetToolTip(
       _("Select a layout which is displayed\nwith button \"View\""));
   m_choiceSelectLayoutBuyParts->SetSelection(0);
@@ -2350,9 +2364,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   wxBoxSizer* bSizer121;
   bSizer121 = new wxBoxSizer(wxVERTICAL);
 
-  bSizer121->SetMinSize(wxSize(-1, 400));
-  m_gridMaintenanceBuyParts =
-      new wxGrid(m_panel16, wxID_ANY, wxDefaultPosition, wxSize(1000, 400), 0);
+  bSizer121->SetMinSize(DIP(this, wxSize(-1, 400)));
+  m_gridMaintenanceBuyParts = new wxGrid(m_panel16, wxID_ANY, wxDefaultPosition,
+                                         DIP(this, wxSize(1000, 400)), 0);
 
   // Grid
   m_gridMaintenanceBuyParts->CreateGrid(0, 6);
@@ -2362,15 +2376,15 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_gridMaintenanceBuyParts->SetMargins(0, 0);
 
   // Columns
-  m_gridMaintenanceBuyParts->SetColSize(0, 50);
-  m_gridMaintenanceBuyParts->SetColSize(1, 101);
-  m_gridMaintenanceBuyParts->SetColSize(2, 400);
-  m_gridMaintenanceBuyParts->SetColSize(3, 325);
-  m_gridMaintenanceBuyParts->SetColSize(4, 74);
-  m_gridMaintenanceBuyParts->SetColSize(5, 255);
+  m_gridMaintenanceBuyParts->SetColSize(0, DIP(this, 50));
+  m_gridMaintenanceBuyParts->SetColSize(1, DIP(this, 101));
+  m_gridMaintenanceBuyParts->SetColSize(2, DIP(this, 400));
+  m_gridMaintenanceBuyParts->SetColSize(3, DIP(this, 325));
+  m_gridMaintenanceBuyParts->SetColSize(4, DIP(this, 74));
+  m_gridMaintenanceBuyParts->SetColSize(5, DIP(this, 255));
   m_gridMaintenanceBuyParts->EnableDragColMove(false);
   m_gridMaintenanceBuyParts->EnableDragColSize(true);
-  m_gridMaintenanceBuyParts->SetColLabelSize(40);
+  m_gridMaintenanceBuyParts->SetColLabelSize(DIP(this, 40));
   m_gridMaintenanceBuyParts->SetColLabelValue(0, _("Priority"));
   m_gridMaintenanceBuyParts->SetColLabelValue(1, _("Category"));
   m_gridMaintenanceBuyParts->SetColLabelValue(2, _("Title"));
@@ -2385,7 +2399,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   // Rows
   m_gridMaintenanceBuyParts->AutoSizeRows();
   m_gridMaintenanceBuyParts->EnableDragRowSize(true);
-  m_gridMaintenanceBuyParts->SetRowLabelSize(40);
+  m_gridMaintenanceBuyParts->SetRowLabelSize(DIP(this, 40));
   m_gridMaintenanceBuyParts->SetRowLabelAlignment(wxALIGN_CENTRE,
                                                   wxALIGN_CENTRE);
 
@@ -4322,44 +4336,54 @@ void LogbookDialog::refreshBullets() {
 
   if (!logbookPlugIn->eventsEnabled) {
     if (opt->timer) {
-      setBulletColorAllStates(m_bpButtonTimer, *_img_Bullet_green);
+      setBulletColorAllStates(m_bpButtonTimer,
+                              *_img_Bullet_green);
       m_bpButtonTimer->state = 2;
     }
     if (opt->guardChange) {
-      setBulletColorAllStates(m_bpButtonWatch, *_img_Bullet_green);
+      setBulletColorAllStates(m_bpButtonWatch,
+                              *_img_Bullet_green);
       m_bpButtonWatch->state = 2;
     }
     if (opt->waypointArrived) {
-      setBulletColorAllStates(m_bpButton8Waypoint, *_img_Bullet_green);
+      setBulletColorAllStates(m_bpButton8Waypoint,
+                              *_img_Bullet_green);
       m_bpButton8Waypoint->state = 2;
     }
     if (opt->everySM) {
-      setBulletColorAllStates(m_bpButtonDistance, *_img_Bullet_green);
+      setBulletColorAllStates(m_bpButtonDistance,
+                              *_img_Bullet_green);
       m_bpButtonDistance->state = 2;
     }
     if (opt->courseChange) {
-      setBulletColorAllStates(m_bpButtonCourse, *_img_Bullet_green);
+      setBulletColorAllStates(m_bpButtonCourse,
+                              *_img_Bullet_green);
       m_bpButtonCourse->state = 2;
     }
   } else {
     if (opt->timer) {
-      setBulletColorAllStates(m_bpButtonTimer, *_img_Bullet_yellow);
+      setBulletColorAllStates(m_bpButtonTimer,
+                              *_img_Bullet_yellow);
       m_bpButtonTimer->state = 1;
     }
     if (opt->guardChange) {
-      setBulletColorAllStates(m_bpButtonWatch, *_img_Bullet_yellow);
+      setBulletColorAllStates(m_bpButtonWatch,
+                              *_img_Bullet_yellow);
       m_bpButtonWatch->state = 1;
     }
     if (opt->waypointArrived) {
-      setBulletColorAllStates(m_bpButton8Waypoint, *_img_Bullet_yellow);
+      setBulletColorAllStates(m_bpButton8Waypoint,
+                              *_img_Bullet_yellow);
       m_bpButton8Waypoint->state = 1;
     }
     if (opt->everySM) {
-      setBulletColorAllStates(m_bpButtonDistance, *_img_Bullet_yellow);
+      setBulletColorAllStates(m_bpButtonDistance,
+                              *_img_Bullet_yellow);
       m_bpButtonDistance->state = 1;
     }
     if (opt->courseChange) {
-      setBulletColorAllStates(m_bpButtonCourse, *_img_Bullet_yellow);
+      setBulletColorAllStates(m_bpButtonCourse,
+                              *_img_Bullet_yellow);
       m_bpButtonCourse->state = 1;
     }
   }
@@ -4880,9 +4904,9 @@ void LogbookDialog::m_gridGlobalOnGridSelectCell(wxGridEvent& ev) {
 
   int rowHeight = m_gridGlobal->GetRowHeight(selGridRow);
 
-  if (selGridCol == LogbookHTML::REMARKS && rowHeight < 120)
-    m_gridGlobal->SetRowSize(selGridRow, 120);
-  else if (rowHeight == 120 && selGridCol != LogbookHTML::REMARKS)
+  if (selGridCol == LogbookHTML::REMARKS && rowHeight < DIP(this, 120))
+    m_gridGlobal->SetRowSize(selGridRow, DIP(this, 120));
+  else if (rowHeight == DIP(this, 120) && selGridCol != LogbookHTML::REMARKS)
     setEqualRowHeight(selGridRow);
 
   for (int i = 0; i < LOGGRIDS; i++) {
@@ -4918,9 +4942,9 @@ void LogbookDialog::m_gridMotorSailsOnGridSelectCell(wxGridEvent& ev) {
   previousColumn = ev.GetCol();
 
   if (selGridCol == LogbookHTML::MREMARKS &&
-      m_gridMotorSails->GetRowHeight(selGridRow) < 120)
-    m_gridMotorSails->SetRowSize(selGridRow, 120);
-  else if (m_gridMotorSails->GetRowHeight(selGridRow) == 120 &&
+      m_gridMotorSails->GetRowHeight(selGridRow) < DIP(this, 120))
+    m_gridMotorSails->SetRowSize(selGridRow, DIP(this, 120));
+  else if (m_gridMotorSails->GetRowHeight(selGridRow) == DIP(this, 120) &&
            selGridCol != LogbookHTML::MREMARKS)
     setEqualRowHeight(selGridRow);
 
@@ -5209,21 +5233,21 @@ Backup Logbook(*.txt)|*.txt");
   if (logbookPlugIn->opt->autostarttimer == true) AutoStatusStartStop();
 
 #ifndef __WXMSW__  // wxWidgets won't set buttonwidth in Linux like in windows
-  m_buttonEditLayout->SetMinSize(wxSize(25, -1));
-  m_buttonReloadLayout->SetMinSize(wxSize(25, -1));
-  m_buttonEditLayoutOview->SetMinSize(wxSize(25, -1));
-  m_buttonReloadLayoutOview->SetMinSize(wxSize(25, -1));
-  m_buttonEditLayoutCrew->SetMinSize(wxSize(25, -1));
-  m_buttonReloadCrew->SetMinSize(wxSize(25, -1));
+  m_buttonEditLayout->SetMinSize(DIP(this, wxSize(25, -1)));
+  m_buttonReloadLayout->SetMinSize(DIP(this, wxSize(25, -1)));
+  m_buttonEditLayoutOview->SetMinSize(DIP(this, wxSize(25, -1)));
+  m_buttonReloadLayoutOview->SetMinSize(DIP(this, wxSize(25, -1)));
+  m_buttonEditLayoutCrew->SetMinSize(DIP(this, wxSize(25, -1)));
+  m_buttonReloadCrew->SetMinSize(DIP(this, wxSize(25, -1)));
 
-  m_buttonEditLayoutBoat->SetMinSize(wxSize(25, -1));
-  m_buttonReloadLayoutsBoat->SetMinSize(wxSize(25, -1));
-  m_buttonReloadLayoutsServiceHTML->SetMinSize(wxSize(25, -1));
-  m_buttonEditLayoutODTService->SetMinSize(wxSize(25, -1));
-  m_buttonEditLayoutODTRepairs->SetMinSize(wxSize(25, -1));
-  m_buttonReloadLayoutsRepairsHTML->SetMinSize(wxSize(25, -1));
-  m_buttonEditLayoutODTBuyParts->SetMinSize(wxSize(25, -1));
-  m_buttonReloadLayoutsBuyPartsHTML->SetMinSize(wxSize(25, -1));
+  m_buttonEditLayoutBoat->SetMinSize(DIP(this, wxSize(25, -1)));
+  m_buttonReloadLayoutsBoat->SetMinSize(DIP(this, wxSize(25, -1)));
+  m_buttonReloadLayoutsServiceHTML->SetMinSize(DIP(this, wxSize(25, -1)));
+  m_buttonEditLayoutODTService->SetMinSize(DIP(this, wxSize(25, -1)));
+  m_buttonEditLayoutODTRepairs->SetMinSize(DIP(this, wxSize(25, -1)));
+  m_buttonReloadLayoutsRepairsHTML->SetMinSize(DIP(this, wxSize(25, -1)));
+  m_buttonEditLayoutODTBuyParts->SetMinSize(DIP(this, wxSize(25, -1)));
+  m_buttonReloadLayoutsBuyPartsHTML->SetMinSize(DIP(this, wxSize(25, -1)));
 
 #endif
 }
@@ -5243,7 +5267,7 @@ void LogbookDialog::setCheckboxSails() {
   m_buttonSailsReset = new wxButton(m_panelEngine, wxID_ANY, _("none"),
                                     wxDefaultPosition, wxDefaultSize, 0);
   m_buttonSailsReset->SetToolTip(_("Reset"));
-  m_buttonSailsReset->SetMinSize(wxSize(50, 25));
+  m_buttonSailsReset->SetMinSize(DIP(this, wxSize(50, 25)));
   m_buttonSailsReset->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(LogbookDialog::OnButtonClickResetSails), NULL,
@@ -5670,11 +5694,11 @@ void LogbookDialog::writeToRouteDlg(wxJSONValue data) {
     itemCol.SetText(_("Route"));
   }
   itemCol.SetImage(-1);
-  itemCol.SetWidth(225);
+  itemCol.SetWidth(DIP(this, 225));
   wxListItem itemCol1;
   itemCol1.SetText(_("GUID"));
   itemCol1.SetImage(-1);
-  itemCol1.SetWidth(225);
+  itemCol1.SetWidth(DIP(this, 225));
 
   dlg->m_listCtrlRoute->InsertColumn(0, itemCol);
   dlg->m_listCtrlRoute->InsertColumn(1, itemCol1);
@@ -6217,34 +6241,38 @@ void LogbookDialog::setIniValues() {
     for (int n = 0; n < logGrids[i]->GetNumberCols(); n++) {
       switch (i) {
         case 0:
-          opt->NavColWidth.Add(logGrids[i]->GetColSize(n));
+          opt->NavColWidth.Add(PixelsToDIP(this, logGrids[i]->GetColSize(n)));
           break;
         case 1:
-          opt->WeatherColWidth.Add(logGrids[i]->GetColSize(n));
+          opt->WeatherColWidth.Add(
+              PixelsToDIP(this, logGrids[i]->GetColSize(n)));
           break;
         case 2:
-          opt->MotorColWidth.Add(logGrids[i]->GetColSize(n));
+          opt->MotorColWidth.Add(PixelsToDIP(this, logGrids[i]->GetColSize(n)));
           break;
       }
     }
   }
 
   for (int n = 0; n < m_gridCrew->GetNumberCols(); n++)
-    opt->CrewColWidth.Add(m_gridCrew->GetColSize(n));
+    opt->CrewColWidth.Add(PixelsToDIP(this, m_gridCrew->GetColSize(n)));
   for (int n = 0; n < m_gridCrewWake->GetNumberCols(); n++)
-    opt->WakeColWidth.Add(m_gridCrewWake->GetColSize(n));
+    opt->WakeColWidth.Add(PixelsToDIP(this, m_gridCrewWake->GetColSize(n)));
   for (int n = 0; n < m_gridEquipment->GetNumberCols(); n++)
-    opt->EquipColWidth.Add(m_gridEquipment->GetColSize(n));
+    opt->EquipColWidth.Add(PixelsToDIP(this, m_gridEquipment->GetColSize(n)));
 
   for (int n = 0; n < m_gridMaintanence->GetNumberCols(); n++)
-    opt->ServiceColWidth.Add(m_gridMaintanence->GetColSize(n));
+    opt->ServiceColWidth.Add(
+        PixelsToDIP(this, m_gridMaintanence->GetColSize(n)));
   for (int n = 0; n < m_gridMaintanenceRepairs->GetNumberCols(); n++)
-    opt->RepairsColWidth.Add(m_gridMaintanenceRepairs->GetColSize(n));
+    opt->RepairsColWidth.Add(
+        PixelsToDIP(this, m_gridMaintanenceRepairs->GetColSize(n)));
   for (int n = 0; n < m_gridMaintenanceBuyParts->GetNumberCols(); n++)
-    opt->BuyPartsColWidth.Add(m_gridMaintenanceBuyParts->GetColSize(n));
+    opt->BuyPartsColWidth.Add(
+        PixelsToDIP(this, m_gridMaintenanceBuyParts->GetColSize(n)));
 
   for (int n = 0; n < m_gridOverview->GetNumberCols(); n++)
-    opt->OverviewColWidth.Add(m_gridOverview->GetColSize(n));
+    opt->OverviewColWidth.Add(PixelsToDIP(this, m_gridOverview->GetColSize(n)));
 }
 
 void LogbookDialog::getIniValues() {
@@ -6268,13 +6296,13 @@ void LogbookDialog::getIniValues() {
 
       switch (i) {
         case 0:
-          logGrids[i]->SetColSize(n, opt->NavColWidth[n]);
+          logGrids[i]->SetColSize(n, DIP(this, opt->NavColWidth[n]));
           break;
         case 1:
-          logGrids[i]->SetColSize(n, opt->WeatherColWidth[n]);
+          logGrids[i]->SetColSize(n, DIP(this, opt->WeatherColWidth[n]));
           break;
         case 2:
-          logGrids[i]->SetColSize(n, opt->MotorColWidth[n]);
+          logGrids[i]->SetColSize(n, DIP(this, opt->MotorColWidth[n]));
           break;
       }
     }
@@ -6283,39 +6311,41 @@ void LogbookDialog::getIniValues() {
   for (int n = 0; n < wxMin(m_gridCrew->GetNumberCols(),
                           (int)opt->CrewColWidth.GetCount());
        n++)
-    m_gridCrew->SetColSize(n, opt->CrewColWidth[n]);
+    m_gridCrew->SetColSize(n, DIP(this, opt->CrewColWidth[n]));
 
   for (int n = 0; n < wxMin(m_gridEquipment->GetNumberCols(),
                           (int)opt->EquipColWidth.GetCount());
        n++)
-    m_gridEquipment->SetColSize(n, opt->EquipColWidth[n]);
+    m_gridEquipment->SetColSize(n, DIP(this, opt->EquipColWidth[n]));
 
   if (opt->OverviewColWidth.GetCount() > 0 && opt->OverviewColWidth[0] != -1) {
     for (int n = 0; n < wxMin(m_gridOverview->GetNumberCols(),
                             (int)opt->OverviewColWidth.GetCount());
          n++)
-      m_gridOverview->SetColSize(n, opt->OverviewColWidth[n]);
+      m_gridOverview->SetColSize(n, DIP(this, opt->OverviewColWidth[n]));
   }
 
   if (opt->ServiceColWidth.GetCount() > 0 && opt->ServiceColWidth[0] != -1) {
     for (int n = 0; n < wxMin(m_gridMaintanence->GetNumberCols(),
                             (int)opt->ServiceColWidth.GetCount());
          n++)
-      m_gridMaintanence->SetColSize(n, opt->ServiceColWidth[n]);
+      m_gridMaintanence->SetColSize(n, DIP(this, opt->ServiceColWidth[n]));
   }
 
   if (opt->RepairsColWidth.GetCount() > 0 && opt->RepairsColWidth[0] != -1) {
     for (int n = 0; n < wxMin(m_gridMaintanenceRepairs->GetNumberCols(),
                             (int)opt->RepairsColWidth.GetCount());
          n++)
-      m_gridMaintanenceRepairs->SetColSize(n, opt->RepairsColWidth[n]);
+      m_gridMaintanenceRepairs->SetColSize(n,
+                                           DIP(this, opt->RepairsColWidth[n]));
   }
 
   if (opt->BuyPartsColWidth.GetCount() > 0 && opt->BuyPartsColWidth[0] != -1) {
     for (int n = 0; n < wxMin(m_gridMaintenanceBuyParts->GetNumberCols(),
                             (int)opt->BuyPartsColWidth.GetCount());
          n++)
-      m_gridMaintenanceBuyParts->SetColSize(n, opt->BuyPartsColWidth[n]);
+      m_gridMaintenanceBuyParts->SetColSize(
+          n, DIP(this, opt->BuyPartsColWidth[n]));
   }
 
   if (logbookPlugIn->opt->navHTML) {
@@ -6883,9 +6913,9 @@ void LogbookDialog::OnToggleButtonShowEquip(wxCommandEvent& ev) {
   if (m_toggleBtnShowEquipment->GetValue()) {
     m_toggleBtnShowEquipment->SetLabel(_("Hide Equipment"));
     m_toggleBtnShowEquipment->Refresh();
-    if (m_splitter1->GetSashPosition() != 100)
+    if (m_splitter1->GetSashPosition() != DIP(this, 100))
       sashPos = m_panel72->GetSize().GetY();
-    m_splitter1->SetSashPosition(100);
+    m_splitter1->SetSashPosition(DIP(this, 100));
   } else {
     m_toggleBtnShowEquipment->SetLabel(_("Show Equipment"));
     m_toggleBtnShowEquipment->Refresh();
@@ -7254,11 +7284,12 @@ void LogbookDialog::onGridCellRepairsSelected(wxGridEvent& ev) {
   if (!this->IsShown()) return;
   maintenance->selectedRowRepairs = ev.GetRow();
   maintenance->selectedColRepairs = ev.GetCol();
-  if (m_gridMaintanenceRepairs->GetRowHeight(lastRowSelectedRepairs) == 170)
+  if (m_gridMaintanenceRepairs->GetRowHeight(lastRowSelectedRepairs) ==
+      DIP(this, 170))
     m_gridMaintanenceRepairs->AutoSizeRow(lastRowSelectedRepairs, false);
 
   if (ev.GetCol() == maintenance->RTEXT)
-    m_gridMaintanenceRepairs->SetRowSize(ev.GetRow(), 170);
+    m_gridMaintanenceRepairs->SetRowSize(ev.GetRow(), DIP(this, 170));
 
   ev.Skip();
   lastRowSelectedRepairs = maintenance->selectedRowRepairs;
@@ -7605,7 +7636,7 @@ void LogbookDialog::onGridCellSelectedBuyParts(wxGridEvent& ev) {
 
   m_gridMaintenanceBuyParts->AutoSizeRow(lastRowSelectedBuyParts, false);
   if (ev.GetCol() == maintenance->PARTS)
-    m_gridMaintenanceBuyParts->SetRowSize(ev.GetRow(), 170);
+    m_gridMaintenanceBuyParts->SetRowSize(ev.GetRow(), DIP(this, 170));
 
   maintenance->checkBuyParts();
   m_gridMaintenanceBuyParts->Refresh();
@@ -8327,7 +8358,7 @@ Seite\
 /////////////////////////////////////////////////////////
 RouteDialog::RouteDialog(wxWindow* parent, wxWindowID id, const wxString& title,
                          const wxPoint& pos, const wxSize& size, long style)
-    : wxDialog(parent, id, title, pos, size, style) {
+    : wxDialog(parent, id, title, pos, DialogSize(parent, size), style) {
   this->SetSizeHints(wxDefaultSize, wxDefaultSize);
 
   wxFlexGridSizer* fgSizer17;
@@ -8336,7 +8367,7 @@ RouteDialog::RouteDialog(wxWindow* parent, wxWindowID id, const wxString& title,
   fgSizer17->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
 
   m_listCtrlRoute = new wxListCtrl(
-      this, wxID_ANY, wxDefaultPosition, wxSize(250, 250),
+      this, wxID_ANY, wxDefaultPosition, DIP(this, wxSize(250, 250)),
       wxLC_REPORT | wxLC_SINGLE_SEL | wxLC_SORT_ASCENDING | wxHSCROLL);
   fgSizer17->Add(m_listCtrlRoute, 0, wxALL, 5);
 
@@ -8363,7 +8394,7 @@ LayoutDialog::LayoutDialog(wxWindow* parent, wxString location,
                            wxChoice* choice, wxWindowID id,
                            const wxString& title, const wxPoint& pos,
                            const wxSize& size, long style)
-    : wxDialog(parent, id, title, pos, size, style) {
+    : wxDialog(parent, id, title, pos, DialogSize(parent, size), style) {
   wxFlexGridSizer* fgSizer25;
   fgSizer25 = new wxFlexGridSizer(2, 1, 0, 0);
   fgSizer25->SetFlexibleDirection(wxBOTH);
@@ -8390,8 +8421,8 @@ LayoutDialog::LayoutDialog(wxWindow* parent, wxString location,
   fgSizer23->Add(m_radioBtnFilter, 0, wxALL, 5);
 
   wxArrayString m_choice15Choices;
-  m_choice15 = new wxChoice(this, wxID_ANY, wxDefaultPosition, wxSize(60, -1),
-                            m_choice15Choices, 0);
+  m_choice15 = new wxChoice(this, wxID_ANY, wxDefaultPosition,
+                            DIP(this, wxSize(60, -1)), m_choice15Choices, 0);
   m_choice15->SetSelection(0);
   fgSizer23->Add(m_choice15, 0, wxALL, 0);
 
@@ -8401,8 +8432,9 @@ LayoutDialog::LayoutDialog(wxWindow* parent, wxString location,
                                        wxDefaultPosition, wxDefaultSize, 0);
   fgSizer23->Add(m_radioBtnRename, 0, wxALL, 5);
 
-  m_textCtrlRename = new wxTextCtrl(this, wxID_ANY, wxEmptyString,
-                                    wxPoint(-1, -1), wxSize(150, -1), 0);
+  m_textCtrlRename =
+      new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxPoint(-1, -1),
+                     DIP(this, wxSize(150, -1)), 0);
   fgSizer23->Add(m_textCtrlRename, 0, wxALL, 0);
 
   fgSizer23->Add(0, 0, 1, wxEXPAND, 5);
@@ -8429,8 +8461,8 @@ LayoutDialog::LayoutDialog(wxWindow* parent, wxString location,
   fgSizer23->Add(m_radioBtnInstall, 0, wxALL, 5);
 
   m_bpButtonLoadLayout =
-      new wxBitmapButton(this, wxID_ANY, wxBitmap(folder), wxDefaultPosition,
-                         wxDefaultSize, wxBU_AUTODRAW);
+      new wxBitmapButton(this, wxID_ANY, wxBitmap(folder),
+                         wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW);
   fgSizer23->Add(m_bpButtonLoadLayout, 0, wxALL, 0);
 
   fgSizer25->Add(fgSizer23, 1, wxEXPAND, 5);
@@ -8498,7 +8530,7 @@ void LayoutDialog::OnText(wxCommandEvent& event) {
 SelectLogbook::SelectLogbook(wxWindow* parent, wxString path, wxWindowID id,
                              const wxString& title, const wxPoint& pos,
                              const wxSize& size, long style)
-    : wxDialog(parent, id, title, pos, size, style) {
+    : wxDialog(parent, id, title, pos, DialogSize(parent, size), style) {
   this->path = path;
   this->parent = (LogbookDialog*)parent;
 
@@ -8517,13 +8549,13 @@ SelectLogbook::SelectLogbook(wxWindow* parent, wxString path, wxWindowID id,
   m_grid13->SetMargins(0, 0);
 
   // Columns
-  m_grid13->SetColSize(0, 193);
-  m_grid13->SetColSize(1, 67);
-  m_grid13->SetColSize(2, 217);
-  m_grid13->SetColSize(3, 380);
+  m_grid13->SetColSize(0, DIP(this, 193));
+  m_grid13->SetColSize(1, DIP(this, 67));
+  m_grid13->SetColSize(2, DIP(this, 217));
+  m_grid13->SetColSize(3, DIP(this, 380));
   m_grid13->EnableDragColMove(false);
   m_grid13->EnableDragColSize(true);
-  m_grid13->SetColLabelSize(40);
+  m_grid13->SetColLabelSize(DIP(this, 40));
   m_grid13->SetColLabelValue(0, _("Logbook"));
   m_grid13->SetColLabelValue(1, _("First/Last Entry"));
   m_grid13->SetColLabelValue(2, _("Description"));
@@ -8600,11 +8632,11 @@ void SelectLogbook::OnCellSelecttion(wxGridEvent& event) {
 
   if (lastrow != -1) m_grid13->AutoSize();
 
-  if (event.GetCol() == 2 && (m_grid13->GetRowHeight(selRow) < 120 &&
+  if (event.GetCol() == 2 && (m_grid13->GetRowHeight(selRow) < DIP(this, 120) &&
                               !m_grid13->GetCellValue(selRow, event.GetCol())
                                    .Contains(_("Active Logbook")))) {
-    m_grid13->SetRowSize(selRow, 100);
-    m_grid13->SetColSize(2, 250);
+    m_grid13->SetRowSize(selRow, DIP(this, 100));
+    m_grid13->SetColSize(2, DIP(this, 250));
     m_grid13->ForceRefresh();
     m_grid13->MakeCellVisible(selRow, event.GetCol());
     this->Layout();
@@ -9034,7 +9066,7 @@ void myGridStringTable::SetColLabelValue(int col, const wxString& value) {
 ColdFinger::ColdFinger(LogbookDialog* parent, wxWindowID id,
                        const wxString& title, const wxPoint& pos,
                        const wxSize& size, long style)
-    : wxDialog(parent, id, title, pos, size, style) {
+    : wxDialog(parent, id, title, pos, DialogSize(parent, size), style) {
   dialog = parent;
 
   this->SetSizeHints(wxDefaultSize, wxDefaultSize);
@@ -9795,7 +9827,7 @@ bool DnD::OnDropText(wxCoord x, wxCoord y, const wxString& str) { return true; }
 TimerInterval::TimerInterval(wxWindow* parent, Options* opt, wxWindowID id,
                              const wxString& title, const wxPoint& pos,
                              const wxSize& size, long style)
-    : wxDialog(parent, id, title, pos, size, style) {
+    : wxDialog(parent, id, title, pos, DialogSize(parent, size), style) {
   this->SetSizeHints(wxDefaultSize, wxDefaultSize);
 
   wxBoxSizer* bSizer32;
@@ -9810,8 +9842,9 @@ TimerInterval::TimerInterval(wxWindow* parent, Options* opt, wxWindowID id,
   fgSizer46->SetFlexibleDirection(wxBOTH);
   fgSizer46->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
 
-  m_spinCtrlH = new wxSpinCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                               wxSize(50, -1), wxSP_ARROW_KEYS, 0, 24, 24);
+  m_spinCtrlH =
+      new wxSpinCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(50, -1)), wxSP_ARROW_KEYS, 0, 24, 24);
   fgSizer46->Add(m_spinCtrlH, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   m_staticTextH = new wxStaticText(this, wxID_ANY, _("h"), wxDefaultPosition,
@@ -9819,8 +9852,9 @@ TimerInterval::TimerInterval(wxWindow* parent, Options* opt, wxWindowID id,
   m_staticTextH->Wrap(-1);
   fgSizer46->Add(m_staticTextH, 0, wxALL | wxALIGN_CENTER_VERTICAL, 0);
 
-  m_spinCtrlM = new wxSpinCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                               wxSize(50, -1), wxSP_ARROW_KEYS, 0, 59, 0);
+  m_spinCtrlM =
+      new wxSpinCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(50, -1)), wxSP_ARROW_KEYS, 0, 59, 0);
   fgSizer46->Add(m_spinCtrlM, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   m_staticTextM = new wxStaticText(this, wxID_ANY, _("m"), wxDefaultPosition,
@@ -9828,8 +9862,9 @@ TimerInterval::TimerInterval(wxWindow* parent, Options* opt, wxWindowID id,
   m_staticTextM->Wrap(-1);
   fgSizer46->Add(m_staticTextM, 0, wxALL | wxALIGN_CENTER_VERTICAL, 0);
 
-  m_spinCtrlS = new wxSpinCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                               wxSize(50, -1), wxSP_ARROW_KEYS, 0, 59, 0);
+  m_spinCtrlS =
+      new wxSpinCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(50, -1)), wxSP_ARROW_KEYS, 0, 59, 0);
   fgSizer46->Add(m_spinCtrlS, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   m_staticTextS = new wxStaticText(this, wxID_ANY, "s", wxDefaultPosition,
@@ -9870,8 +9905,9 @@ TimerInterval::TimerInterval(wxWindow* parent, Options* opt, wxWindowID id,
   m_staticText125->Wrap(-1);
   fgSizer54->Add(m_staticText125, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_spinCtrl4 = new wxSpinCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                               wxSize(50, -1), wxSP_ARROW_KEYS, 1, 24, 1);
+  m_spinCtrl4 =
+      new wxSpinCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(50, -1)), wxSP_ARROW_KEYS, 1, 24, 1);
   fgSizer54->Add(m_spinCtrl4, 0, wxALL, 5);
 
   m_staticText124 = new wxStaticText(this, wxID_ANY, _("h"), wxDefaultPosition,
@@ -9898,13 +9934,13 @@ TimerInterval::TimerInterval(wxWindow* parent, Options* opt, wxWindowID id,
   // Columns
   m_gridFull->EnableDragColMove(false);
   m_gridFull->EnableDragColSize(true);
-  m_gridFull->SetColLabelSize(40);
+  m_gridFull->SetColLabelSize(DIP(this, 40));
   m_gridFull->SetColLabelValue(0, _("+ Minutes"));
   m_gridFull->SetColLabelAlignment(wxALIGN_CENTRE, wxALIGN_CENTRE);
 
   // Rows
   m_gridFull->EnableDragRowSize(true);
-  m_gridFull->SetRowLabelSize(30);
+  m_gridFull->SetRowLabelSize(DIP(this, 30));
   m_gridFull->SetRowLabelAlignment(wxALIGN_CENTRE, wxALIGN_CENTRE);
 
   // Label Appearance
@@ -9965,11 +10001,11 @@ TimerInterval::TimerInterval(wxWindow* parent, Options* opt, wxWindowID id,
   m_gridIndividual->SetMargins(0, 0);
 
   // Columns
-  m_gridIndividual->SetColSize(0, 51);
-  m_gridIndividual->SetColSize(1, 53);
+  m_gridIndividual->SetColSize(0, DIP(this, 51));
+  m_gridIndividual->SetColSize(1, DIP(this, 53));
   m_gridIndividual->EnableDragColMove(false);
   m_gridIndividual->EnableDragColSize(true);
-  m_gridIndividual->SetColLabelSize(40);
+  m_gridIndividual->SetColLabelSize(DIP(this, 40));
   m_gridIndividual->SetColLabelValue(0, _("Hour"));
   m_gridIndividual->SetColLabelValue(1, _("Minutes"));
   m_gridIndividual->SetColLabelAlignment(wxALIGN_CENTRE, wxALIGN_CENTRE);
@@ -10457,7 +10493,7 @@ void TimerInterval::init(Options* opt, LogbookDialog* dialog) {
 
   m_gridIndividual->InsertCols(2);
   m_gridIndividual->SetColLabelValue(2, _("AM/PM"));
-  m_gridIndividual->SetColSize(2, 60);
+  m_gridIndividual->SetColSize(2, DIP(this, 60));
 
   if (opt->timeformat == 0) {
     m_gridIndividual->SetColMinimalAcceptableWidth(0);
@@ -10481,7 +10517,7 @@ void TimerInterval::init(Options* opt, LogbookDialog* dialog) {
 //////////////// Dialog PositionDlg ////////////////
 PositionDlg::PositionDlg(wxWindow* parent, wxWindowID id, const wxString& title,
                          const wxPoint& pos, const wxSize& size, long style)
-    : wxDialog(parent, id, title, pos, size, style) {
+    : wxDialog(parent, id, title, pos, DialogSize(parent, size), style) {
   this->SetSizeHints(wxDefaultSize, wxDefaultSize);
 
   wxBoxSizer* bSizer35;
@@ -10495,8 +10531,9 @@ PositionDlg::PositionDlg(wxWindow* parent, wxWindowID id, const wxString& title,
   fgSizer44->SetFlexibleDirection(wxBOTH);
   fgSizer44->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
 
-  m_textCtrlDeg1 = new wxTextCtrl(this, wxID_ANY, wxEmptyString,
-                                  wxDefaultPosition, wxSize(30, -1), 0);
+  m_textCtrlDeg1 =
+      new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(30, -1)), 0);
   fgSizer44->Add(m_textCtrlDeg1, 0, wxALL, 5);
 
   m_staticTextDeg1 = new wxStaticText(this, wxID_ANY, wxEmptyString,
@@ -10504,8 +10541,9 @@ PositionDlg::PositionDlg(wxWindow* parent, wxWindowID id, const wxString& title,
   m_staticTextDeg1->Wrap(-1);
   fgSizer44->Add(m_staticTextDeg1, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrlmin1 = new wxTextCtrl(this, wxID_ANY, wxEmptyString,
-                                  wxDefaultPosition, wxSize(60, -1), 0);
+  m_textCtrlmin1 =
+      new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(60, -1)), 0);
   fgSizer44->Add(m_textCtrlmin1, 0, wxALL, 5);
 
   m_staticTextmin1 = new wxStaticText(this, wxID_ANY, wxEmptyString,
@@ -10513,8 +10551,9 @@ PositionDlg::PositionDlg(wxWindow* parent, wxWindowID id, const wxString& title,
   m_staticTextmin1->Wrap(-1);
   fgSizer44->Add(m_staticTextmin1, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrlsec1 = new wxTextCtrl(this, wxID_ANY, wxEmptyString,
-                                  wxDefaultPosition, wxSize(60, -1), 0);
+  m_textCtrlsec1 =
+      new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(60, -1)), 0);
   fgSizer44->Add(m_textCtrlsec1, 0, wxALL, 5);
 
   m_staticTextsec1 = new wxStaticText(this, wxID_ANY, wxEmptyString,
@@ -10522,8 +10561,8 @@ PositionDlg::PositionDlg(wxWindow* parent, wxWindowID id, const wxString& title,
   m_staticTextsec1->Wrap(-1);
   fgSizer44->Add(m_staticTextsec1, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrlNS =
-      new wxTextCtrl(this, wxID_ANY, "N", wxDefaultPosition, wxSize(25, -1), 0);
+  m_textCtrlNS = new wxTextCtrl(this, wxID_ANY, "N", wxDefaultPosition,
+                                DIP(this, wxSize(25, -1)), 0);
   fgSizer44->Add(m_textCtrlNS, 0, wxALL, 5);
 
   bSizer34->Add(fgSizer44, 0, wxALIGN_CENTER_VERTICAL | wxALIGN_RIGHT, 5);
@@ -10532,8 +10571,9 @@ PositionDlg::PositionDlg(wxWindow* parent, wxWindowID id, const wxString& title,
   fgSizer441->SetFlexibleDirection(wxBOTH);
   fgSizer441->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
 
-  m_textCtrlDeg2 = new wxTextCtrl(this, wxID_ANY, wxEmptyString,
-                                  wxDefaultPosition, wxSize(30, -1), 0);
+  m_textCtrlDeg2 =
+      new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(30, -1)), 0);
   fgSizer441->Add(m_textCtrlDeg2, 0, wxALL, 5);
 
   m_staticTextDeg2 = new wxStaticText(this, wxID_ANY, wxEmptyString,
@@ -10541,8 +10581,9 @@ PositionDlg::PositionDlg(wxWindow* parent, wxWindowID id, const wxString& title,
   m_staticTextDeg2->Wrap(-1);
   fgSizer441->Add(m_staticTextDeg2, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrlmin2 = new wxTextCtrl(this, wxID_ANY, wxEmptyString,
-                                  wxDefaultPosition, wxSize(60, -1), 0);
+  m_textCtrlmin2 =
+      new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(60, -1)), 0);
   fgSizer441->Add(m_textCtrlmin2, 0, wxALL, 5);
 
   m_staticTextmin2 = new wxStaticText(this, wxID_ANY, wxEmptyString,
@@ -10550,8 +10591,9 @@ PositionDlg::PositionDlg(wxWindow* parent, wxWindowID id, const wxString& title,
   m_staticTextmin2->Wrap(-1);
   fgSizer441->Add(m_staticTextmin2, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrlsec2 = new wxTextCtrl(this, wxID_ANY, wxEmptyString,
-                                  wxDefaultPosition, wxSize(60, -1), 0);
+  m_textCtrlsec2 =
+      new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
+                     DIP(this, wxSize(60, -1)), 0);
   fgSizer441->Add(m_textCtrlsec2, 0, wxALL, 5);
 
   m_staticTextsec2 = new wxStaticText(this, wxID_ANY, wxEmptyString,
@@ -10559,8 +10601,8 @@ PositionDlg::PositionDlg(wxWindow* parent, wxWindowID id, const wxString& title,
   m_staticTextsec2->Wrap(-1);
   fgSizer441->Add(m_staticTextsec2, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
-  m_textCtrlWE =
-      new wxTextCtrl(this, wxID_ANY, "W", wxDefaultPosition, wxSize(25, -1), 0);
+  m_textCtrlWE = new wxTextCtrl(this, wxID_ANY, "W", wxDefaultPosition,
+                                DIP(this, wxSize(25, -1)), 0);
   fgSizer441->Add(m_textCtrlWE, 0, wxALL, 5);
 
   bSizer34->Add(fgSizer441, 0, wxALIGN_RIGHT, 5);

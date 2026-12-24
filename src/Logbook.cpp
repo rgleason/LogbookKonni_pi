@@ -42,6 +42,7 @@
 #include <wx/txtstrm.h>
 #include <wx/wfstream.h>
 
+#include "DpiUtils.h"
 #include "Logbook.h"
 #include "LogbookDialog.h"
 #include "LogbookHTML.h"
@@ -3565,7 +3566,7 @@ void Logbook::showSearchDlg(int row, int col) {
 NoAppendDialog::NoAppendDialog(wxWindow* parent, wxWindowID id,
                                const wxString& title, const wxPoint& pos,
                                const wxSize& size, long style)
-    : wxDialog(parent, id, title, pos, size, style) {
+    : wxDialog(parent, id, title, pos, DialogSize(parent, size), style) {
   this->SetSizeHints(wxDefaultSize, wxDefaultSize);
 
   wxBoxSizer* bSizer20;
@@ -3597,7 +3598,7 @@ NoAppendDialog::~NoAppendDialog() {}
 ////////////////////////////
 PBVEDialog::PBVEDialog(wxWindow* parent, wxWindowID id, const wxString& title,
                        const wxPoint& pos, const wxSize& size, long style)
-    : wxFrame(parent, id, title, pos, size, style) {
+    : wxFrame(parent, id, title, pos, DialogSize(parent, size), style) {
   dialog = (LogbookDialog*)parent;
   this->SetSizeHints(wxDefaultSize, wxDefaultSize);
 
@@ -3635,7 +3636,7 @@ void PBVEDialog::OnCloseWindow(wxCloseEvent& ev) {
 LogbookSearch::LogbookSearch(wxWindow* parent, int row, int col, wxWindowID id,
                              const wxString& title, const wxPoint& pos,
                              const wxSize& size, long style)
-    : wxDialog(parent, id, title, pos, size, style) {
+    : wxDialog(parent, id, title, pos, DialogSize(parent, size), style) {
   this->parent = (LogbookDialog*)parent;
   this->row = row;
   this->col = col;
@@ -3681,7 +3682,7 @@ LogbookSearch::LogbookSearch(wxWindow* parent, int row, int col, wxWindowID id,
 
   m_textCtrl72 =
       new wxTextCtrl(this, wxID_ANY, wxEmptyString, wxDefaultPosition,
-                     wxSize(250, -1), wxTE_LEFT | wxTE_MULTILINE);
+                     DIP(this, wxSize(250, -1)), wxTE_LEFT | wxTE_MULTILINE);
   fgSizer411->Add(m_textCtrl72, 0, wxALL, 5);
 
   m_staticText110 = new wxStaticText(this, wxID_ANY, _("In Column"),
@@ -3690,8 +3691,8 @@ LogbookSearch::LogbookSearch(wxWindow* parent, int row, int col, wxWindowID id,
   fgSizer411->Add(m_staticText110, 0, wxALL | wxALIGN_CENTER_VERTICAL, 5);
 
   wxArrayString m_choice23Choices;
-  m_choice23 = new wxChoice(this, wxID_ANY, wxDefaultPosition, wxSize(250, -1),
-                            m_choice23Choices, 0);
+  m_choice23 = new wxChoice(this, wxID_ANY, wxDefaultPosition,
+                            DIP(this, wxSize(250, -1)), m_choice23Choices, 0);
   m_choice23->SetSelection(0);
   fgSizer411->Add(m_choice23, 0, wxALL, 5);
 
@@ -3887,7 +3888,7 @@ LinesReminderDlg::LinesReminderDlg(wxString str, wxWindow* parent,
                                    wxWindowID id, const wxString& title,
                                    const wxPoint& pos, const wxSize& size,
                                    long style)
-    : wxDialog(parent, id, title, pos, size, style) {
+    : wxDialog(parent, id, title, pos, DialogSize(parent, size), style) {
   this->SetSizeHints(wxDefaultSize, wxDefaultSize);
 
   wxBoxSizer* bSizer38;

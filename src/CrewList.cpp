@@ -122,7 +122,7 @@ void CrewList::gridWakeInit() {
 #ifdef __WXGTK__
   dialog->m_splitterWatch->SetSashPosition(1);
 #else
-  dialog->m_splitterWatch->SetSashPosition(160);
+  dialog->m_splitterWatch->SetSashPosition(DIP(dialog, 160));
 #endif
 
   statustext[0] =
@@ -1177,7 +1177,7 @@ void CrewList::checkMemberIsInMenu(wxString member) {
 
 void CrewList::wakeMemberDrag(int row, int col) {
   //	gridWake->SetRowSize(row,gridWake->GetRowHeight(row)+30);
-  gridWake->SetColSize(col, gridWake->GetColSize(col) + 20);
+  gridWake->SetColSize(col, gridWake->GetColSize(col) + DIP(gridWake, 20));
   gridWake->Refresh();
 }
 
@@ -1214,7 +1214,7 @@ void CrewList::watchEditorHidden(int row, int col) {
   }
   gridWake->AutoSizeRow(3);
   gridWake->AutoSizeColumn(col);
-  gridWake->SetRowSize(3, gridWake->GetRowHeight(3) + 10);
+  gridWake->SetRowSize(3, gridWake->GetRowHeight(3) + DIP(gridWake, 10));
 }
 
 void CrewList::watchEditorHighlight(wxMouseEvent& event) {
@@ -1471,7 +1471,7 @@ void CrewList::readRecord(int nr) {
     gridWake->AppendCols();
 
     int col = gridWake->GetNumberCols() - 1;
-    gridWake->SetColSize(col, 160);
+    gridWake->SetColSize(col, DIP(gridWake, 160));
     gridWake->SetCellEditor(3, col, new wxGridCellAutoWrapStringEditor);
 
     gridWake->SetReadOnly(1, col);
@@ -1540,7 +1540,7 @@ void CrewList::readRecord(int nr) {
 
   gridWake->AutoSizeColumns();
   gridWake->AutoSizeRows();
-  gridWake->SetRowSize(3, gridWake->GetRowHeight(3) + 10);
+  gridWake->SetRowSize(3, gridWake->GetRowHeight(3) + DIP(gridWake, 10));
 
   dialog->m_textCtrlWakeDay->SetValue(wxString::Format("%i", day));
 }
@@ -2850,7 +2850,7 @@ bool DnDWatch::OnDropText(wxCoord x, wxCoord y, const wxString& text) {
 
   m_pOwner->AutoSizeRow(3);
   m_pOwner->AutoSizeColumn(col);
-  m_pOwner->SetRowSize(3, m_pOwner->GetRowHeight(3) + 10);
+  m_pOwner->SetRowSize(3, m_pOwner->GetRowHeight(3) + DIP(m_pOwner, 10));
 
   crewList->updateLine();
   if (ActualWatch::col == col && ActualWatch::day == crewList->day)

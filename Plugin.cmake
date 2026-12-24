@@ -57,6 +57,8 @@ SET(SRC
   src/Options.h
   src/Options.cpp
   src/icons.h
+  src/DpiUtils.cpp
+  src/DpiUtils.h
   src/icons.cpp
   src/Logbook.h
   src/Logbook.cpp

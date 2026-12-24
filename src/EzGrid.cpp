@@ -26,6 +26,7 @@
 #include <wx/config.h>
 #include <wx/window.h>
 
+#include "DpiUtils.h"
 #include "EzGrid.h"
 #include "FastComboEditor.h"
 
@@ -92,7 +93,7 @@ void EzGrid::OnMouseWheel(wxMouseEvent& event) {
 
 void EzGrid::PreviousState() {}
 
-wxSize EzGrid::DoGetBestSize() const { return wxSize(100, 80); }
+wxSize EzGrid::DoGetBestSize() const { return DIP(this, wxSize(100, 80)); }
 
 void EzGrid::SetNumberRows(int nRows) {
   if (GetRows() > 0) DeleteRows(0, GetRows());

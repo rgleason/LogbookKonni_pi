@@ -31,6 +31,7 @@
 #include <wx/wfstream.h>
 #include <wx/zipstrm.h>
 
+#include "DpiUtils.h"
 #include "CrewList.h"
 #include "Export.h"
 #include "Logbook.h"
@@ -1586,7 +1587,7 @@ void Maintenance::showDateDialog(int row, int col, wxGrid* grid) {
 /////////////////////////////////////
 DateDialog::DateDialog(wxWindow* parent, wxWindowID id, const wxString& title,
                        const wxPoint& pos, const wxSize& size, long style)
-    : wxDialog(parent, id, title, pos, size, style) {
+    : wxDialog(parent, id, title, pos, DialogSize(parent, size), style) {
   this->SetSizeHints(wxDefaultSize, wxDefaultSize);
 
   wxBoxSizer* bSizer21;

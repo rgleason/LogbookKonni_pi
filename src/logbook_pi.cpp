@@ -823,8 +823,12 @@ void logbookkonni_pi::SaveConfig() {
 
     pConf->Write(_T ( "FirstTime" ), opt->firstTime);
     if (m_plogbook_window) {
-      pConf->Write("DlgWidth", m_plogbook_window->GetSize().GetX());
-      pConf->Write("DlgHeight", m_plogbook_window->GetSize().GetY());
+      pConf->Write(
+          "DlgWidth",
+          PixelsToDIP(m_plogbook_window, m_plogbook_window->GetSize().GetX()));
+      pConf->Write(
+          "DlgHeight",
+          PixelsToDIP(m_plogbook_window, m_plogbook_window->GetSize().GetY()));
     }
 
     pConf->Write(_T ( "Popup" ), opt->popup);

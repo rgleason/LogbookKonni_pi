@@ -28,6 +28,7 @@
 #define __LOGBOOKDIALOG__
 
 #include "CrewList.h"
+#include "DpiUtils.h"
 #include "Maintenance.h"
 #include "boat.h"
 #include "OverView.h"
@@ -662,7 +663,7 @@ public:
 
     void m_splitter1OnIdle( wxIdleEvent& )
     {
-        m_splitter1->SetSashPosition( 310 );
+        m_splitter1->SetSashPosition( DIP( this, 310 ) );
         m_splitter1->Disconnect( wxEVT_IDLE, wxIdleEventHandler( LogbookDialog::m_splitter1OnIdle ), NULL, this );
     }
 
