@@ -29,6 +29,7 @@
 #include "Export.h"
 #include "LogbookDialog.h"
 #include "logbook_pi.h"
+#include "UiColours.h"
 #include "Options.h"
 
 #include <wx/arrstr.h>
@@ -1279,7 +1280,7 @@ void CrewList::dayPlus() {
   day++;
   readRecord(day);
   if (day == ActualWatch::day)
-    gridWake->SetCellBackgroundColour(2, ActualWatch::col, wxColor(0, 255, 0));
+    SetCellHighlight(gridWake, 2, ActualWatch::col, wxColor(0, 255, 0));
 }
 
 void CrewList::dayMinus() {
@@ -1287,7 +1288,7 @@ void CrewList::dayMinus() {
   day--;
   readRecord(day);
   if (day == ActualWatch::day)
-    gridWake->SetCellBackgroundColour(2, ActualWatch::col, wxColor(0, 255, 0));
+    SetCellHighlight(gridWake, 2, ActualWatch::col, wxColor(0, 255, 0));
 }
 
 void CrewList::dayNow(bool mode) {
@@ -1343,7 +1344,7 @@ void CrewList::dayNow(bool mode) {
     str = tkz.GetNextToken();
     if (now.IsBetween(dtstart, dtend)) {
       readRecord(d);
-      gridWake->SetCellBackgroundColour(2, col, wxColor(0, 255, 0));
+      SetCellHighlight(gridWake, 2, col, wxColor(0, 255, 0));
       gridWake->MakeCellVisible(0, col);
 
       ActualWatch::active = true;

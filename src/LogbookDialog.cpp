@@ -64,6 +64,8 @@
 #include "DpiUtils.h"
 #include "LongPress.h"
 #include "Options.h"
+#include "TouchFrame.h"
+#include "UiColours.h"
 #include "icons.h"
 #include "logbook_pi.h"
 #include "tinyxml.h"
@@ -280,9 +282,8 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   bSizer6->Add(m_bpButtonShowHideStatusGlobal, 0, wxALIGN_CENTER_VERTICAL, 5);
 
   m_bpButtonHelpGlobal = new wxBitmapButton(
-      m_panel2, wxID_ANY,
-      wxArtProvider::GetBitmap(wxART_HELP_BOOK, wxART_BUTTON),
-      wxDefaultPosition, wxSize(-1, -1), wxBU_AUTODRAW);
+      m_panel2, wxID_ANY, GetHelpIcon(), wxDefaultPosition, wxSize(-1, -1),
+      wxBU_AUTODRAW);
   m_bpButtonHelpGlobal->SetToolTip(_("Help"));
 
   bSizer6->Add(m_bpButtonHelpGlobal, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
@@ -462,9 +463,11 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
 #endif
   m_staticTextStatusText->Wrap(-1);
   fgSizer53->Add(m_staticTextStatusText, 0, wxRIGHT | wxLEFT, 5);
+#ifndef __ANDROID__  // too small to read, use the default font
   m_staticTextStatusText->SetFont(wxFont(7, wxFONTFAMILY_SWISS,
                                          wxFONTSTYLE_NORMAL,
                                          wxFONTWEIGHT_NORMAL, false, "Tahoma"));
+#endif
 
   bSizer39->Add(fgSizer53, 1);
 
@@ -2432,7 +2435,13 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
 
   bSizer2->Add(m_logbook, 1, wxEXPAND | wxALL, 2);
 
+#ifdef __ANDROID__
+  m_touchFrame =
+      new TouchFrame(this, bSizer2, [this]() { logbookPlugIn->hideLogbook(); },
+                     false);
+#else
   this->SetSizer(bSizer2);
+#endif
   this->Layout();
 
   this->Centre(wxHORIZONTAL);
@@ -5165,8 +5174,6 @@ Backup Logbook(*.txt)|*.txt");
   this->Connect(ID_SAILSTIMER, wxEVT_TIMER,
                 wxTimerEventHandler(LogbookDialog::OnTimerSails), NULL, this);
 
-  logbookPlugIn->GetOriginalColors();
-
   coldfinger = new ColdFinger(this);
   coldfinger->Show(false);
 
@@ -6118,6 +6125,17 @@ void LogbookDialog::onRadioButtonODT(wxCommandEvent& ev) {
   logbook->setLayoutLocation(layoutODT);
   logbookPlugIn->opt->navHTML = false;
   logGrids[m_logbook->GetSelection()]->SetFocus();
+}
+
+void LogbookDialog::SetTitle(const wxString& title) {
+  wxDialog::SetTitle(title);
+  if (m_touchFrame) m_touchFrame->SetTitle(title);
+}
+
+bool LogbookDialog::Show(bool show) {
+  const bool changed = wxDialog::Show(show);
+  if (show && m_touchFrame) m_touchFrame->FitOnScreen();
+  return changed;
 }
 
 void LogbookDialog::LogbookDialogOnClose(wxCloseEvent& ev) {
@@ -8386,7 +8404,7 @@ RouteDialog::RouteDialog(wxWindow* parent, wxWindowID id, const wxString& title,
   m_sdbSizer6->Realize();
   fgSizer17->Add(m_sdbSizer6, 0, wxALIGN_CENTER_HORIZONTAL, 5);
 
-  this->SetSizer(fgSizer17);
+  SetDialogSizer(this, fgSizer17);
   this->Layout();
 
   this->Centre(wxBOTH);
@@ -8481,7 +8499,7 @@ LayoutDialog::LayoutDialog(wxWindow* parent, wxString location,
   m_sdbSizer3->Realize();
   fgSizer25->Add(m_sdbSizer3, 0, wxALIGN_CENTER, 5);
 
-  this->SetSizer(fgSizer25);
+  SetDialogSizer(this, fgSizer25);
   this->Layout();
 
   this->Centre(wxBOTH);
@@ -8587,7 +8605,7 @@ SelectLogbook::SelectLogbook(wxWindow* parent, wxString path, wxWindowID id,
   m_sdbSizer4->Realize();
   bSizer23->Add(m_sdbSizer4, 0, wxALIGN_CENTER, 5);
 
-  this->SetSizer(bSizer23);
+  SetDialogSizer(this, bSizer23);
   this->Layout();
 
   this->Centre(wxBOTH);
@@ -8733,7 +8751,7 @@ void SelectLogbook::OnInit(wxInitDialogEvent& ev) {
     m_grid13->AppendRows();
     if (back) {
       for (int col = 0; col < m_grid13->GetNumberCols(); col++)
-        m_grid13->SetCellBackgroundColour(i, col, wxColour("Green"));
+        SetCellHighlight(m_grid13, i, col, wxColour(0, 128, 0));
 
       description = _("Active Logbook");
       m_grid13->SetReadOnly(i, 2);
@@ -9137,9 +9155,7 @@ ColdFinger::ColdFinger(LogbookDialog* parent, wxWindowID id,
       new wxStaticText(m_panel19, wxID_ANY, _("Text"), wxDefaultPosition,
                        wxDefaultSize, wxALIGN_CENTRE);
   m_staticText97->Wrap(-1);
-  m_staticText97->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(),
-                                 wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
-                                 wxFONTWEIGHT_BOLD));
+  SetBoldFont(m_staticText97);
 
   bSizer31->Add(m_staticText97, 0, wxALL | wxEXPAND, 5);
 
@@ -9162,7 +9178,7 @@ ColdFinger::ColdFinger(LogbookDialog* parent, wxWindowID id,
   m_sdbSizer8->Realize();
   bSizer27->Add(m_sdbSizer8, 0, wxALIGN_CENTER, 5);
 
-  this->SetSizer(bSizer27);
+  SetDialogSizer(this, bSizer27);
   this->Layout();
 
   this->Centre(wxBOTH);
@@ -9298,8 +9314,9 @@ void ColdFinger::init() {
   it = 1;
 #else
   imageList = new wxImageList();
-  imageList->Create(16, 16);
-  fo = imageList->Add(GetLogbookIcon(ICON_FOLDER));
+  const wxBitmap folder = GetLogbookIcon(ICON_FOLDER);
+  imageList->Create(folder.GetWidth(), folder.GetHeight());
+  fo = imageList->Add(folder);
   it = imageList->Add(GetLogbookIcon(ICON_TEXTBLOCK));
   m_treeCtrl3->SetImageList(imageList);
 #endif
@@ -10077,7 +10094,7 @@ TimerInterval::TimerInterval(wxWindow* parent, Options* opt, wxWindowID id,
   m_sdbSizer9->Realize();
   bSizer32->Add(m_sdbSizer9, 0, wxALIGN_CENTER_HORIZONTAL, 5);
 
-  this->SetSizer(bSizer32);
+  SetDialogSizer(this, bSizer32);
   this->Layout();
 
   this->Centre(wxBOTH);
@@ -10641,7 +10658,7 @@ PositionDlg::PositionDlg(wxWindow* parent, wxWindowID id, const wxString& title,
   m_sdbSizer10->Realize();
   bSizer35->Add(m_sdbSizer10, 0, wxALIGN_CENTER_HORIZONTAL, 5);
 
-  this->SetSizer(bSizer35);
+  SetDialogSizer(this, bSizer35);
   this->Layout();
 
   this->Centre(wxBOTH);
@@ -10683,8 +10700,9 @@ void PositionDlg::init(LogbookDialog* dlg) {
   m_staticTextsec1->SetLabel(opt->Sec);
   m_staticTextsec2->SetLabel(opt->Sec);
 
-  m_choiceFormat->Append("054\xB0 12.1234'");
-  m_choiceFormat->Append("054\xB0 12' 12.34\"");
+  m_choiceFormat->Append("054" + opt->Deg + " 12.1234" + opt->Min);
+  m_choiceFormat->Append("054" + opt->Deg + " 12" + opt->Min + " 12.34" +
+                         opt->Sec);
   m_choiceFormat->Select(opt->traditional);
   oldSel = m_choiceFormat->GetSelection();
 
@@ -10694,7 +10712,7 @@ void PositionDlg::init(LogbookDialog* dlg) {
     tmp = dlg->m_gridGlobal->GetCellValue(dlg->selGridRow - 1,
                                           LogbookHTML::POSITION);
 
-  if (tmp.Contains("\"")) {
+  if (tmp.Contains("\"") || tmp.Contains(opt->Sec)) {
     m_textCtrlDeg1->SetValue(tmp.substr(0, 3));
     m_textCtrlmin1->SetValue(tmp.substr(5, 2));
     m_textCtrlsec1->SetValue(tmp.substr(9, 5));

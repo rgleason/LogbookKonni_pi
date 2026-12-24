@@ -73,8 +73,6 @@ public:
     wxFileConfig		*m_pconfig;
     Options			*opt;
     wxTimer 		    *m_timer;
-    wxColour			col,col1,gridline,uitext,udkrd,back_color,text_color;
-    wxColour			mcol,mcol1,mgridline, muitext,mudkrd,mback_color,mtext_color;
     wxString			lastWaypointInRoute;
 
     wxLocale*			local;
@@ -100,8 +98,8 @@ public:
     wxString GetLongDescription();
     void UpdateAuiStatus( void );
     void SetColorScheme( PI_ColorScheme cs );
-    void GetOriginalColors();
-    void SetOriginalColors();
+    /** Use the colours of the current scheme for the main window. */
+    void applyColours();
 
     //    The optional method overrides
 
@@ -125,6 +123,7 @@ public:
 
     void loadLayouts( wxWindow * parent );
     void startLogbook();
+    void hideLogbook();
     void shutdown( bool menu );
 
 private:
@@ -134,7 +133,6 @@ private:
     ArrayOfGridColWidth	readCols( ArrayOfGridColWidth ar, wxString str );
     void					writeCols( wxFileConfig *pConf, ArrayOfGridColWidth ar, wxString entry );
     ArrayOfGridColWidth	readColsOld( wxFileConfig *pConf, ArrayOfGridColWidth ar, wxString entry );
-    void					dialogDimmer( PI_ColorScheme cs,wxWindow* ctrl,wxColour col,wxColour col1, wxColour back_color,wxColour text_color, wxColour uitext, wxColour udkrd );
     wxAuiManager     *m_pauimgr;
 
     int               m_show_id;

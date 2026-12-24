@@ -61,6 +61,12 @@ SET(SRC
   src/DpiUtils.h
   src/LongPress.cpp
   src/LongPress.h
+  src/TouchFrame.cpp
+  src/TouchFrame.h
+  src/TouchScroll.cpp
+  src/TouchScroll.h
+  src/UiColours.cpp
+  src/UiColours.h
   src/icons.cpp
   src/Logbook.h
   src/Logbook.cpp

@@ -48,6 +48,7 @@
 #include "LogbookHTML.h"
 #include "LogbookOptions.h"
 #include "Options.h"
+#include "TouchFrame.h"
 #include "logbook_pi.h"
 #include "nmea0183/nmea0183.h"
 
@@ -3585,7 +3586,7 @@ NoAppendDialog::NoAppendDialog(wxWindow* parent, wxWindowID id,
   m_sdbSizer5->Realize();
   bSizer20->Add(m_sdbSizer5, 0, wxALIGN_CENTER, 5);
 
-  this->SetSizer(bSizer20);
+  SetDialogSizer(this, bSizer20);
   this->Layout();
 
   this->Centre(wxBOTH);
@@ -3747,7 +3748,7 @@ LogbookSearch::LogbookSearch(wxWindow* parent, int row, int col, wxWindowID id,
 
   bSizer23->Add(fgSizer43, 0, wxALIGN_CENTER, 0);
 
-  this->SetSizer(bSizer23);
+  SetDialogSizer(this, bSizer23);
   this->Layout();
 
   this->Centre(wxBOTH);
@@ -3905,7 +3906,7 @@ LinesReminderDlg::LinesReminderDlg(wxString str, wxWindow* parent,
   m_sdbSizer9->Realize();
   bSizer38->Add(m_sdbSizer9, 0, wxALIGN_CENTER_HORIZONTAL, 5);
 
-  this->SetSizer(bSizer38);
+  SetDialogSizer(this, bSizer38);
   this->Layout();
 
   this->Fit();

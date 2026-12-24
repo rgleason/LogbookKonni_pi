@@ -87,12 +87,13 @@
 /// Class LogbookOptions
 ///////////////////////////////////////////////////////////////////////////////
 class Options;
+class TouchScroll;
 class logbook_pi;
 
 class LogbookOptions : public wxDialog
 {
 public:
-    wxScrolledWindow* m_scrolledWindow1;
+    TouchScroll* m_scroll;
     wxNotebook* m_notebook4;
     wxPanel* m_panel15;
     wxStaticText* m_staticText132;
@@ -348,9 +349,9 @@ public:
     wxCheckBox* m_checkBoxGenerator;
 
 #ifdef __WXOSX__
-    LogbookOptions( wxWindow* parent, Options* opt, logbookkonni_pi* log_pi, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 680,700 ), long style = wxDEFAULT_DIALOG_STYLE|wxVSCROLL );
+    LogbookOptions( wxWindow* parent, Options* opt, logbookkonni_pi* log_pi, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 680,700 ), long style = wxDEFAULT_DIALOG_STYLE );
 #else
-    LogbookOptions( wxWindow* parent, Options* opt, logbookkonni_pi* log_pi, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 654,422 ), long style = wxDEFAULT_DIALOG_STYLE|wxVSCROLL );
+    LogbookOptions( wxWindow* parent, Options* opt, logbookkonni_pi* log_pi, wxWindowID id = wxID_ANY, const wxString& title = wxEmptyString, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 654,422 ), long style = wxDEFAULT_DIALOG_STYLE );
 #endif
     ~LogbookOptions();
 

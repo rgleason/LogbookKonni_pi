@@ -38,6 +38,8 @@
 #include "LogbookDialog.h"
 #include "Maintenance.h"
 #include "Options.h"
+#include "UiColours.h"
+#include "TouchFrame.h"
 #include "logbook_pi.h"
 
 
@@ -241,7 +243,7 @@ void Maintenance::addLine() {
   cellCollChanged(IF, lastRow);
   cellCollChanged(WARN, lastRow);
   checkService(dialog->m_gridGlobal->GetNumberRows() - 1);
-  grid->SetCellBackgroundColour(lastRow, START, wxColour(240, 240, 240));
+  SetCellHighlight(grid, lastRow, START, wxColour(240, 240, 240));
 
   grid->SetCellValue(lastRow, ACTIVE, _("Yes"));
 }
@@ -495,7 +497,7 @@ void Maintenance::buyParts(int i) {
 
 void Maintenance::setRowBackground(int row, wxColour& c) {
   for (int i = 0; i < grid->GetNumberCols(); i++)
-    grid->SetCellBackgroundColour(row, i, c);
+    SetCellHighlight(grid, row, i, c);
 
   if (c == wxColour(255, 0, 0))
     grid->SetCellValue(row, PRIORITY, "1");
@@ -503,7 +505,7 @@ void Maintenance::setRowBackground(int row, wxColour& c) {
     grid->SetCellValue(row, PRIORITY, "3");
   else if (c == wxColour(0, 255, 0))
     grid->SetCellValue(row, PRIORITY, "5");
-  else if (c == wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW))
+  else if (c == white)
     grid->SetCellValue(row, PRIORITY, "0");
 }
 
@@ -592,120 +594,120 @@ void Maintenance::checkService(int row) {
           if (distanceTotal >= startValue + urgentValue) {
             border = 2;
             rowBack = red;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, red);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, red);
             break;
           } else if (distanceTotal >= startValue + warnValue) {
             if (border != 2) border = 1;
             rowBack = yellow;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, yellow);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, yellow);
             break;
           } else {
             rowBack = green;
             for (int i = 0; i < dialog->m_gridGlobal->GetNumberRows(); i++)
-              dialog->m_gridMotorSails->SetCellBackgroundColour(i, col, white);
+              SetCellHighlight(dialog->m_gridMotorSails, i, col, white);
           }
           break;
         case 1:  // Engine #1
           if (motorTotal >= startValue + urgentValue) {
             border = 2;
             rowBack = red;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, red);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, red);
             break;
           } else if (motorTotal >= startValue + warnValue) {
             if (border != 2) border = 1;
             rowBack = yellow;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, yellow);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, yellow);
             break;
           } else {
             rowBack = green;
             for (int i = 0; i < dialog->m_gridMotorSails->GetNumberRows(); i++)
-              dialog->m_gridMotorSails->SetCellBackgroundColour(i, col, white);
+              SetCellHighlight(dialog->m_gridMotorSails, i, col, white);
           }
           break;
         case 2:  // Engine #2
           if (motorTotal2 >= startValue + urgentValue) {
             border = 2;
             rowBack = red;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, red);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, red);
             break;
           } else if (motorTotal2 >= startValue + warnValue) {
             if (border != 2) border = 1;
             rowBack = yellow;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, yellow);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, yellow);
             break;
           } else {
             rowBack = green;
             for (int i = 0; i < dialog->m_gridMotorSails->GetNumberRows(); i++)
-              dialog->m_gridMotorSails->SetCellBackgroundColour(i, col, white);
+              SetCellHighlight(dialog->m_gridMotorSails, i, col, white);
           }
           break;
         case 3:  // Generator
           if (generator >= startValue + urgentValue) {
             border = 2;
             rowBack = red;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, red);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, red);
             break;
           } else if (generator >= startValue + warnValue) {
             if (border != 2) border = 1;
             rowBack = yellow;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, yellow);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, yellow);
             break;
           } else {
             rowBack = green;
             for (int i = 0; i < dialog->m_gridMotorSails->GetNumberRows(); i++)
-              dialog->m_gridMotorSails->SetCellBackgroundColour(i, col, white);
+              SetCellHighlight(dialog->m_gridMotorSails, i, col, white);
           }
           break;
         case 4:  // Bank #1
           if (bank1 <= urgentValue) {
             border = 2;
             rowBack = red;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, red);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, red);
             break;
           } else if (bank1 <= warnValue) {
             if (border != 2) border = 1;
             rowBack = yellow;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, yellow);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, yellow);
             break;
           } else {
             rowBack = green;
             for (int i = 0; i < dialog->m_gridMotorSails->GetNumberRows(); i++)
-              dialog->m_gridMotorSails->SetCellBackgroundColour(i, col, white);
+              SetCellHighlight(dialog->m_gridMotorSails, i, col, white);
           }
           break;
         case 5:  // Bank #2
           if (bank2 <= urgentValue) {
             border = 2;
             rowBack = red;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, red);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, red);
             break;
           } else if (bank2 <= warnValue) {
             if (border != 2) border = 1;
             rowBack = yellow;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, yellow);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, yellow);
             break;
           } else {
             rowBack = green;
             for (int i = 0; i < dialog->m_gridMotorSails->GetNumberRows(); i++)
-              dialog->m_gridMotorSails->SetCellBackgroundColour(i, col, white);
+              SetCellHighlight(dialog->m_gridMotorSails, i, col, white);
           }
           break;
         case 6:  // WaterMaker
           if (watermaker >= startValue + urgentValue) {
             border = 2;
             rowBack = red;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, red);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, red);
             break;
           } else if (watermaker >= startValue + warnValue) {
             if (border != 2) border = 1;
             rowBack = yellow;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, yellow);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, yellow);
             break;
           }
           {
             rowBack = green;
             for (int i = 0; i < dialog->m_gridMotorSails->GetNumberRows(); i++)
-              dialog->m_gridMotorSails->SetCellBackgroundColour(i, col, white);
+              SetCellHighlight(dialog->m_gridMotorSails, i, col, white);
           }
           break;
         case 7:  // Status
@@ -713,13 +715,13 @@ void Maintenance::checkService(int row) {
               dialog->m_gridGlobal->GetCellValue(row, LogbookHTML::STATUS)) {
             border = 2;
             rowBack = red;
-            dialog->m_gridMotorSails->SetCellBackgroundColour(row, col, red);
+            SetCellHighlight(dialog->m_gridMotorSails, row, col, red);
             break;
           }
           {
             rowBack = green;
             for (int i = 0; i < dialog->m_gridMotorSails->GetNumberRows(); i++)
-              dialog->m_gridMotorSails->SetCellBackgroundColour(i, col, white);
+              SetCellHighlight(dialog->m_gridMotorSails, i, col, white);
           }
           break;
         case 8: {
@@ -823,7 +825,7 @@ void Maintenance::checkService(int row) {
     } else {
       setRowBackground(r, white);
       for (int i = 0; i < dialog->m_gridMotorSails->GetNumberRows(); i++)
-        dialog->m_gridMotorSails->SetCellBackgroundColour(i, col, white);
+        SetCellHighlight(dialog->m_gridMotorSails, i, col, white);
     }
     setBuyPartsPriority(grid, r, PRIORITY, TEXT);
   }
@@ -832,13 +834,13 @@ void Maintenance::checkService(int row) {
 
   switch (border) {
     case 0:
-      dialog->SetBackgroundColour(dialog->defaultBackground);
+      SetDialogBackground(dialog, dialog->defaultBackground);
       break;
     case 1:
-      dialog->SetBackgroundColour(yellow);
+      SetDialogBackground(dialog, yellow);
       break;
     case 2:
-      dialog->SetBackgroundColour(red);
+      SetDialogBackground(dialog, red);
       break;
   }
   dialog->Refresh();
@@ -1019,12 +1021,12 @@ void Maintenance::setRepairDone(int row) {
 
 void Maintenance::setRowBackgroundRepairs(int row, wxColour& c) {
   for (int i = 0; i < repairs->GetNumberCols(); i++)
-    repairs->SetCellBackgroundColour(row, i, c);
+    SetCellHighlight(repairs, row, i, c);
 }
 
 void Maintenance::setRowBackgroundBuyParts(int row, wxColour& c) {
   for (int i = 0; i < buyparts->GetNumberCols(); i++)
-    buyparts->SetCellBackgroundColour(row, i, c);
+    SetCellHighlight(buyparts, row, i, c);
 }
 
 void Maintenance::cellCollChanged(int col, int row) {
@@ -1606,7 +1608,7 @@ DateDialog::DateDialog(wxWindow* parent, wxWindowID id, const wxString& title,
   m_sdbSizer6->Realize();
   bSizer21->Add(m_sdbSizer6, 0, wxALIGN_CENTER, 5);
 
-  this->SetSizer(bSizer21);
+  SetDialogSizer(this, bSizer21);
   this->Layout();
 
   this->Centre(wxBOTH);

@@ -34,6 +34,7 @@
 #include "LogbookDialog.h"
 #include "Logbook.h"
 #include "logbook_pi.h"
+#include "UiColours.h"
 #include "Options.h"
 #include "OverView.h"
 
@@ -967,7 +968,7 @@ void OverView::writeSumColumn(int row, wxString logbook, wxString path,
 
   if (colour)
     for (int i = 0; i < grid->GetNumberCols(); i++)
-      grid->SetCellBackgroundColour(row, i, wxColour(230, 230, 230));
+      SetCellHighlight(grid, row, i, wxColour(230, 230, 230));
 }
 
 void OverView::writeSumColumnLogbook(total data, int row, wxString logbook,
@@ -977,7 +978,7 @@ void OverView::writeSumColumnLogbook(total data, int row, wxString logbook,
   parent->m_gridOverview->AppendRows();
   row = parent->m_gridOverview->GetNumberRows() - 1;
   for (int i = 0; i < parent->m_gridOverview->GetNumberCols(); i++)
-    grid->SetCellBackgroundColour(row, i, wxColour(156, 156, 156));
+    SetCellHighlight(grid, row, i, wxColour(156, 156, 156));
 
   wxString d, sail;
   switch (opt->showWaveSwell) {
@@ -1222,7 +1223,7 @@ void OverView::writeSumColumnLogbook(total data, int row, wxString logbook,
 
   if (colour)
     for (int i = 0; i < grid->GetNumberCols(); i++)
-      grid->SetCellBackgroundColour(row, i, wxColour(230, 230, 230));
+      SetCellHighlight(grid, row, i, wxColour(230, 230, 230));
 }
 
 void OverView::setLayoutLocation() {

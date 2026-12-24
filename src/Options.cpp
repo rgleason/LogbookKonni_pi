@@ -175,9 +175,7 @@ or change this text in Toolbox/Plugins/Logbook\n\nShift+Enter appends a new line
   timerSec = 5;
 
   // Grid Navigation
-  Deg = "\xB0";  // Apple \xA1 ??
-  Min = _("'");
-  Sec = _("\"");
+  checkPositionSymbols();
 
   meter = _("m");
   feet = _("ft");
@@ -478,4 +476,16 @@ void Options::setDateFormat() {
     LogbookDialog::datePattern =
         spattern[date1] + sep + spattern[date2] + sep + spattern[date3];
   }
+}
+
+static wxString positionSymbol(wxString value, const wxString& standard) {
+  value.Trim(true).Trim(false);
+  return value.IsEmpty() ? standard : value.Left(1);
+}
+
+void Options::checkPositionSymbols() {
+  // Don't use "\xB0", this is an empty string if the system uses UTF-8.
+  Deg = positionSymbol(Deg, wxString(wxUniChar(0xB0)));
+  Min = positionSymbol(Min, "'");
+  Sec = positionSymbol(Sec, "\"");
 }

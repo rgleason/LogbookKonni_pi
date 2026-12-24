@@ -32,6 +32,7 @@
 #include "Maintenance.h"
 #include "boat.h"
 #include "OverView.h"
+#include "TouchFrame.h"
 #include "tinyxml.h"
 
 #include <wx/string.h>
@@ -108,6 +109,7 @@ class wxJSONReader;
 class LogbookDialog : public wxDialog
 {
 private:
+    TouchFrame* m_touchFrame = nullptr;  // Android only
     wxString columns[92];
     wxString			clouds[10];
     wxString			statusText[3];
@@ -650,6 +652,9 @@ public:
 
     LogbookDialog( logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt, wxWindow* parent, wxWindowID id = wxID_ANY, const wxString& title = _( "Active Logbook" ), const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxSize( 1010,535 ), long style = wxDEFAULT_DIALOG_STYLE|wxMAXIMIZE_BOX|wxMINIMIZE_BOX|wxRESIZE_BORDER );
     ~LogbookDialog();
+
+    void SetTitle( const wxString& title ) override;
+    bool Show( bool show = true ) override;
 
     void m_gridGlobalOnContextMenu( wxMouseEvent &event )
     {

@@ -41,6 +41,8 @@
 #include "Logbook.h"
 #include "LogbookDialog.h"
 #include "Options.h"
+#include "TouchFrame.h"
+#include "TouchScroll.h"
 #include "logbook_pi.h"
 
 using namespace std;
@@ -67,13 +69,11 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   wxBoxSizer* bSizer21;
   bSizer21 = new wxBoxSizer(wxVERTICAL);
 
-  m_scrolledWindow1 = new wxScrolledWindow(
-      this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxHSCROLL | wxVSCROLL);
-  m_scrolledWindow1->SetScrollRate(5, 5);
+  m_scroll = new TouchScroll(this);
   wxBoxSizer* bSizer29;
   bSizer29 = new wxBoxSizer(wxVERTICAL);
 
-  m_notebook4 = new wxNotebook(m_scrolledWindow1, wxID_ANY, wxDefaultPosition,
+  m_notebook4 = new wxNotebook(m_scroll->GetPage(), wxID_ANY, wxDefaultPosition,
                                wxDefaultSize, 0);
   m_notebook4->SetBackgroundColour(
       wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW));
@@ -284,7 +284,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   wxString m_choicePositionFormatChoices[] = {
       wxString::Format("054%s 12.1234%s", opt->Deg.c_str(), opt->Min.c_str()),
       wxString::Format(
-          "054%s 12%s.12,34%s", opt->Deg.c_str(), opt->Min.c_str(),
+          "054%s 12%s 12.34%s", opt->Deg.c_str(), opt->Min.c_str(),
           opt->Sec.c_str())};  //"054° 12.1234'", "054° 12' 12.34\"" };
   int m_choicePositionFormatNChoices =
       sizeof(m_choicePositionFormatChoices) / sizeof(wxString);
@@ -426,8 +426,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
       new wxStaticText(m_panel15, wxID_ANY, _("Events"), wxDefaultPosition,
                        wxDefaultSize, wxALIGN_CENTRE);
   m_staticText54->Wrap(-1);
-  m_staticText54->SetFont(wxFont(10, wxFONTFAMILY_SWISS, wxFONTSTYLE_NORMAL,
-                                 wxFONTWEIGHT_BOLD, false, "Tahoma"));
+  SetBoldFont(m_staticText54);
 
   fgSizer10->Add(m_staticText54, 1, wxALIGN_CENTER_VERTICAL | wxEXPAND, 0);
 
@@ -605,9 +604,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
                          "total-field, or to calculate the watermaker\n"),
                        wxDefaultPosition, wxDefaultSize, wxALIGN_CENTRE);
   m_staticText1041->Wrap(-1);
-  m_staticText1041->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(),
-                                   wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
-                                   wxFONTWEIGHT_BOLD));
+  SetBoldFont(m_staticText1041);
 
   bSizer31->Add(m_staticText1041, 0, wxALL | wxEXPAND, 5);
 
@@ -624,9 +621,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText99 = new wxStaticText(m_panel20, wxID_ANY, _("Water"),
                                     wxDefaultPosition, wxDefaultSize, 0);
   m_staticText99->Wrap(-1);
-  m_staticText99->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(),
-                                 wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
-                                 wxFONTWEIGHT_BOLD));
+  SetBoldFont(m_staticText99);
   m_staticText99->SetMinSize(DIP(this, wxSize(150, -1)));
   fgSizer44->Add(m_staticText99, 0, wxALL, 0);
   fgSizer44->Add(0, 0, 1, wxEXPAND, 5);
@@ -677,9 +672,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText96 = new wxStaticText(m_panel20, wxID_ANY, _("Fuel"),
                                     wxDefaultPosition, wxDefaultSize, 0);
   m_staticText96->Wrap(-1);
-  m_staticText96->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(),
-                                 wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
-                                 wxFONTWEIGHT_BOLD));
+  SetBoldFont(m_staticText96);
   m_staticText96->SetMinSize(DIP(this, wxSize(150, -1)));
   fgSizer43->Add(m_staticText96, 0, wxALL, 0);
   fgSizer43->Add(0, 0, 1, wxEXPAND, 5);
@@ -714,9 +707,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText104 = new wxStaticText(m_panel20, wxID_ANY, _("Battery"),
                                      wxDefaultPosition, wxDefaultSize, 0);
   m_staticText104->Wrap(-1);
-  m_staticText104->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(),
-                                  wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
-                                  wxFONTWEIGHT_BOLD));
+  SetBoldFont(m_staticText104);
   m_staticText104->SetMinSize(DIP(this, wxSize(150, -1)));
   fgSizer45->Add(m_staticText104, 0, wxALL, 0);
   fgSizer45->Add(0, 0, 1, wxEXPAND, 5);
@@ -779,9 +770,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText34 = new wxStaticText(m_panel16, wxID_ANY, _("Navigation"),
                                     wxDefaultPosition, wxDefaultSize, 0);
   m_staticText34->Wrap(-1);
-  m_staticText34->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(),
-                                 wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
-                                 wxFONTWEIGHT_BOLD));
+  SetBoldFont(m_staticText34);
 
   fgSizer91->Add(m_staticText34, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
 
@@ -789,14 +778,8 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
                                     wxDefaultPosition, wxDefaultSize, 0);
   m_staticText31->Wrap(-1);
   fgSizer91->Add(m_staticText31, 0, wxALIGN_CENTER_VERTICAL, 5);
-#ifdef __WXOSX__
-  m_sDeg = new wxTextCtrl(m_panel16, wxID_ANY, "\xA1", wxDefaultPosition,
+  m_sDeg = new wxTextCtrl(m_panel16, wxID_ANY, opt->Deg, wxDefaultPosition,
                           DIP(this, wxSize(40, -1)), 0);
-  // don't know if \xA1 is correct, cannot compile for apple
-#else
-  m_sDeg = new wxTextCtrl(m_panel16, wxID_ANY, "\xB0", wxDefaultPosition,
-                          DIP(this, wxSize(40, -1)), 0);
-#endif
   fgSizer91->Add(m_sDeg, 0, 0, 5);
 
   m_staticText35 = new wxStaticText(m_panel16, wxID_ANY, _("Minutes"),
@@ -932,9 +915,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText42 = new wxStaticText(m_panel16, wxID_ANY, _("Weather"),
                                     wxDefaultPosition, wxDefaultSize, 0);
   m_staticText42->Wrap(-1);
-  m_staticText42->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(),
-                                 wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
-                                 wxFONTWEIGHT_BOLD));
+  SetBoldFont(m_staticText42);
 
   fgSizer91->Add(m_staticText42, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
 
@@ -987,9 +968,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText46 = new wxStaticText(m_panel16, wxID_ANY, _("Fuel/Water"),
                                     wxDefaultPosition, wxDefaultSize, 0);
   m_staticText46->Wrap(-1);
-  m_staticText46->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(),
-                                 wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
-                                 wxFONTWEIGHT_BOLD));
+  SetBoldFont(m_staticText46);
 
   fgSizer91->Add(m_staticText46, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
 
@@ -1053,9 +1032,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_staticText70 = new wxStaticText(m_panel16, wxID_ANY, _("Maintenance"),
                                     wxDefaultPosition, wxDefaultSize, 0);
   m_staticText70->Wrap(-1);
-  m_staticText70->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(),
-                                 wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
-                                 wxFONTWEIGHT_BOLD));
+  SetBoldFont(m_staticText70);
 
   fgSizer91->Add(m_staticText70, 0, wxALL, 5);
 
@@ -1620,19 +1597,26 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   bSizer29->Add(m_notebook4, 1, wxEXPAND | wxALL, 5);
 
   m_sdbSizer1 = new wxStdDialogButtonSizer();
-  m_sdbSizer1OK = new wxButton(m_scrolledWindow1, wxID_OK);
+  m_sdbSizer1OK = new wxButton(this, wxID_OK);
   m_sdbSizer1->AddButton(m_sdbSizer1OK);
-  m_sdbSizer1Cancel = new wxButton(m_scrolledWindow1, wxID_CANCEL);
+  m_sdbSizer1Cancel = new wxButton(this, wxID_CANCEL);
   m_sdbSizer1->AddButton(m_sdbSizer1Cancel);
   m_sdbSizer1->Realize();
 
-  bSizer29->Add(m_sdbSizer1, 0, wxALIGN_CENTER, 5);
-  m_scrolledWindow1->SetSizer(bSizer29);
-  m_scrolledWindow1->Layout();
-  bSizer29->Fit(m_scrolledWindow1);
-  bSizer21->Add(m_scrolledWindow1, 1, wxEXPAND | wxALL, 5);
+  m_scroll->SetContent(bSizer29);
+  bSizer21->Add(m_scroll, 1, wxEXPAND | wxALL, 5);
+  // Not scrolled, so OK and Cancel are always visible.
+  bSizer21->Add(m_sdbSizer1, 0, wxALIGN_CENTER | wxBOTTOM, 5);
 
-  this->SetSizer(bSizer21);
+#ifdef __ANDROID__
+  // Open as large as required, if the screen is large enough.
+  const wxSize minSize = m_scroll->GetMinSize();
+  m_scroll->SetMinSize(m_scroll->GetContentSize());
+  SetDialogSizer(this, bSizer21);
+  m_scroll->SetMinSize(minSize);
+#else
+  SetDialogSizer(this, bSizer21);
+#endif
   this->Layout();
 
   this->Centre(wxBOTH);
@@ -2460,14 +2444,7 @@ void LogbookOptions::OnButtonOKClick(wxCommandEvent& ev) {
   iNewDateFormat = opt->dateformat;
   opt->dateformat = iOldDateFormat;
 
-  if ((m_sDeg->IsEmpty() || m_sDeg->GetValue().Len() != 1) ||
-      (m_sMin->IsEmpty() || m_sMin->GetValue().Len() != 1) ||
-      (m_sSec->IsEmpty()) || m_sSec->GetValue().Len() != 1) {
-    wxMessageBox(
-        _("Please fill in one character in Degrees, Minutes and Seconds"));
-    return;
-  } else
-    ev.Skip();
+  ev.Skip();
 
   if (NULL != dlg && modified) {
     dlg->logbook->update();
@@ -2706,6 +2683,7 @@ void LogbookOptions::getValues() {
   opt->Deg = m_sDeg->GetValue();
   opt->Min = m_sMin->GetValue();
   opt->Sec = m_sSec->GetValue();
+  opt->checkPositionSymbols();
 
   opt->showDistanceChoice = m_choiceDistance->GetSelection();
   switch (m_choiceDistance->GetSelection()) {

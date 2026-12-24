@@ -41,6 +41,8 @@ public:
     void setTimeFormat( int i );
     void setOptionsTimeFormat();
     void setDateFormat();
+    /** Use the standard symbol if one is missing, and only one character. */
+    void checkPositionSymbols();
 
     // Global Options
     bool		firstTime;

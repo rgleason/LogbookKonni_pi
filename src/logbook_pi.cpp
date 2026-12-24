@@ -31,6 +31,7 @@
 #include "LogbookDialog.h"
 #include "LogbookOptions.h"
 #include "Options.h"
+#include "UiColours.h"
 #include "icons.h"
 #include "logbook_pi.h"
 
@@ -466,6 +467,7 @@ void logbookkonni_pi::startLogbook() {
         wxDEFAULT_DIALOG_STYLE | wxMAXIMIZE_BOX | wxMINIMIZE_BOX |
             wxRESIZE_BORDER);
     m_plogbook_window->init();
+    applyColours();
     m_plogbook_window->SetPosition(
         wxPoint(-1, this->m_parent_window->GetParent()->GetPosition().y + 80));
 
@@ -476,132 +478,31 @@ void logbookkonni_pi::startLogbook() {
   }
 }
 
+// Hide the window like the toolbar button does, and release this button.
+void logbookkonni_pi::hideLogbook() {
+  if (m_plogbook_window == nullptr || !m_plogbook_window->IsShown()) return;
+  m_plogbook_window->Hide();
+  dlgShow = false;
+  state = OFF;
+  SendPluginMessage("LOGBOOK_WINDOW_HIDDEN", wxEmptyString);
+  SetToolbarItemState(m_leftclick_tool_id, false);
+}
+
 void logbookkonni_pi::SendLogbookMessage(wxString message_id,
                                          wxString message_body) {
   SendPluginMessage(message_id, message_body);
 }
 
-void logbookkonni_pi::GetOriginalColors() {
-  mcol = wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE);
-  mcol1 = wxSystemSettings::GetColour(wxSYS_COLOUR_ACTIVEBORDER);
-  muitext = wxColour(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT));
-  mgridline = m_plogbook_window->m_gridGlobal->GetGridLineColour();
-  mudkrd = m_plogbook_window->m_gridGlobal->GetCellTextColour(0, 0);
-  mback_color = wxColour(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW));
-  mtext_color = wxColour(wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT));
-}
-
-void logbookkonni_pi::SetOriginalColors() {
-  col = mcol;
-  col1 = mcol1;
-  gridline = mgridline;
-  uitext = muitext;
-  udkrd = mudkrd;
-  back_color = mback_color;
-  text_color = mtext_color;
-}
-
 void logbookkonni_pi::SetColorScheme(PI_ColorScheme cs) {
-  if (NULL != m_plogbook_window) {
-    if (cs == PI_GLOBAL_COLOR_SCHEME_DAY || cs == PI_GLOBAL_COLOR_SCHEME_RGB) {
-      SetOriginalColors();
-    } else {
-      GetGlobalColor("DILG0", &col);         // Dialog Background white
-      GetGlobalColor("DILG1", &col1);        // Dialog Background
-      GetGlobalColor("DILG2", &back_color);  // Control Background
-      GetGlobalColor("DILG3", &text_color);  // Text
-      GetGlobalColor("UITX1", &uitext);      // Menu Text, derived from UINFF
-      GetGlobalColor("UDKRD", &udkrd);
-      GetGlobalColor("GREY2", &gridline);
-    }
-
-    if (cs == 0 || cs == 1)
-      m_plogbook_window->SetBackgroundColour(
-          wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW));
-    else
-      m_plogbook_window->SetBackgroundColour(col);
-
-    m_plogbook_window->SetForegroundColour(uitext);
-    dialogDimmer(cs, m_plogbook_window, col, col1, back_color, text_color,
-                 uitext, udkrd);
-    m_plogbook_window->Refresh();
-  }
+  SetUiColourScheme(cs);
+  applyColours();
 }
 
-void logbookkonni_pi::dialogDimmer(PI_ColorScheme cs, wxWindow* ctrl,
-                                   wxColour col, wxColour col1,
-                                   wxColour back_color, wxColour text_color,
-                                   wxColour uitext, wxColour udkrd) {
-  for (wxWindow* win : ctrl->GetChildren()) {
-
-    if (win->IsKindOf(CLASSINFO(wxListBox)))
-      if (cs == PI_GLOBAL_COLOR_SCHEME_DAY || cs == PI_GLOBAL_COLOR_SCHEME_RGB)
-        ((wxListBox*)win)->SetBackgroundColour(wxNullColour);
-      else
-        ((wxListBox*)win)->SetBackgroundColour(col1);
-
-    else if (win->IsKindOf(CLASSINFO(wxChoice)))
-      if (cs == PI_GLOBAL_COLOR_SCHEME_DAY || cs == PI_GLOBAL_COLOR_SCHEME_RGB)
-        ((wxChoice*)win)
-            ->SetBackgroundColour(
-                wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW));
-      else
-        ((wxChoice*)win)->SetBackgroundColour(col1);
-
-    else if (win->IsKindOf(CLASSINFO(wxRadioButton)))
-      if (cs == PI_GLOBAL_COLOR_SCHEME_DAY || cs == PI_GLOBAL_COLOR_SCHEME_RGB)
-        ((wxRadioButton*)win)
-            ->SetForegroundColour(
-                wxSystemSettings::GetColour(wxSYS_COLOUR_BTNFACE));
-      else
-        ((wxRadioButton*)win)->SetForegroundColour(col1);
-
-    else if (win->IsKindOf(CLASSINFO(wxNotebook))) {
-      if (cs == PI_GLOBAL_COLOR_SCHEME_DAY || cs == PI_GLOBAL_COLOR_SCHEME_RGB)
-        ((wxNotebook*)win)
-            ->SetBackgroundColour(
-                wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW));
-      else
-        ((wxNotebook*)win)->SetBackgroundColour(col1);
-      ((wxNotebook*)win)->SetForegroundColour(text_color);
-    }
-
-    else if (win->IsKindOf(CLASSINFO(wxGrid))) {
-      if (cs == PI_GLOBAL_COLOR_SCHEME_DAY || cs == PI_GLOBAL_COLOR_SCHEME_RGB)
-        ((wxGrid*)win)
-            ->SetDefaultCellBackgroundColour(
-                wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOW));
-      else
-
-        ((wxGrid*)win)->SetDefaultCellBackgroundColour(col1);
-      ((wxGrid*)win)->SetDefaultCellTextColour(uitext);
-      ((wxGrid*)win)->SetLabelBackgroundColour(col);
-      ((wxGrid*)win)->SetLabelTextColour(uitext);
-      // ( ( wxGrid* )win )->GetRowGridLinePen( wxPen( col ) );
-      ((wxGrid*)win)->SetGridLineColour(gridline);
-
-    }
-
-    else if (win->IsKindOf(CLASSINFO(wxButton))) {
-      if (cs == PI_GLOBAL_COLOR_SCHEME_DAY ||
-          cs == PI_GLOBAL_COLOR_SCHEME_RGB) {
-        ((wxButton*)win)->SetForegroundColour(wxNullColour);
-        ((wxButton*)win)->SetBackgroundColour(wxNullColour);
-      } else {
-        ((wxButton*)win)->SetBackgroundColour(col1);
-      }
-
-    }
-
-    else {
-      ;
-    }
-
-    if (win->GetChildren().GetCount() > 0) {
-      wxWindow* w = win;
-      dialogDimmer(cs, w, col, col1, back_color, text_color, uitext, udkrd);
-    }
-  }
+void logbookkonni_pi::applyColours() {
+  if (m_plogbook_window == nullptr) return;
+  ApplyUiColours(m_plogbook_window);
+  m_plogbook_window->defaultBackground =
+      m_plogbook_window->GetBackgroundColour();
 }
 
 void logbookkonni_pi::UpdateAuiStatus(void) {}
@@ -690,7 +591,16 @@ wxString logbookkonni_pi::StandardPath(void) {
   return stdPath;
 }
 
-wxBitmap* logbookkonni_pi::GetPlugInBitmap() { return _img_logbook_pi; }
+wxBitmap* logbookkonni_pi::GetPlugInBitmap() {
+#ifdef PLUGIN_USE_SVG
+  // OpenCPN only makes this smaller, so it has to be large enough.
+  static wxBitmap bitmap;
+  if (!bitmap.IsOk() && wxFileExists(_svg_logbookkonni))
+    bitmap = GetBitmapFromSVGFile(_svg_logbookkonni, 128, 128);
+  if (bitmap.IsOk()) return &bitmap;
+#endif
+  return _img_logbook_pi;
+}
 
 int logbookkonni_pi::GetToolbarToolCount(void) { return 1; }
 
@@ -780,6 +690,7 @@ void logbookkonni_pi::OnToolbarToolCallback(int id) {
         wxDEFAULT_DIALOG_STYLE | wxMAXIMIZE_BOX | wxMINIMIZE_BOX |
             wxRESIZE_BORDER);
     m_plogbook_window->init();
+    applyColours();
     m_plogbook_window->CenterOnParent();
     m_plogbook_window->Show();
     dlgShow = true;
@@ -818,6 +729,9 @@ void logbookkonni_pi::SaveConfig() {
   if (pConf) {
     pConf->SetPath(_T ( "/PlugIns/Logbook" ));
     pConf->Write("ShowLOGIcon", m_bLOGShowIcon);
+#ifdef __ANDROID__
+    pConf->Write("ScaledSizes", true);
+#endif
     pConf->Write("Traditional", opt->traditional);
     pConf->Write("ToolTips", opt->showToolTips);
 
@@ -1054,6 +968,8 @@ void logbookkonni_pi::LoadConfig() {
     pConf->Read("DlgWidth", &opt->dlgWidth, 1085);
 #elif defined __WXOSX__
     pConf->Read("DlgWidth", &opt->dlgWidth, 1085);
+#else
+    pConf->Read("DlgWidth", &opt->dlgWidth, 1010);
 #endif
     pConf->Read("DlgHeight", &opt->dlgHeight, 535);
     pConf->Read("Popup", &opt->popup, true);
@@ -1102,6 +1018,7 @@ void logbookkonni_pi::LoadConfig() {
     pConf->Read(_T ( "NavDegrees" ), &opt->Deg);
     pConf->Read(_T ( "NavMin" ), &opt->Min);
     pConf->Read(_T ( "NavSec" ), &opt->Sec);
+    opt->checkPositionSymbols();
 
     pConf->Read(_T ( "ShowDistance" ), &opt->showDistance);
     pConf->Read(_T ( "showBoatSpeed" ), &opt->showBoatSpeed);
@@ -1357,6 +1274,24 @@ void logbookkonni_pi::LoadConfig() {
     else
       opt->BuyPartsColWidth = readColsOld(pConf, opt->BuyPartsColWidth,
                                           _T ( "BuyPartsGridColWidth" ));
+
+#ifdef __ANDROID__
+    // Older versions saved physical pixels.
+    if (!pConf->HasEntry("ScaledSizes")) {
+      ArrayOfGridColWidth* widths[] = {
+          &opt->NavColWidth,      &opt->WeatherColWidth, &opt->MotorColWidth,
+          &opt->CrewColWidth,     &opt->WakeColWidth,    &opt->EquipColWidth,
+          &opt->OverviewColWidth, &opt->ServiceColWidth, &opt->RepairsColWidth,
+          &opt->BuyPartsColWidth};
+      for (ArrayOfGridColWidth* width : widths)
+        for (size_t i = 0; i < width->GetCount(); i++)
+          (*width)[i] = PixelsToDIP(nullptr, (*width)[i]);
+      if (pConf->HasEntry("DlgWidth"))
+        opt->dlgWidth = PixelsToDIP(nullptr, opt->dlgWidth);
+      if (pConf->HasEntry("DlgHeight"))
+        opt->dlgHeight = PixelsToDIP(nullptr, opt->dlgHeight);
+    }
+#endif
 
     pConf->DeleteEntry(_T ( "ShowAllLayout" ));
     pConf->DeleteEntry(_T ( "ShowFilteredLayout" ));

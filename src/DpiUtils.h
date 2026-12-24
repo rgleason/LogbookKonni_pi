@@ -13,6 +13,7 @@
 #define LOGBOOK_DPIUTILS_H
 
 #include <wx/bitmap.h>
+#include <wx/math.h>
 #include <wx/version.h>
 #include <wx/window.h>
 
@@ -25,13 +26,19 @@ typedef wxBitmapBundle LogbookBitmap;
 typedef wxBitmap LogbookBitmap;
 #endif
 
+/**
+ * Scale of the text on Android compared to a display using 100% scaling. There,
+ * wxWidgets uses physical pixels for everything but the text. 1 elsewhere.
+ */
+double GetUiScale();
+
 /** Convert a fixed size to pixels. Default values (-1) are kept. */
 inline int DIP(const wxWindow* w, int size) {
 #ifdef LOGBOOK_HAS_DIP
   return wxWindow::FromDIP(size, w);
 #else
   wxUnusedVar(w);
-  return size;
+  return size > 0 ? wxRound(size * GetUiScale()) : size;
 #endif
 }
 
@@ -39,8 +46,7 @@ inline wxSize DIP(const wxWindow* w, const wxSize& size) {
 #ifdef LOGBOOK_HAS_DIP
   return wxWindow::FromDIP(size, w);
 #else
-  wxUnusedVar(w);
-  return size;
+  return wxSize(DIP(w, size.x), DIP(w, size.y));
 #endif
 }
 
@@ -51,7 +57,7 @@ inline int PixelsToDIP(const wxWindow* w, int pixels) {
   return pixels > 0 && size < 1 ? 1 : size;
 #else
   wxUnusedVar(w);
-  return pixels;
+  return pixels > 0 ? wxMax(1, wxRound(pixels / GetUiScale())) : pixels;
 #endif
 }
 
@@ -72,5 +78,14 @@ enum LogbookIcon {
 
 /** Return an icon used in the windows. */
 LogbookBitmap GetLogbookIcon(LogbookIcon icon);
+
+/** Draw such an icon, used if there is no SVG support. */
+wxImage DrawLogbookIcon(LogbookIcon icon, int size);
+
+/** Return the icon of the help button. */
+LogbookBitmap GetHelpIcon();
+
+/** Use a bold font of the same size. */
+void SetBoldFont(wxWindow* window);
 
 #endif  // LOGBOOK_DPIUTILS_H
