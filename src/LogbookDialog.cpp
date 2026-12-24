@@ -2514,6 +2514,11 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
         m_gridMaintanence, m_gridMaintanenceRepairs, m_gridMaintenanceBuyParts})
     EnableLongPress(grid);
   EnableLongPressColLabels(m_gridCrewWake);
+  for (wxGrid* grid :
+       {m_gridGlobal, m_gridWeather, m_gridMotorSails, m_gridOverview,
+        m_gridCrew, m_gridCrewWake, m_gridEquipment, m_gridMaintanence,
+        m_gridMaintanenceRepairs, m_gridMaintenanceBuyParts})
+    EnableTouchColResize(grid);
 
   selLogbook->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
@@ -8579,6 +8584,7 @@ SelectLogbook::SelectLogbook(wxWindow* parent, wxString path, wxWindowID id,
   m_grid13->SetColSize(3, DIP(this, 380));
   m_grid13->EnableDragColMove(false);
   m_grid13->EnableDragColSize(true);
+  EnableTouchColResize(m_grid13);
   m_grid13->SetColLabelSize(DIP(this, 40));
   m_grid13->SetColLabelValue(0, _("Logbook"));
   m_grid13->SetColLabelValue(1, _("First/Last Entry"));
@@ -10127,6 +10133,8 @@ TimerInterval::TimerInterval(wxWindow* parent, Options* opt, wxWindowID id,
   m_sdbSizer9Cancel->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
                              wxCommandEventHandler(TimerInterval::OnCancel),
                              NULL, this);
+  EnableTouchColResize(m_gridFull);
+  EnableTouchColResize(m_gridIndividual);
   EnableLongPress(m_gridFull);
   EnableLongPress(m_gridIndividual);
   m_gridFull->Connect(

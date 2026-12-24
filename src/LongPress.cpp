@@ -146,3 +146,95 @@ void EnableLongPress(wxTreeCtrl* tree) {
     tree->GetEventHandler()->ProcessEvent(ev);
   });
 }
+
+namespace {
+struct ColResize {
+  int col = wxNOT_FOUND;
+  int startX = 0;
+  int startWidth = 0;
+  wxLongLong last = 0;
+};
+}  // namespace
+
+// Return the column whose right border is near x, or wxNOT_FOUND. The middle of
+// each label is never part of the border, so that it can still be touched.
+static int findColBorder(wxGrid* grid, int x) {
+  const int reach = grid->GetCharHeight();
+  int found = wxNOT_FOUND, distance = 0, right = 0, previous = wxNOT_FOUND;
+  for (int pos = 0; pos <= grid->GetNumberCols(); pos++) {
+    int width = 3 * reach;  // the empty space behind the last column
+    int col = wxNOT_FOUND;
+    if (pos < grid->GetNumberCols()) {
+      col = grid->GetColAt(pos);
+      width = grid->GetColSize(col);
+      if (width <= 0) continue;  // hidden
+    }
+    if (previous != wxNOT_FOUND) {
+      const int d = x - right;
+      const int limit =
+          wxMin(reach, (d < 0 ? grid->GetColSize(previous) : width) / 3);
+      if (abs(d) <= limit && (found == wxNOT_FOUND || abs(d) < distance)) {
+        found = previous;
+        distance = abs(d);
+      }
+    }
+    right += width;
+    previous = col;
+  }
+  return found;
+}
+
+void EnableTouchColResize(wxGrid* grid) {
+  wxWindow* win = grid->GetGridColLabelWindow();
+  auto resize = std::make_shared<ColResize>();
+
+  const auto update = [=](int x, bool finished) {
+    // Drawing a large table takes time, don't do it for each move.
+    const wxLongLong now = wxGetUTCTimeMillis();
+    if (!finished && now - resize->last < 60) return;
+    resize->last = now;
+    // A width of 0 hides the column.
+    const int width = wxMax(resize->startWidth + x - resize->startX,
+                            grid->GetCharHeight());
+    if (width != grid->GetColSize(resize->col))
+      grid->SetColSize(resize->col, width);
+  };
+
+  win->Bind(wxEVT_LEFT_DOWN, [=](wxMouseEvent& ev) {
+    resize->col = wxNOT_FOUND;
+    if (isTouch() && grid->CanDragColSize(0)) {
+      int x, y;
+      grid->CalcUnscrolledPosition(ev.GetX(), 0, &x, &y);
+      resize->col = findColBorder(grid, x);
+    }
+    if (resize->col == wxNOT_FOUND) {
+      ev.Skip();
+      return;
+    }
+    if (grid->IsCellEditControlEnabled()) grid->DisableCellEditControl();
+    resize->startX = win->ClientToScreen(ev.GetPosition()).x;
+    resize->startWidth = grid->GetColSize(resize->col);
+    if (!win->HasCapture()) win->CaptureMouse();
+  });
+  win->Bind(wxEVT_MOTION, [=](wxMouseEvent& ev) {
+    if (resize->col == wxNOT_FOUND)
+      ev.Skip();
+    else if (ev.LeftIsDown())
+      update(win->ClientToScreen(ev.GetPosition()).x, false);
+  });
+  win->Bind(wxEVT_LEFT_UP, [=](wxMouseEvent& ev) {
+    if (resize->col == wxNOT_FOUND) {
+      ev.Skip();
+      return;
+    }
+    const int x = win->ClientToScreen(ev.GetPosition()).x;
+    // Only touching the border doesn't change anything.
+    if (x != resize->startX) update(x, true);
+    resize->col = wxNOT_FOUND;
+    if (win->HasCapture()) win->ReleaseMouse();
+  });
+  win->Bind(wxEVT_MOUSE_CAPTURE_LOST, [=](wxMouseCaptureLostEvent& ev) {
+    if (resize->col == wxNOT_FOUND) ev.Skip();
+    resize->col = wxNOT_FOUND;
+  });
+}

@@ -40,6 +40,7 @@
 
 #include "Logbook.h"
 #include "LogbookDialog.h"
+#include "LongPress.h"
 #include "Options.h"
 #include "TouchFrame.h"
 #include "TouchScroll.h"
@@ -1504,6 +1505,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_gridSailNames->SetColSize(1, DIP(this, 175));
   m_gridSailNames->EnableDragColMove(false);
   m_gridSailNames->EnableDragColSize(true);
+  EnableTouchColResize(m_gridSailNames);
   m_gridSailNames->SetColLabelSize(DIP(this, 30));
   m_gridSailNames->SetColLabelValue(0, _("Abbreviations"));
   m_gridSailNames->SetColLabelValue(1, _("Name"));

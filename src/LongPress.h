@@ -27,4 +27,11 @@ void EnableLongPressColLabels(wxGrid* grid);
 /** The same for the items of a tree. */
 void EnableLongPress(wxTreeCtrl* tree);
 
+/**
+ * Resize the columns by dragging the border between two column labels using a
+ * finger. wxGrid requires a mouse, which is moved over the border first.
+ * Call this after EnableLongPressColLabels().
+ */
+void EnableTouchColResize(wxGrid* grid);
+
 #endif  // LOGBOOK_LONGPRESS_H
