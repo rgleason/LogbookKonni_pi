@@ -62,6 +62,7 @@
 #include <wx/treectrl.h>
 
 #include "DpiUtils.h"
+#include "LongPress.h"
 #include "Options.h"
 #include "icons.h"
 #include "logbook_pi.h"
@@ -2494,6 +2495,17 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(LogbookDialog::newLogbookOnButtonClick), NULL,
       this);
+  // Right click menus on touch screens.
+  for (wxGrid* grid : {m_gridGlobal, m_gridWeather, m_gridMotorSails}) {
+    EnableLongPress(grid);
+    EnableLongPressRowLabels(grid);
+  }
+  for (wxGrid* grid :
+       {m_gridOverview, m_gridCrew, m_gridCrewWake, m_gridEquipment,
+        m_gridMaintanence, m_gridMaintanenceRepairs, m_gridMaintenanceBuyParts})
+    EnableLongPress(grid);
+  EnableLongPressColLabels(m_gridCrewWake);
+
   selLogbook->Connect(
       wxEVT_COMMAND_BUTTON_CLICKED,
       wxCommandEventHandler(LogbookDialog::selLogbookOnButtonClick), NULL,
@@ -9166,6 +9178,7 @@ ColdFinger::ColdFinger(LogbookDialog* parent, wxWindowID id,
   m_treeCtrl3->Connect(wxEVT_COMMAND_TREE_END_DRAG,
                        wxTreeEventHandler(ColdFinger::OnTreeEndDragCold), NULL,
                        this);
+  EnableLongPress(m_treeCtrl3);
   m_treeCtrl3->Connect(wxEVT_COMMAND_TREE_ITEM_RIGHT_CLICK,
                        wxTreeEventHandler(ColdFinger::OnTreeItemRightClickCold),
                        NULL, this);
@@ -10097,6 +10110,8 @@ TimerInterval::TimerInterval(wxWindow* parent, Options* opt, wxWindowID id,
   m_sdbSizer9Cancel->Connect(wxEVT_COMMAND_BUTTON_CLICKED,
                              wxCommandEventHandler(TimerInterval::OnCancel),
                              NULL, this);
+  EnableLongPress(m_gridFull);
+  EnableLongPress(m_gridIndividual);
   m_gridFull->Connect(
       wxEVT_GRID_CELL_RIGHT_CLICK,
       wxGridEventHandler(TimerInterval::OnGridCellRightClickFull), NULL, this);
