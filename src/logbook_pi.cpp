@@ -68,7 +68,7 @@ extern "C" DECL_EXP void destroy_pi(opencpn_plugin* p) { delete p; }
 //          PlugIn initialization and de-init
 //
 //---------------------------------------------------------------------------------------------------------
-logbookkonni_pi::logbookkonni_pi(void* ppimgr) : opencpn_plugin_117(ppimgr) {
+logbookkonni_pi::logbookkonni_pi(void* ppimgr) : opencpn_plugin_118(ppimgr) {
   // Create the PlugIn icons
   initialize_images();
   opt = nullptr;
