@@ -241,6 +241,7 @@ public:
     int       date2;
     int       date3;
 
+    bool		fitColumns = false;  // to the labels, only done once
     ArrayOfGridColWidth		NavColWidth;
     ArrayOfGridColWidth		WeatherColWidth;
     ArrayOfGridColWidth		MotorColWidth;

@@ -13,7 +13,9 @@
 
 #include <wx/artprov.h>
 #include <wx/display.h>
+#include <wx/dcclient.h>
 #include <wx/gdicmn.h>
+#include <wx/grid.h>
 #include <wx/image.h>
 
 #include "ocpn_plugin.h"
@@ -218,6 +220,22 @@ LogbookBitmap GetHelpIcon() {
   return wxBitmap(
       bitmap.ConvertToImage().Scale(size, size, wxIMAGE_QUALITY_HIGH));
 #endif
+}
+
+void FitColsToLabels(wxGrid* grid) {
+  wxClientDC dc(grid);
+  dc.SetFont(grid->GetLabelFont());
+  const int margin = 2 * dc.GetCharWidth();
+  for (int col = 0; col < grid->GetNumberCols(); col++) {
+    if (grid->GetColSize(col) <= 0) continue;  // hidden
+    int width, height;
+    dc.GetMultiLineTextExtent(grid->GetColLabelValue(col), &width, &height);
+#ifdef __ANDROID__
+    width = width * 115 / 100;  // the text is drawn larger than measured
+#endif
+    if (grid->GetColSize(col) < width + margin)
+      grid->SetColSize(col, width + margin);
+  }
 }
 
 void SetBoldFont(wxWindow* window) {

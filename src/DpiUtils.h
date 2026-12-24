@@ -64,6 +64,8 @@ inline int PixelsToDIP(const wxWindow* w, int pixels) {
 /** Initial size of a dialog in pixels, not larger than parent's display. */
 wxSize DialogSize(const wxWindow* parent, const wxSize& size);
 
+class wxGrid;
+
 enum LogbookIcon {
   ICON_BACK,
   ICON_FORWARD,
@@ -84,6 +86,9 @@ wxImage DrawLogbookIcon(LogbookIcon icon, int size);
 
 /** Return the icon of the help button. */
 LogbookBitmap GetHelpIcon();
+
+/** Widen all visible columns which are too narrow for their label. */
+void FitColsToLabels(wxGrid* grid);
 
 /** Use a bold font of the same size. */
 void SetBoldFont(wxWindow* window);

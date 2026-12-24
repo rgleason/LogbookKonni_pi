@@ -6305,6 +6305,16 @@ void LogbookDialog::setIniValues() {
     opt->OverviewColWidth.Add(PixelsToDIP(this, m_gridOverview->GetColSize(n)));
 }
 
+// Widen the columns to show their labels, and keep this for the next start.
+void LogbookDialog::fitColumns() {
+  for (wxGrid* grid :
+       {m_gridGlobal, m_gridWeather, m_gridMotorSails, m_gridOverview,
+        m_gridCrew, m_gridEquipment, m_gridMaintanence,
+        m_gridMaintanenceRepairs, m_gridMaintenanceBuyParts})
+    FitColsToLabels(grid);
+  setIniValues();
+}
+
 void LogbookDialog::getIniValues() {
   Options* opt = logbookPlugIn->opt;
   unsigned int colCount[3];
@@ -10135,6 +10145,8 @@ TimerInterval::TimerInterval(wxWindow* parent, Options* opt, wxWindowID id,
                              NULL, this);
   EnableTouchColResize(m_gridFull);
   EnableTouchColResize(m_gridIndividual);
+  FitColsToLabels(m_gridFull);
+  FitColsToLabels(m_gridIndividual);
   EnableLongPress(m_gridFull);
   EnableLongPress(m_gridIndividual);
   m_gridFull->Connect(

@@ -1509,6 +1509,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   m_gridSailNames->SetColLabelSize(DIP(this, 30));
   m_gridSailNames->SetColLabelValue(0, _("Abbreviations"));
   m_gridSailNames->SetColLabelValue(1, _("Name"));
+  FitColsToLabels(m_gridSailNames);
   m_gridSailNames->SetColLabelAlignment(wxALIGN_CENTRE, wxALIGN_CENTRE);
 
   // Rows

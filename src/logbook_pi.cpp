@@ -467,6 +467,8 @@ void logbookkonni_pi::startLogbook() {
         wxDEFAULT_DIALOG_STYLE | wxMAXIMIZE_BOX | wxMINIMIZE_BOX |
             wxRESIZE_BORDER);
     m_plogbook_window->init();
+    if (opt->fitColumns) m_plogbook_window->fitColumns();
+    opt->fitColumns = false;
     applyColours();
     m_plogbook_window->SetPosition(
         wxPoint(-1, this->m_parent_window->GetParent()->GetPosition().y + 80));
@@ -690,6 +692,8 @@ void logbookkonni_pi::OnToolbarToolCallback(int id) {
         wxDEFAULT_DIALOG_STYLE | wxMAXIMIZE_BOX | wxMINIMIZE_BOX |
             wxRESIZE_BORDER);
     m_plogbook_window->init();
+    if (opt->fitColumns) m_plogbook_window->fitColumns();
+    opt->fitColumns = false;
     applyColours();
     m_plogbook_window->CenterOnParent();
     m_plogbook_window->Show();
@@ -732,6 +736,7 @@ void logbookkonni_pi::SaveConfig() {
 #ifdef __ANDROID__
     pConf->Write("ScaledSizes", true);
 #endif
+    if (!opt->fitColumns) pConf->Write("ColumnsFitted", true);
     pConf->Write("Traditional", opt->traditional);
     pConf->Write("ToolTips", opt->showToolTips);
 
@@ -1274,6 +1279,12 @@ void logbookkonni_pi::LoadConfig() {
     else
       opt->BuyPartsColWidth = readColsOld(pConf, opt->BuyPartsColWidth,
                                           _T ( "BuyPartsGridColWidth" ));
+
+    // Keep the saved widths, but on Android they were too small until now.
+    opt->fitColumns = opt->NavColWidth.GetCount() == 0;
+#ifdef __ANDROID__
+    if (!pConf->HasEntry("ColumnsFitted")) opt->fitColumns = true;
+#endif
 
 #ifdef __ANDROID__
     // Older versions saved physical pixels.

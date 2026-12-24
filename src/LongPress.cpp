@@ -14,6 +14,12 @@
 
 #include <wx/time.h>
 
+#ifdef __ANDROID__
+// wxQt: the handle of a window is its QWidget.
+#include <QtWidgets/QScroller>
+#include <QtWidgets/QWidget>
+#endif
+
 #include "ocpn_plugin.h"
 
 static const int LONG_PRESS_MS = 600;
@@ -152,6 +158,7 @@ struct ColResize {
   int col = wxNOT_FOUND;
   int startX = 0;
   int startWidth = 0;
+  int x = 0;
   wxLongLong last = 0;
 };
 }  // namespace
@@ -184,23 +191,35 @@ static int findColBorder(wxGrid* grid, int x) {
   return found;
 }
 
+// Qt scrolls the table if a finger is moved. It then sends a release of the
+// button far outside of the screen and no more events to the window.
+static void stopScrolling(wxWindow* win) {
+#ifdef __ANDROID__
+  for (QWidget* w = static_cast<QWidget*>(win->GetHandle()); w;
+       w = w->parentWidget())
+    QScroller::scroller(w)->stop();
+#else
+  wxUnusedVar(win);
+#endif
+}
+
 void EnableTouchColResize(wxGrid* grid) {
   wxWindow* win = grid->GetGridColLabelWindow();
   auto resize = std::make_shared<ColResize>();
 
-  const auto update = [=](int x, bool finished) {
+  const auto update = [=](bool finished) {
     // Drawing a large table takes time, don't do it for each move.
     const wxLongLong now = wxGetUTCTimeMillis();
     if (!finished && now - resize->last < 60) return;
     resize->last = now;
     // A width of 0 hides the column.
-    const int width = wxMax(resize->startWidth + x - resize->startX,
+    const int width = wxMax(resize->startWidth + resize->x - resize->startX,
                             grid->GetCharHeight());
     if (width != grid->GetColSize(resize->col))
       grid->SetColSize(resize->col, width);
   };
 
-  win->Bind(wxEVT_LEFT_DOWN, [=](wxMouseEvent& ev) {
+  const auto start = [=](wxMouseEvent& ev) {
     resize->col = wxNOT_FOUND;
     if (isTouch() && grid->CanDragColSize(0)) {
       int x, y;
@@ -212,24 +231,31 @@ void EnableTouchColResize(wxGrid* grid) {
       return;
     }
     if (grid->IsCellEditControlEnabled()) grid->DisableCellEditControl();
-    resize->startX = win->ClientToScreen(ev.GetPosition()).x;
+    stopScrolling(win);
+    resize->x = resize->startX = win->ClientToScreen(ev.GetPosition()).x;
     resize->startWidth = grid->GetColSize(resize->col);
     if (!win->HasCapture()) win->CaptureMouse();
-  });
+  };
+  win->Bind(wxEVT_LEFT_DOWN, start);
+  // Touching twice in a short time is a double click.
+  win->Bind(wxEVT_LEFT_DCLICK, start);
   win->Bind(wxEVT_MOTION, [=](wxMouseEvent& ev) {
-    if (resize->col == wxNOT_FOUND)
+    if (resize->col == wxNOT_FOUND) {
       ev.Skip();
-    else if (ev.LeftIsDown())
-      update(win->ClientToScreen(ev.GetPosition()).x, false);
+    } else if (ev.LeftIsDown()) {
+      stopScrolling(win);
+      resize->x = win->ClientToScreen(ev.GetPosition()).x;
+      update(false);
+    }
   });
   win->Bind(wxEVT_LEFT_UP, [=](wxMouseEvent& ev) {
     if (resize->col == wxNOT_FOUND) {
       ev.Skip();
       return;
     }
-    const int x = win->ClientToScreen(ev.GetPosition()).x;
+    // Don't use the position of this event, it can be outside of the screen.
     // Only touching the border doesn't change anything.
-    if (x != resize->startX) update(x, true);
+    if (resize->x != resize->startX) update(true);
     resize->col = wxNOT_FOUND;
     if (win->HasCapture()) win->ReleaseMouse();
   });

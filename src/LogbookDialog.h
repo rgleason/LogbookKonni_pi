@@ -570,6 +570,7 @@ public:
 
     void getIniValues();
     void setIniValues();
+    void fitColumns();
     void flipMonthDay();
     void deleteRows();
     void setBulletColorAllStates( myBitmapButton* button, const LogbookBitmap& bmp );
