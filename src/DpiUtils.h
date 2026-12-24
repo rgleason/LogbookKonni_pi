@@ -1,5 +1,5 @@
 /**
- * Sizes which follow the display scaling.
+ * Sizes and icons which follow the display scaling.
  *
  * All fixed sizes in the sources and all sizes in the configuration are
  * device independent pixels, i.e. pixels on a display using 100% scaling.
@@ -12,12 +12,17 @@
 #ifndef LOGBOOK_DPIUTILS_H
 #define LOGBOOK_DPIUTILS_H
 
+#include <wx/bitmap.h>
 #include <wx/version.h>
 #include <wx/window.h>
 
-// The wxWidgets 3.1.0 used for Android has no FromDIP().
+// The wxWidgets 3.1.0 used for Android has neither FromDIP() nor bundles.
 #if wxCHECK_VERSION(3, 2, 0)
+#include <wx/bmpbndl.h>
 #define LOGBOOK_HAS_DIP
+typedef wxBitmapBundle LogbookBitmap;
+#else
+typedef wxBitmap LogbookBitmap;
 #endif
 
 /** Convert a fixed size to pixels. Default values (-1) are kept. */
@@ -52,5 +57,20 @@ inline int PixelsToDIP(const wxWindow* w, int pixels) {
 
 /** Initial size of a dialog in pixels, not larger than parent's display. */
 wxSize DialogSize(const wxWindow* parent, const wxSize& size);
+
+enum LogbookIcon {
+  ICON_BACK,
+  ICON_FORWARD,
+  ICON_UP,
+  ICON_DOWN,
+  ICON_FOLDER,
+  ICON_TEXTBLOCK,
+  ICON_BULLET_RED,
+  ICON_BULLET_YELLOW,
+  ICON_BULLET_GREEN
+};
+
+/** Return an icon used in the windows. */
+LogbookBitmap GetLogbookIcon(LogbookIcon icon);
 
 #endif  // LOGBOOK_DPIUTILS_H

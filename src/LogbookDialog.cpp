@@ -71,12 +71,8 @@
 #include <wx/uiaction.h>
 #endif
 
-#include "back.xpm"
-#include "down.xpm"
-#include "forward.xpm"
 #include "LogbookDialog.h"
 #include "Logbook.h"
-#include "up.xpm"
 
 //#define PBVE_DEBUG 1
 //////////////////////////////////////////////////////////////////////////
@@ -138,7 +134,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   bSizer6->Add(m_staticline8, 0, wxEXPAND | wxALL, 5);
 
   m_bpButtonShowHideLayout =
-      new wxBitmapButton(m_panel2, wxID_ANY, forward_xpm,
+      new wxBitmapButton(m_panel2, wxID_ANY, GetLogbookIcon(ICON_FORWARD),
                          wxDefaultPosition, wxSize(-1, -1), wxBU_AUTODRAW);
   m_bpButtonShowHideLayout->SetToolTip(_("Show Layout Selection Mode"));
 
@@ -276,7 +272,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   bSizer6->Add(m_staticline411, 0, wxEXPAND | wxTOP | wxBOTTOM | wxRIGHT, 5);
 
   m_bpButtonShowHideStatusGlobal =
-      new wxBitmapButton(m_panel2, wxID_ANY, up_xpm,
+      new wxBitmapButton(m_panel2, wxID_ANY, GetLogbookIcon(ICON_UP),
                          wxDefaultPosition, wxSize(-1, -1), wxBU_AUTODRAW);
   m_bpButtonShowHideStatusGlobal->SetToolTip(_("Show/Hide Statusbar"));
 
@@ -316,11 +312,11 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_staticText1241->Wrap(-1);
   bSizer39->Add(m_staticText1241, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
   m_bpButtonTimer =
-      new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
+      new myBitmapButton(Statusbar, wxID_ANY, GetLogbookIcon(ICON_BULLET_RED),
                          wxDefaultPosition, wxSize(-1, -1), 0);
 #else
   m_bpButtonTimer = new myBitmapButton(Statusbar, wxID_ANY, _("Timer"),
-                                       *_img_Bullet_red,
+                                       GetLogbookIcon(ICON_BULLET_RED),
                                        wxDefaultPosition, wxSize(-1, -1), 0);
 #endif
 
@@ -335,11 +331,11 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_staticText12411->Wrap(-1);
   bSizer39->Add(m_staticText12411, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, 5);
   m_bpButtonWatch =
-      new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
+      new myBitmapButton(Statusbar, wxID_ANY, GetLogbookIcon(ICON_BULLET_RED),
                          wxDefaultPosition, wxSize(-1, -1), 0);
 #else
   m_bpButtonWatch = new myBitmapButton(Statusbar, wxID_ANY, _("Watch"),
-                                       *_img_Bullet_red,
+                                       GetLogbookIcon(ICON_BULLET_RED),
                                        wxDefaultPosition, wxSize(-1, -1), 0);
 #endif
 
@@ -355,11 +351,11 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_staticText124111->Wrap(-1);
   bSizer39->Add(m_staticText124111, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
   m_bpButton8Waypoint =
-      new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
+      new myBitmapButton(Statusbar, wxID_ANY, GetLogbookIcon(ICON_BULLET_RED),
                          wxDefaultPosition, wxSize(-1, -1), 0);
 #else
   m_bpButton8Waypoint = new myBitmapButton(
-      Statusbar, wxID_ANY, _("Waypoint"), *_img_Bullet_red,
+      Statusbar, wxID_ANY, _("Waypoint"), GetLogbookIcon(ICON_BULLET_RED),
       wxDefaultPosition, wxSize(-1, -1), 0);
 #endif
 
@@ -375,11 +371,11 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_staticText12411->Wrap(-1);
   bSizer39->Add(m_staticText12411, 0, wxALIGN_CENTER_VERTICAL | wxLEFT, 5);
   m_bpButtonDistance =
-      new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
+      new myBitmapButton(Statusbar, wxID_ANY, GetLogbookIcon(ICON_BULLET_RED),
                          wxDefaultPosition, wxSize(-1, -1), 0);
 #else
   m_bpButtonDistance = new myBitmapButton(Statusbar, wxID_ANY, _("Distance"),
-                                          *_img_Bullet_red,
+                                          GetLogbookIcon(ICON_BULLET_RED),
                                           wxDefaultPosition, wxSize(-1, -1), 0);
 #endif
 
@@ -403,11 +399,11 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_staticText1241->Wrap(-1);
   bSizer39->Add(m_staticText1241, 0, wxLEFT | wxALIGN_CENTER_VERTICAL, 5);
   m_bpButtonCourse =
-      new myBitmapButton(Statusbar, wxID_ANY, *_img_Bullet_red,
+      new myBitmapButton(Statusbar, wxID_ANY, GetLogbookIcon(ICON_BULLET_RED),
                          wxDefaultPosition, wxSize(-1, -1), 0);
 #else
   m_bpButtonCourse = new myBitmapButton(Statusbar, wxID_ANY, _("Course"),
-                                        *_img_Bullet_red,
+                                        GetLogbookIcon(ICON_BULLET_RED),
                                         wxDefaultPosition, wxSize(-1, -1), 0);
 #endif
   bSizer39->Add(m_bpButtonCourse, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, 5);
@@ -4083,12 +4079,12 @@ void LogbookDialog::OnButtomClickShowHideLayout(wxCommandEvent& event) {
     m_panelLayout->Show();
     m_panelEngine->Hide();
     logbookPlugIn->opt->layoutShow = true;
-    m_bpButtonShowHideLayout->SetBitmapLabel(back_xpm);
+    m_bpButtonShowHideLayout->SetBitmapLabel(GetLogbookIcon(ICON_BACK));
   } else {
     m_panelEngine->Show();
     m_panelLayout->Hide();
     logbookPlugIn->opt->layoutShow = false;
-    m_bpButtonShowHideLayout->SetBitmapLabel(forward_xpm);
+    m_bpButtonShowHideLayout->SetBitmapLabel(GetLogbookIcon(ICON_FORWARD));
   }
   m_bpButtonShowHideLayout->SetToolTip(panelOnOff[!logbookPlugIn->show]);
   m_panel2->Layout();
@@ -4100,11 +4096,11 @@ void LogbookDialog::OnButtomClickStatusbarGlobal(wxCommandEvent& event) {
   if (logbookPlugIn->opt->statusbarGlobal == true) {
     Statusbar->Hide();
     logbookPlugIn->opt->statusbarGlobal = false;
-    m_bpButtonShowHideStatusGlobal->SetBitmapLabel(down_xpm);
+    m_bpButtonShowHideStatusGlobal->SetBitmapLabel(GetLogbookIcon(ICON_DOWN));
   } else {
     Statusbar->Show();
     logbookPlugIn->opt->statusbarGlobal = true;
-    m_bpButtonShowHideStatusGlobal->SetBitmapLabel(up_xpm);
+    m_bpButtonShowHideStatusGlobal->SetBitmapLabel(GetLogbookIcon(ICON_UP));
   }
   m_panel2->Layout();
 }
@@ -4337,85 +4333,85 @@ void LogbookDialog::refreshBullets() {
   if (!logbookPlugIn->eventsEnabled) {
     if (opt->timer) {
       setBulletColorAllStates(m_bpButtonTimer,
-                              *_img_Bullet_green);
+                              GetLogbookIcon(ICON_BULLET_GREEN));
       m_bpButtonTimer->state = 2;
     }
     if (opt->guardChange) {
       setBulletColorAllStates(m_bpButtonWatch,
-                              *_img_Bullet_green);
+                              GetLogbookIcon(ICON_BULLET_GREEN));
       m_bpButtonWatch->state = 2;
     }
     if (opt->waypointArrived) {
       setBulletColorAllStates(m_bpButton8Waypoint,
-                              *_img_Bullet_green);
+                              GetLogbookIcon(ICON_BULLET_GREEN));
       m_bpButton8Waypoint->state = 2;
     }
     if (opt->everySM) {
       setBulletColorAllStates(m_bpButtonDistance,
-                              *_img_Bullet_green);
+                              GetLogbookIcon(ICON_BULLET_GREEN));
       m_bpButtonDistance->state = 2;
     }
     if (opt->courseChange) {
       setBulletColorAllStates(m_bpButtonCourse,
-                              *_img_Bullet_green);
+                              GetLogbookIcon(ICON_BULLET_GREEN));
       m_bpButtonCourse->state = 2;
     }
   } else {
     if (opt->timer) {
       setBulletColorAllStates(m_bpButtonTimer,
-                              *_img_Bullet_yellow);
+                              GetLogbookIcon(ICON_BULLET_YELLOW));
       m_bpButtonTimer->state = 1;
     }
     if (opt->guardChange) {
       setBulletColorAllStates(m_bpButtonWatch,
-                              *_img_Bullet_yellow);
+                              GetLogbookIcon(ICON_BULLET_YELLOW));
       m_bpButtonWatch->state = 1;
     }
     if (opt->waypointArrived) {
       setBulletColorAllStates(m_bpButton8Waypoint,
-                              *_img_Bullet_yellow);
+                              GetLogbookIcon(ICON_BULLET_YELLOW));
       m_bpButton8Waypoint->state = 1;
     }
     if (opt->everySM) {
       setBulletColorAllStates(m_bpButtonDistance,
-                              *_img_Bullet_yellow);
+                              GetLogbookIcon(ICON_BULLET_YELLOW));
       m_bpButtonDistance->state = 1;
     }
     if (opt->courseChange) {
       setBulletColorAllStates(m_bpButtonCourse,
-                              *_img_Bullet_yellow);
+                              GetLogbookIcon(ICON_BULLET_YELLOW));
       m_bpButtonCourse->state = 1;
     }
   }
 }
 
 void LogbookDialog::resetBullets() {
-  setBulletColorAllStates(m_bpButtonTimer, *_img_Bullet_red);
+  setBulletColorAllStates(m_bpButtonTimer, GetLogbookIcon(ICON_BULLET_RED));
   m_bpButtonTimer->state = 0;
-  setBulletColorAllStates(m_bpButtonWatch, *_img_Bullet_red);
+  setBulletColorAllStates(m_bpButtonWatch, GetLogbookIcon(ICON_BULLET_RED));
   m_bpButtonTimer->state = 0;
-  setBulletColorAllStates(m_bpButton8Waypoint, *_img_Bullet_red);
+  setBulletColorAllStates(m_bpButton8Waypoint, GetLogbookIcon(ICON_BULLET_RED));
   m_bpButtonTimer->state = 0;
-  setBulletColorAllStates(m_bpButtonDistance, *_img_Bullet_red);
+  setBulletColorAllStates(m_bpButtonDistance, GetLogbookIcon(ICON_BULLET_RED));
   m_bpButtonTimer->state = 0;
-  setBulletColorAllStates(m_bpButtonCourse, *_img_Bullet_red);
+  setBulletColorAllStates(m_bpButtonCourse, GetLogbookIcon(ICON_BULLET_RED));
   m_bpButtonTimer->state = 0;
 }
 
 int LogbookDialog::setBulletColor(myBitmapButton* button, bool* option,
                                   int on) {
   if (!logbookPlugIn->eventsEnabled && !*option) {
-    setBulletColorAllStates(button, *_img_Bullet_green);
+    setBulletColorAllStates(button, GetLogbookIcon(ICON_BULLET_GREEN));
     button->state = 2;
     *option = true;
     on = 2;
   } else if (logbookPlugIn->eventsEnabled && !*option) {
-    setBulletColorAllStates(button, *_img_Bullet_yellow);
+    setBulletColorAllStates(button, GetLogbookIcon(ICON_BULLET_YELLOW));
     button->state = 1;
     *option = true;
     on = 1;
   } else {
-    setBulletColorAllStates(button, *_img_Bullet_red);
+    setBulletColorAllStates(button, GetLogbookIcon(ICON_BULLET_RED));
     button->state = 0;
     *option = false;
     on = 0;
@@ -4427,13 +4423,10 @@ int LogbookDialog::setBulletColor(myBitmapButton* button, bool* option,
 }
 
 void LogbookDialog::setBulletColorAllStates(myBitmapButton* button,
-                                            wxBitmap bmp) {
+                                            const LogbookBitmap& bmp) {
   button->SetBitmapLabel(bmp);
-  button->SetBitmapHover(bmp);
-  button->SetBitmapSelected(bmp);
-#if wxCHECK_VERSION(2, 9, 0)
+  button->SetBitmapPressed(bmp);
   button->SetBitmapCurrent(bmp);
-#endif
   button->SetBitmapFocus(bmp);
 }
 
@@ -6401,9 +6394,9 @@ void LogbookDialog::getIniValues() {
   }
 
   if (logbookPlugIn->opt->statusbarGlobal)
-    m_bpButtonShowHideStatusGlobal->SetBitmapLabel(up_xpm);
+    m_bpButtonShowHideStatusGlobal->SetBitmapLabel(GetLogbookIcon(ICON_UP));
   else
-    m_bpButtonShowHideStatusGlobal->SetBitmapLabel(down_xpm);
+    m_bpButtonShowHideStatusGlobal->SetBitmapLabel(GetLogbookIcon(ICON_DOWN));
 }
 
 void LogbookDialog::sortGrid(wxGrid* grid, int col, bool ascending) {
@@ -8389,7 +8382,6 @@ RouteDialog::~RouteDialog() {}
 ///////////////////////////////////////////////////////////////////////////
 //  Layout Dialog
 ///////////////////////////////////////////////////////////////////////////
-#include "folder.xpm"
 LayoutDialog::LayoutDialog(wxWindow* parent, wxString location,
                            wxChoice* choice, wxWindowID id,
                            const wxString& title, const wxPoint& pos,
@@ -8461,7 +8453,7 @@ LayoutDialog::LayoutDialog(wxWindow* parent, wxString location,
   fgSizer23->Add(m_radioBtnInstall, 0, wxALL, 5);
 
   m_bpButtonLoadLayout =
-      new wxBitmapButton(this, wxID_ANY, wxBitmap(folder),
+      new wxBitmapButton(this, wxID_ANY, GetLogbookIcon(ICON_FOLDER),
                          wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW);
   fgSizer23->Add(m_bpButtonLoadLayout, 0, wxALL, 0);
 
@@ -9280,13 +9272,21 @@ void ColdFinger::OnCancelButtonClickCold(wxCommandEvent& ev) {
 
 #include <wx/imaglist.h>
 
-#include "xmblue.xpm"
 void ColdFinger::init() {
+#ifdef LOGBOOK_HAS_DIP
+  wxVector<wxBitmapBundle> images;
+  images.push_back(GetLogbookIcon(ICON_FOLDER));
+  images.push_back(GetLogbookIcon(ICON_TEXTBLOCK));
+  m_treeCtrl3->SetImages(images);
+  fo = 0;
+  it = 1;
+#else
   imageList = new wxImageList();
   imageList->Create(16, 16);
-  fo = imageList->Add(wxBitmap(folder));
-  it = imageList->Add(wxBitmap(xmblue));
+  fo = imageList->Add(GetLogbookIcon(ICON_FOLDER));
+  it = imageList->Add(GetLogbookIcon(ICON_TEXTBLOCK));
   m_treeCtrl3->SetImageList(imageList);
+#endif
 
   dataPath = dialog->Home_Locn;
   dataPath += "Textblocks.xml";

@@ -570,7 +570,7 @@ public:
     void setIniValues();
     void flipMonthDay();
     void deleteRows();
-    void setBulletColorAllStates( myBitmapButton* button, wxBitmap bmp );
+    void setBulletColorAllStates( myBitmapButton* button, const LogbookBitmap& bmp );
 
 public:
     enum maintenanceTab {SERVICE,REPAIRS,BUYPARTS};
@@ -1189,7 +1189,7 @@ public:
 class myBitmapButton : public wxBitmapButton
 {
 public:
-    myBitmapButton( wxWindow* Statusbar, wxWindowID id = wxID_ANY, const wxBitmap bm = wxBitmap(), const wxPoint& pos = wxDefaultPosition,
+    myBitmapButton( wxWindow* Statusbar, wxWindowID id = wxID_ANY, const LogbookBitmap& bm = LogbookBitmap(), const wxPoint& pos = wxDefaultPosition,
                     const wxSize& size = wxSize( 10,10 ), long style = wxBU_AUTODRAW, int state = 0 ) : wxBitmapButton( Statusbar, id, bm, pos, size, style )
     {
         this->state = state;
@@ -1202,12 +1202,12 @@ public:
 class myBitmapButton : public wxButton
 {
 public:
-    myBitmapButton( wxWindow* Statusbar, wxWindowID id = wxID_ANY, wxString text = wxEmptyString, const wxBitmap bm = wxBitmap(), const wxPoint& pos = wxDefaultPosition,
+    myBitmapButton( wxWindow* Statusbar, wxWindowID id = wxID_ANY, wxString text = wxEmptyString, const LogbookBitmap& bm = LogbookBitmap(), const wxPoint& pos = wxDefaultPosition,
                     const wxSize& size = wxSize( -1,20 ), long style = wxBU_AUTODRAW, int state = 0 ) : wxButton( Statusbar, id, text, pos, size, style )
     {
         this->state = state;
         this->SetBitmapLabel( bm );
-        this->SetBitmapHover( bm );
+        this->SetBitmapCurrent( bm );
         this->SetBitmapPosition( wxRIGHT );
     }
     ~myBitmapButton() {}

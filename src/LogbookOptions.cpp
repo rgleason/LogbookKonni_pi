@@ -41,7 +41,6 @@
 #include "Logbook.h"
 #include "LogbookDialog.h"
 #include "Options.h"
-#include "folder.xpm"
 #include "logbook_pi.h"
 
 using namespace std;
@@ -1162,7 +1161,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer321->Add(m_textCtrlODTEditor, 0, wxALL | wxEXPAND, 5);
 
   m_bpButtonODT =
-      new wxBitmapButton(m_panel17, wxID_ANY, wxBitmap(folder),
+      new wxBitmapButton(m_panel17, wxID_ANY, GetLogbookIcon(ICON_FOLDER),
                          wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW);
   fgSizer321->Add(m_bpButtonODT, 0, wxALL | wxALIGN_CENTER_VERTICAL, 0);
 
@@ -1183,7 +1182,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer321->Add(m_textCtrlDataManager, 0, wxALL | wxEXPAND, 5);
 
   m_bpButtonDatamanager =
-      new wxBitmapButton(m_panel17, wxID_ANY, wxBitmap(folder),
+      new wxBitmapButton(m_panel17, wxID_ANY, GetLogbookIcon(ICON_FOLDER),
                          wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW);
   fgSizer321->Add(m_bpButtonDatamanager, 0, wxALL | wxALIGN_CENTER_VERTICAL, 0);
 
@@ -1204,7 +1203,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
   fgSizer321->Add(m_textCtrlMailClient, 0, wxALL | wxEXPAND, 5);
 
   m_bpButtonMail =
-      new wxBitmapButton(m_panel17, wxID_ANY, wxBitmap(folder),
+      new wxBitmapButton(m_panel17, wxID_ANY, GetLogbookIcon(ICON_FOLDER),
                          wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW);
   fgSizer321->Add(m_bpButtonMail, 0, wxALL | wxALIGN_CENTER_VERTICAL, 0);
 
@@ -1221,7 +1220,7 @@ LogbookOptions::LogbookOptions(wxWindow* parent, Options* opt,
                   5);
 
   m_bpButtonHTMLEditor =
-      new wxBitmapButton(m_panel17, wxID_ANY, wxBitmap(folder),
+      new wxBitmapButton(m_panel17, wxID_ANY, GetLogbookIcon(ICON_FOLDER),
                          wxDefaultPosition, wxDefaultSize, wxBU_AUTODRAW);
   fgSizer321->Add(m_bpButtonHTMLEditor, 0, wxALL | wxALIGN_CENTER_VERTICAL, 0);
 
