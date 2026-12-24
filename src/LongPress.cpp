@@ -16,8 +16,16 @@
 
 #ifdef __ANDROID__
 // wxQt: the handle of a window is its QWidget.
-#include <QtWidgets/QScroller>
 #include <QtWidgets/QWidget>
+
+// The header of this class is missing in OCPNAndroidCommon, the library has it.
+// Only declare the functions used here, never create or delete an object.
+class QScroller {
+public:
+  static bool hasScroller(QObject* target);
+  static QScroller* scroller(QObject* target);
+  void stop();
+};
 #endif
 
 #include "ocpn_plugin.h"
@@ -197,7 +205,7 @@ static void stopScrolling(wxWindow* win) {
 #ifdef __ANDROID__
   for (QWidget* w = static_cast<QWidget*>(win->GetHandle()); w;
        w = w->parentWidget())
-    QScroller::scroller(w)->stop();
+    if (QScroller::hasScroller(w)) QScroller::scroller(w)->stop();
 #else
   wxUnusedVar(win);
 #endif
