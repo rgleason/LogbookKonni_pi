@@ -6280,29 +6280,41 @@ void LogbookDialog::getIniValues() {
     }
   }
 
-  for (int n = 0; n < m_gridCrew->GetNumberCols(); n++)
+  for (int n = 0; n < wxMin(m_gridCrew->GetNumberCols(),
+                          (int)opt->CrewColWidth.GetCount());
+       n++)
     m_gridCrew->SetColSize(n, opt->CrewColWidth[n]);
 
-  for (int n = 0; n < m_gridEquipment->GetNumberCols(); n++)
+  for (int n = 0; n < wxMin(m_gridEquipment->GetNumberCols(),
+                          (int)opt->EquipColWidth.GetCount());
+       n++)
     m_gridEquipment->SetColSize(n, opt->EquipColWidth[n]);
 
-  if (opt->OverviewColWidth[0] != -1) {
-    for (int n = 0; n < m_gridOverview->GetNumberCols(); n++)
+  if (opt->OverviewColWidth.GetCount() > 0 && opt->OverviewColWidth[0] != -1) {
+    for (int n = 0; n < wxMin(m_gridOverview->GetNumberCols(),
+                            (int)opt->OverviewColWidth.GetCount());
+         n++)
       m_gridOverview->SetColSize(n, opt->OverviewColWidth[n]);
   }
 
-  if (opt->ServiceColWidth[0] != -1) {
-    for (int n = 0; n < m_gridMaintanence->GetNumberCols(); n++)
+  if (opt->ServiceColWidth.GetCount() > 0 && opt->ServiceColWidth[0] != -1) {
+    for (int n = 0; n < wxMin(m_gridMaintanence->GetNumberCols(),
+                            (int)opt->ServiceColWidth.GetCount());
+         n++)
       m_gridMaintanence->SetColSize(n, opt->ServiceColWidth[n]);
   }
 
-  if (opt->RepairsColWidth[0] != -1) {
-    for (int n = 0; n < m_gridMaintanenceRepairs->GetNumberCols(); n++)
+  if (opt->RepairsColWidth.GetCount() > 0 && opt->RepairsColWidth[0] != -1) {
+    for (int n = 0; n < wxMin(m_gridMaintanenceRepairs->GetNumberCols(),
+                            (int)opt->RepairsColWidth.GetCount());
+         n++)
       m_gridMaintanenceRepairs->SetColSize(n, opt->RepairsColWidth[n]);
   }
 
-  if (opt->BuyPartsColWidth[0] != -1) {
-    for (int n = 0; n < m_gridMaintenanceBuyParts->GetNumberCols(); n++)
+  if (opt->BuyPartsColWidth.GetCount() > 0 && opt->BuyPartsColWidth[0] != -1) {
+    for (int n = 0; n < wxMin(m_gridMaintenanceBuyParts->GetNumberCols(),
+                            (int)opt->BuyPartsColWidth.GetCount());
+         n++)
       m_gridMaintenanceBuyParts->SetColSize(n, opt->BuyPartsColWidth[n]);
   }
 
@@ -7966,96 +7978,49 @@ bool LogbookDialog::myParseTime(wxString s, wxDateTime& dt) {
 
 wxString LogbookDialog::datePattern = "";
 wxChar LogbookDialog::dateSeparator = 0;
+// Find order of day, month and year and the separator in the locale's date
+// format. sample is 14 December 2011 formatted using the locale. Handles
+// formats with extra characters like "14. 12. 2011" or "2011. 12. 14.". Uses
+// yyyy-mm-dd if the format isn't usable, for example due to month names.
+static void detectDatePattern(const wxString& sample, wxString& pattern,
+                              wxChar& separator) {
+  wxArrayString parts;
+  wxString digits;
+  wxChar sep = 0;
+  for (size_t i = 0; i <= sample.Length(); i++) {
+    const wxChar ch = i < sample.Length() ? (wxChar)sample.at(i) : wxChar(0);
+    if (ch >= '0' && ch <= '9') {
+      digits += ch;
+      continue;
+    }
+    if (!digits.IsEmpty()) {
+      parts.Add(digits);
+      digits.Clear();
+    }
+    if (!sep && !parts.IsEmpty() && wxString("/.-").Find(ch) != wxNOT_FOUND)
+      sep = ch;
+  }
+
+  const int day = parts.Index("14");
+  const int month = parts.Index("12");
+  if (parts.GetCount() != 3 || day == wxNOT_FOUND || month == wxNOT_FOUND) {
+    separator = '-';
+    pattern = "yyyy-mm-dd";
+    return;
+  }
+  separator = sep ? sep : wxChar('-');
+  pattern.Clear();
+  for (int i = 0; i < 3; i++) {
+    if (i > 0) pattern += separator;
+    // The year might use another calendar, it is what's left.
+    pattern += i == day ? "dd" : i == month ? "mm" : "yyyy";
+  }
+}
+
 void LogbookDialog::setDatePattern() {
   wxDateTime dt;
   dt.Set(14, (wxDateTime::Month)11, 2011);
-  wxString s = dt.FormatDate();
-
-  for (unsigned int i = 0; i < s.Length(); i++)
-    if (s.at(i) < '0' || s.at(i) > '9') LogbookDialog::dateSeparator = s.at(i);
-
-  if (s.Length() > 8)  // Format for locale year can be 2 digits or 4 digits.
-  {
-    int i = 0;
-    if (s.SubString(i, 1) == "14") {
-      LogbookDialog::datePattern = "dd" + wxString(dateSeparator);
-      i += 3;
-    }
-    if (s.SubString(i, 1) == "12") {
-      LogbookDialog::datePattern = "mm" + wxString(dateSeparator);
-      i += 3;
-    }
-    if (s.SubString(i, 3) == "2011") {
-      LogbookDialog::datePattern = "yyyy" + wxString(dateSeparator);
-      i += 5;
-    }
-
-    if (s.SubString(i, i + 1) == "14") {
-      LogbookDialog::datePattern += "dd" + wxString(dateSeparator);
-      i += 3;
-    }
-    if (s.SubString(i, i + 1) == "12") {
-      LogbookDialog::datePattern += "mm" + wxString(dateSeparator);
-      i += 3;
-    }
-    if (s.SubString(i, i + 3) == "2011") {
-      LogbookDialog::datePattern += "yyyy" + wxString(dateSeparator);
-      i += 5;
-    }
-
-    if (s.SubString(i, i + 1) == "14") {
-      LogbookDialog::datePattern += "dd";
-      i += 3;
-    }
-    if (s.SubString(i, i + 1) == "12") {
-      LogbookDialog::datePattern += "mm";
-      i += 3;
-    }
-    if (s.SubString(i, i + 3) == "2011") {
-      LogbookDialog::datePattern += "yyyy";
-      i += 5;
-    }
-  } else {
-    int i = 0;
-    if (s.SubString(i, 1) == "14") {
-      LogbookDialog::datePattern = "dd" + wxString(dateSeparator);
-      i += 3;
-    }
-    if (s.SubString(i, 1) == "12") {
-      LogbookDialog::datePattern = "mm" + wxString(dateSeparator);
-      i += 3;
-    }
-    if (s.SubString(i, 1) == "11") {
-      LogbookDialog::datePattern = "yyyy" + wxString(dateSeparator);
-      i += 3;
-    }
-
-    if (s.SubString(i, i + 1) == "14") {
-      LogbookDialog::datePattern += "dd" + wxString(dateSeparator);
-      i += 3;
-    }
-    if (s.SubString(i, i + 1) == "12") {
-      LogbookDialog::datePattern += "mm" + wxString(dateSeparator);
-      i += 3;
-    }
-    if (s.SubString(i, i + 1) == "11") {
-      LogbookDialog::datePattern += "yyyy" + wxString(dateSeparator);
-      i += 3;
-    }
-
-    if (s.SubString(i, i + 1) == "14") {
-      LogbookDialog::datePattern += "dd";
-      i += 3;
-    }
-    if (s.SubString(i, i + 1) == "12") {
-      LogbookDialog::datePattern += "mm";
-      i += 3;
-    }
-    if (s.SubString(i, i + 1) == "11") {
-      LogbookDialog::datePattern += "yyyy";
-      i += 3;
-    }
-  }
+  detectDatePattern(dt.FormatDate(), datePattern, dateSeparator);
 }
 
 ////////////////////////////////////////////////////////////

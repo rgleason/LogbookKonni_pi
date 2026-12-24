@@ -1395,8 +1395,7 @@ ArrayOfGridColWidth logbookkonni_pi::readColsOld(wxFileConfig* pConf,
   return ar;
 }
 
-static std::string get_layoutdir(const std::string base,
-                                 const std::string subdir) {
+static wxString get_layoutdir(const wxString& base, const wxString& subdir) {
   wxString path = base;
   const wxString sep = wxFileName::GetPathSeparator();
   path.append(sep);
@@ -1406,7 +1405,7 @@ static std::string get_layoutdir(const std::string base,
   if (!wxDir::Exists(path)) {
     wxFileName::Mkdir(path, wxS_DIR_DEFAULT, wxPATH_MKDIR_FULL);
   }
-  return path.ToStdString();
+  return path;
 }
 
 void logbookkonni_pi::loadLayouts(wxWindow* parent) {
@@ -1428,7 +1427,7 @@ void logbookkonni_pi::loadLayouts(wxWindow* parent) {
     wxFFileInputStream in(openFileDialog->GetPath());
     wxZipInputStream zip(in);
     wxString ok = wxString(_("Layouts installed at\n"));
-    std::string configdir(StandardPath().ToStdString());
+    const wxString configdir(StandardPath());
 
     while (entry.reset(zip.GetNextEntry()), entry.get() != NULL) {
       if (entry->GetName().Contains("HTMLLayouts"))
@@ -1475,7 +1474,7 @@ void logbookkonni_pi::loadLayouts(wxWindow* parent) {
       path.append(fn);
 
       wxFileOutputStream out(path);
-      if (zip.OpenEntry(*entry) != true) {
+      if (!out.IsOk() || zip.OpenEntry(*entry) != true) {
         out.Close();
         ret = false;
         break;
@@ -1516,7 +1515,7 @@ void logbookkonni_pi::loadLayouts(wxWindow* parent) {
           m_plogbook_window->m_choiceSelectLayoutBuyParts,
           opt->layoutPrefix[LogbookDialog::GBUYPARTS]);
     }
-    ok = ret ? ok : "";
+    if (!ret) ok = _("Could not install all layouts.");
     wxMessageBox(ok);
     if (ret) {
       opt->navGridLayoutChoice = 0;
