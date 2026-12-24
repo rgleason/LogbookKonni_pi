@@ -5574,11 +5574,7 @@ void LogbookDialog::m_menuItem1OnMenuSelection(wxCommandEvent& ev) {
   logbook->modified = true;
 
   if (ev.GetId() == DELETE_ROW) {
-    logbook->deleteRow(selGridRow);
-    logbook->modified = true;
-    selGridRow--;
-    //		if(selGridRow < 0) selGridRow = 0;
-    //		logbook->recalculateLogbook(selGridRow);
+    logbook->deleteRow(selGridRow);  // Also updates selGridRow
   } else if (ev.GetId() == COLDFINGER) {
     coldfinger->ShowModal();
     if (!coldfinger->IsModal() && coldfinger->retItem != NULL) {

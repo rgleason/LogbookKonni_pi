@@ -216,6 +216,16 @@ void Logbook::SetPosition(PlugIn_Position_Fix& pfix) {
 }
 void Logbook::clearNMEAData() { noSentence = true; }
 
+// Temperature and pressure XDR values are also sent by e. g., engine and water
+// sensors, only the name tells them apart from air temperature and barometer.
+static bool isWeatherTransducer(const wxString& transducerName) {
+  static const char* const others[] = {"ENG", "OIL", "COOL", "EXH", "WATER"};
+  const wxString name = transducerName.Upper();
+  for (const char* other : others)
+    if (name.Contains(other)) return false;
+  return true;
+}
+
 void Logbook::SetSentence(wxString& sentence) {
   wxDateTime dt;
   wxString onOff[2];
@@ -350,17 +360,19 @@ void Logbook::SetSentence(wxString& sentence) {
           if (m_NMEA0183.Rmc.TrackMadeGoodDegreesTrue != 999.0)
             dCOG = m_NMEA0183.Rmc.TrackMadeGoodDegreesTrue;
 
-          long day, month, year;
-          m_NMEA0183.Rmc.Date.SubString(0, 1).ToLong(&day);
-          m_NMEA0183.Rmc.Date.SubString(2, 3).ToLong(&month);
-          m_NMEA0183.Rmc.Date.SubString(4, 5).ToLong(&year);
-          dt.Set(((int)day), (wxDateTime::Month)(month - 1),
-                 ((int)year + 2000));
-          // dt.ParseTime((const
-          // char)dt.ParseFormat(m_NMEA0183.Rmc.UTCTime,"%H%M%S"));
-          dt.ParseFormat(m_NMEA0183.Rmc.UTCTime, "%H%M%S");
-
-          setDateTimeString(dt);
+          // The date field may be empty or incomplete, don't use it unless
+          // it is a complete, valid date.
+          const wxString date = m_NMEA0183.Rmc.Date;
+          long day = 0, month = 0, year = 0;
+          if (date.Length() >= 6 && date.Mid(0, 2).ToLong(&day) &&
+              date.Mid(2, 2).ToLong(&month) && date.Mid(4, 2).ToLong(&year) &&
+              month >= 1 && month <= 12 && day >= 1 &&
+              day <= wxDateTime::GetNumberOfDays(
+                         (wxDateTime::Month)(month - 1), year + 2000)) {
+            dt.Set((int)day, (wxDateTime::Month)(month - 1), (int)year + 2000);
+            dt.ParseFormat(m_NMEA0183.Rmc.UTCTime, "%H%M%S");
+            setDateTimeString(dt);
+          }
 
           if (!dialog->logbookPlugIn->eventsEnabled && opt->courseChange)
             checkCourseChanged();
@@ -510,7 +522,7 @@ void Logbook::SetSentence(wxString& sentence) {
 
         sWindA = wxString::Format("%3.0f%s", dWind, opt->Deg.c_str());
 
-        double factor, twindspeed;
+        double factor = 1, twindspeed;
 
         switch (opt->showWindSpeedchoice) {
           case 0:
@@ -523,7 +535,7 @@ void Logbook::SetSentence(wxString& sentence) {
             factor = 1.852;
             break;
         }
-        twindspeed = m_NMEA0183.Vwt.WindSpeedKnots * factor;
+        twindspeed = m_NMEA0183.Vwr.WindSpeedKnots * factor;
 
         sWindSpeedA = wxString::Format("%3.1f %s", twindspeed,
                                        opt->showWindSpeed.c_str());
@@ -618,15 +630,19 @@ void Logbook::SetSentence(wxString& sentence) {
           dtWimda = wxDateTime::Now();
 
           xdrdata = m_NMEA0183.Xdr.TransducerInfo[i].MeasurementData;
+          const bool weather =
+              isWeatherTransducer(m_NMEA0183.Xdr.TransducerInfo[i].TransducerName);
           // XDR Airtemp
-          if (m_NMEA0183.Xdr.TransducerInfo[i].TransducerType == "C") {
+          if (weather &&
+              m_NMEA0183.Xdr.TransducerInfo[i].TransducerType == "C") {
             if (opt->temperature == "F") xdrdata = ((xdrdata * 9) / 5) + 32;
             sTemperatureAir =
                 wxString::Format("%2.2f%s %s", xdrdata, opt->Deg.c_str(),
                                  opt->temperature.c_str());
           }
           // XDR Pressure
-          if (m_NMEA0183.Xdr.TransducerInfo[i].TransducerType == "P") {
+          if (weather &&
+              m_NMEA0183.Xdr.TransducerInfo[i].TransducerType == "P") {
             if (m_NMEA0183.Xdr.TransducerInfo[i].UnitOfMeasurement == "B") {
               xdrdata *= 1000;
             }
@@ -3096,6 +3112,7 @@ void Logbook::deleteRows() {
         dialog->logGrids[tab]->GetSelectionBlockTopLeft();
     wxGridCellCoordsArray arb =
         dialog->logGrids[tab]->GetSelectionBlockBottomRight();
+    if (art.IsEmpty() || arb.IsEmpty()) return;  // nothing selected
     int start = art[0].GetRow();
     int end = arb[0].GetRow();
     for (int grid = 0; grid < LOGGRIDS; grid++) {
@@ -3103,7 +3120,8 @@ void Logbook::deleteRows() {
       dialog->logGrids[grid]->ForceRefresh();
     }
 
-    if (start == dialog->m_gridGlobal->GetNumberRows() - 1) start--;
+    // The last rows might have been deleted
+    start = wxMin(start, dialog->logGrids[tab]->GetNumberRows() - 1);
 
     if (dialog->logGrids[tab]->GetNumberRows() != 0) {
       dialog->selGridRow = start;
@@ -3135,13 +3153,15 @@ void Logbook::deleteRows() {
     for (unsigned int i = 0; i < rowsCount; i++)
       dialog->logGrids[grid]->DeleteRows(rows[i]);
   }
-  dialog->selGridRow = rows[rowsCount - 1] - 1;
+  // Select row above the deleted one(s), or first row if there is none.
+  const int newRow = wxMax(0, rows[rowsCount - 1] - 1);
+  dialog->selGridRow = newRow;
   if (dialog->logGrids[tab]->GetNumberRows() > 0)
-    dialog->logGrids[tab]->SetGridCursor(rows[rowsCount - 1] - 1, 0);
+    dialog->logGrids[tab]->SetGridCursor(newRow, 0);
 
   modified = true;
   if (dialog->logGrids[0]->GetNumberRows() > 0)
-    recalculateLogbook(rows[rows.GetCount() - 1] - 1);
+    recalculateLogbook(newRow);
 }
 
 wxString Logbook::decimalToHours(double res, bool b) {

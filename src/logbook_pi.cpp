@@ -72,7 +72,9 @@ logbookkonni_pi::logbookkonni_pi(void* ppimgr) : opencpn_plugin_117(ppimgr) {
   // Create the PlugIn icons
   initialize_images();
   opt = nullptr;
+  timer = nullptr;
   m_timer = nullptr;
+  m_plogbook_window = nullptr;
   state = 0;
 }
 
@@ -215,7 +217,7 @@ void logbookkonni_pi::SetPluginMessage(wxString& message_id,
     wxJSONValue key;
     int tcol = 0;
     int lastRow = m_plogbook_window->logGrids[0]->GetNumberRows() - 1;
-    for (unsigned int g = 0; g < LOGGRIDS; g++)
+    for (unsigned int g = 0; lastRow >= 0 && g < LOGGRIDS; g++)
       for (int col = 0; col < m_plogbook_window->logGrids[g]->GetNumberCols();
            col++)
         key[tcol++] =
@@ -223,8 +225,7 @@ void logbookkonni_pi::SetPluginMessage(wxString& message_id,
     wxJSONWriter w;
     wxString out;
     w.Write(key, out);
-    wxString id = "LOGBOOK_LOG_LASTLINE_RESPONSE";
-    SetPluginMessage(id, out);
+    SendPluginMessage("LOGBOOK_LOG_LASTLINE_RESPONSE", out);
     return;
   } else if (message_id == "LOGBOOK_IS_READY_FOR_REQUEST") {
     SendPluginMessage("LOGBOOK_READY_FOR_REQUESTS", "TRUE");
@@ -245,7 +246,8 @@ void logbookkonni_pi::SetPluginMessage(wxString& message_id,
     m_plogbook_window->m_notebook6->SetSelection(2);  // BuyParts
 
     for (int i = 0; i < data.Size(); i++) {
-      priority = data[i].Item("Priority").AsInt();
+      // Received from other plugins, make sure it is a valid prText index
+      priority = wxMin(5, wxMax(0, data[i].Item("Priority").AsInt()));
       category = data[i].Item("Category").AsString();
       title = _("from ");
       plugin = data[i].Item("PluginName").AsString();
