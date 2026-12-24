@@ -100,6 +100,13 @@ macro(late_init)
   if (PLUGIN_USE_SVG)
     target_compile_definitions(${PACKAGE_NAME} PUBLIC PLUGIN_USE_SVG)
   endif ()
+  if (QT_ANDROID)
+    # Android 15 and later can use 16 KB memory pages. A library which is
+    # aligned for 4 KB pages only does not load on such devices.
+    target_link_options(${PACKAGE_NAME} PRIVATE
+      "-Wl,-z,max-page-size=16384" "-Wl,-z,common-page-size=16384"
+    )
+  endif ()
 endmacro ()
 
 macro(add_plugin_libraries)

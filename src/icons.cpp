@@ -22,6 +22,10 @@
 #include <wx/wx.h>
 #endif
 
+#include <string.h>
+
+#include <wx/image.h>
+#include <wx/log.h>
 #include <wx/mstream.h>
 #include <wx/wxprec.h>
 
@@ -42,6 +46,27 @@ wxString _svg_logbookkonni;
 wxString _svg_logbookkonni_rollover;
 wxString _svg_logbookkonni_toggled;
 #endif
+
+// Create a bitmap from embedded image data. Never returns an invalid bitmap:
+// OpenCPN on Android uses the icons of a plugin without checking them.
+static wxBitmap *MakeBitmap(const unsigned char *data, size_t size) {
+  if (!wxImage::FindHandler(wxBITMAP_TYPE_PNG))
+    wxImage::AddHandler(new wxPNGHandler);
+
+  wxMemoryInputStream sm(data, size);
+  wxImage image(sm);
+  if (image.IsOk()) {
+    wxBitmap *bitmap = new wxBitmap(image);
+    if (bitmap->IsOk()) return bitmap;
+    delete bitmap;
+  }
+
+  wxLogMessage("Logbook: cannot load an embedded icon, using an empty one");
+  wxImage empty(32, 32);
+  empty.InitAlpha();
+  memset(empty.GetAlpha(), 0, 32 * 32);
+  return new wxBitmap(empty);
+}
 
 void initialize_images(void) {
   /* logbook_pi.png - 3327 bytes */
@@ -414,14 +439,8 @@ void initialize_images(void) {
       0xf8, 0x3c, 0x2e, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae,
       0x42, 0x60, 0x82};
 
-  {
-    wxMemoryInputStream sm(logbook_pi_png, sizeof(logbook_pi_png));
-    _img_logbook_pi = new wxBitmap(wxImage(sm));
-  }
-  {
-    wxMemoryInputStream sm(logbook_png, sizeof(logbook_png));
-    _img_logbook = new wxBitmap(wxImage(sm));
-  }
+  _img_logbook_pi = MakeBitmap(logbook_pi_png, sizeof(logbook_pi_png));
+  _img_logbook = MakeBitmap(logbook_png, sizeof(logbook_png));
 
   static unsigned char Bullet_green[] = {
       0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d,
@@ -457,10 +476,7 @@ void initialize_images(void) {
       0x44, 0xae, 0x42, 0x60, 0x82,
   };
 
-  {
-    wxMemoryInputStream sm(Bullet_green, sizeof(Bullet_green));
-    _img_Bullet_green = new wxBitmap(wxImage(sm));
-  }
+  _img_Bullet_green = MakeBitmap(Bullet_green, sizeof(Bullet_green));
 
   static unsigned char Bullet_red[] = {
       0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d,
@@ -491,10 +507,7 @@ void initialize_images(void) {
       0x42, 0x60, 0x82,
   };
 
-  {
-    wxMemoryInputStream sm(Bullet_red, sizeof(Bullet_red));
-    _img_Bullet_red = new wxBitmap(wxImage(sm));
-  }
+  _img_Bullet_red = MakeBitmap(Bullet_red, sizeof(Bullet_red));
 
   static unsigned char Bullet_yellow[] = {
       0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d,
@@ -530,10 +543,7 @@ void initialize_images(void) {
       0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
   };
 
-  {
-    wxMemoryInputStream sm(Bullet_yellow, sizeof(Bullet_yellow));
-    _img_Bullet_yellow = new wxBitmap(wxImage(sm));
-  }
+  _img_Bullet_yellow = MakeBitmap(Bullet_yellow, sizeof(Bullet_yellow));
 
 #ifdef PLUGIN_USE_SVG
   wxFileName fn;
