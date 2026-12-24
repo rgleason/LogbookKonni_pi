@@ -1969,10 +1969,10 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
   m_panel14 = new wxPanel(m_notebook6, wxID_ANY, wxDefaultPosition,
                           wxDefaultSize, wxTAB_TRAVERSAL);
   wxFlexGridSizer* fgSizer151;
-  fgSizer151 = new wxFlexGridSizer(4, 1, 0, 0);
+  fgSizer151 = new wxFlexGridSizer(3, 1, 0, 0);
   fgSizer151->AddGrowableCol(0);
 
-  fgSizer151->AddGrowableRow(3);
+  fgSizer151->AddGrowableRow(2);  // The grid
   fgSizer151->SetFlexibleDirection(wxBOTH);
   fgSizer151->SetNonFlexibleGrowMode(wxFLEX_GROWMODE_SPECIFIED);
 
@@ -2110,7 +2110,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
                                 wxEmptyString, wxITEM_NORMAL);
   m_menu7->Append(m_menuItem13);
 
-  bSizer12->Add(m_gridMaintanence, 1, wxALL, 5);
+  bSizer12->Add(m_gridMaintanence, 1, wxALL | wxEXPAND, 5);
 
   fgSizer151->Add(bSizer12, 1, wxEXPAND, 5);
 
@@ -2255,8 +2255,7 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
                                  wxEmptyString, wxITEM_NORMAL);
   m_menu71->Append(m_menuItem131);
 
-  bSizer122->Add(m_gridMaintanenceRepairs, 1, wxALL,
-                 5);
+  bSizer122->Add(m_gridMaintanenceRepairs, 1, wxALL | wxEXPAND, 5);
 
   fgSizer1513->Add(bSizer122, 1, wxEXPAND, 5);
 
