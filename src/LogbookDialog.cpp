@@ -461,7 +461,9 @@ LogbookDialog::LogbookDialog(logbookkonni_pi* d, wxTimer* t, LogbookTimer* lt,
 #endif
   m_staticTextStatusText->Wrap(-1);
   fgSizer53->Add(m_staticTextStatusText, 0, wxRIGHT | wxLEFT, 5);
-  m_staticTextStatusText->SetFont(wxFont(7, 74, 90, 90, false, "Tahoma"));
+  m_staticTextStatusText->SetFont(wxFont(7, wxFONTFAMILY_SWISS,
+                                         wxFONTSTYLE_NORMAL,
+                                         wxFONTWEIGHT_NORMAL, false, "Tahoma"));
 
   bSizer39->Add(fgSizer53, 1);
 
@@ -5701,7 +5703,7 @@ void LogbookDialog::writeToRouteDlg(wxJSONValue data) {
     dlg->m_listCtrlRoute->SetItem(ind, 1, data[n]["GUID"].AsString());
     if (data[n]["active"].AsBool()) {
       wxFont font = dlg->m_listCtrlRoute->GetItemFont(ind);
-      font.SetWeight(wxBOLD);
+      font.SetWeight(wxFONTWEIGHT_BOLD);
       dlg->m_listCtrlRoute->SetItemFont(ind, font);
     }
     n++;
@@ -9123,8 +9125,9 @@ ColdFinger::ColdFinger(LogbookDialog* parent, wxWindowID id,
       new wxStaticText(m_panel19, wxID_ANY, _("Text"), wxDefaultPosition,
                        wxDefaultSize, wxALIGN_CENTRE);
   m_staticText97->Wrap(-1);
-  m_staticText97->SetFont(
-      wxFont(wxNORMAL_FONT->GetPointSize(), 70, 90, 92, false, wxEmptyString));
+  m_staticText97->SetFont(wxFont(wxNORMAL_FONT->GetPointSize(),
+                                 wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
+                                 wxFONTWEIGHT_BOLD));
 
   bSizer31->Add(m_staticText97, 0, wxALL | wxEXPAND, 5);
 

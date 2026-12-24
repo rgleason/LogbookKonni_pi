@@ -959,16 +959,7 @@ wxString LogbookHTML::replacePlaceholder(wxString html, wxString htmlHeader,
       break;
   }
 
-  if (mode == 0)
-    return html;
-  else {
-#ifdef __WXOSX__
-    wxString str(html.wx_str(), wxConvUTF8);
-#else
-    wxString str(html.wx_str(), wxConvUTF8);
-#endif
-    return str;
-  }
+  return html;
 }
 
 bool LogbookHTML::checkLayoutError(int result, wxString html, wxString layout) {
